@@ -1,5 +1,42 @@
 # Changelog
 
+## Delivery 141 — 2026-11-13: UI Catalog 1.0.0 released
+
+The library is released as **version 1.0.0** (2026-11-13). The showcase look is unchanged.
+
+- Library `CHANGELOG.md`: "1.0.0 — 2026-11-13" (was "Unreleased").
+- `npm run release -- 1.0.0` passed: static checks, coverage, shared contract test, component tests, gallery. Stored: the original files (`ui-catalog/integrity/`), the published labels and codes (`ui-catalog/tests/published.json`), the release record (`ui-catalog/reports/release-1.0.0.md`). The manual cases are taken as checked (decision 213).
+- Public copy, the public GitHub repository and `client/assets/uicatalog.zip` updated.
+
+## Delivery 140 — 2026-11-13: Contact page, text at the bottom
+
+Showcase look: **Contact page** (your request). The text on the right is aligned to the bottom, level with the "Send message" button; width, right edge and spacing as in delivery 139.
+
+## Delivery 139 — 2026-11-13: Contact page, right column
+
+Showcase look: **Contact page** (your request). The live examples are unchanged.
+
+- The text on the right starts at the top of the page, in line with "Contact", and ends in line with the header's search icon; it takes all the width left beside the form.
+- 64px between the form and the text (was 32px). One column below 48rem, as before.
+
+## Delivery 138 — 2026-11-13: External links in new tabs; contact page in two columns
+
+Showcase look: **Home page** links and **Contact page** layout (your list). The live examples are unchanged.
+
+- New `client/app/markdown/externalLinks.js`: links to other sites in the Home intro and on the Contact page open in a new tab and show a small icon (arrow out of a square) after the text; screen readers hear "(opens in a new tab)". Home: GitHub, Codeberg; Contact: LinkedIn. "Download .zip archive" stays in the same tab.
+- Contact page: title and invitation across the page; below, the form on the left and your text on the right (one below the other in a narrow page). "With extensive experience…" is its own paragraph. `contact.md` is split at the line `<!-- aside -->` (`APP_CONFIG.contactAsideMarker`).
+- Public copy, the public GitHub repository and `client/assets/uicatalog.zip` updated.
+
+## Delivery 137 — 2026-11-13: Favicon, repository links
+
+Showcase look: **browser tab icon** (favicon) and **Home page** links. Nothing else changes.
+
+- Favicon from the public repository: `client/assets/favicon.svg` and `favicon.png` (32×32, for browsers without SVG icons), linked in `client/index.html` with addresses relative to the page (`assets/…`).
+- `client/assets/logo1.svg` removed (not used).
+- Home page: "GitHub" and "Codeberg" link to https://github.com/DDragu50/uicatalog and https://codeberg.org/DDragu50/uicatalog (GitLab replaced by Codeberg).
+- Top `README.md`: the two repository links. README and `build-public.js` comments: Codeberg instead of GitLab.
+- Public copy and `client/assets/uicatalog.zip` rebuilt.
+
 ## Delivery 136 — 2026-11-13: Public copy and download zip
 
 Showcase look: **Home page** — "Download .zip archive" is now a link. Nothing else changes.
