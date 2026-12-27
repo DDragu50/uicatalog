@@ -1,6 +1,6 @@
 // uploadFiles.test.mjs
 //
-// The "auto" cases of source/components-js/uploadFiles/uploadFilesTESTS.md, by ID. Each case receives t (see
+// The "auto" cases of uploadFilesTESTS.md (in the component's folder), by ID. Each case receives t (see
 // tools/component-tests.mjs). UploadFiles' configuration can hold an upload function, so the cases render it with
 // mount(): the configuration is JavaScript source evaluated in the page, with record(name) in scope; the instance is
 // harness.instance. Files are made in the page (window.makeFile) and given as the user would: chosen in the browser's
@@ -24,9 +24,9 @@ async function mount( t, source )
 {
     return t.page.evaluate(async ( [ code, id ] ) =>
     {
-        [ 'uploadFiles', 'button', 'loader', 'tooltip', 'form' ].forEach(sheet => { const href = `/source/components-js/${sheet}/${sheet}.css`; if ( !document.querySelector(`link[href="${href}"]`) ) { document.head.appendChild(Object.assign(document.createElement('link'),{ rel:'stylesheet', href })); } });
+        [ 'uploadFiles', 'button', 'loader', 'tooltip', 'form' ].forEach(sheet => { const href = componentUrl(sheet,`${sheet}.css`); if ( !document.querySelector(`link[href="${href}"]`) ) { document.head.appendChild(Object.assign(document.createElement('link'),{ rel:'stylesheet', href })); } });
         await Promise.all([ ...document.querySelectorAll('link[rel="stylesheet"]') ].map(link => ( link.sheet ? null : new Promise(resolve => { link.onload = resolve; link.onerror = resolve; }) )));
-        const { renderUploadFiles } = await import('/source/components-js/uploadFiles/uploadFilesIndex.js');
+        const { renderUploadFiles } = await import(componentUrl('uploadFiles','uploadFilesIndex.js'));
         const plain = value => JSON.parse(JSON.stringify(value ?? null, ( key, item ) => ( item instanceof File ? `File(${item.name})` : item )));
         const record = name => ( ...args ) => { window.harness.calls.push({ name, args:args.map(arg => ( arg && typeof arg.destroy === 'function' ? `instance(${id})` : plain(arg) )) }); };
         window.uploads = [];
@@ -79,6 +79,21 @@ export const cases =
         t.equal(( await regions(t) ).live,'2 files added','announced');
         const change = ( await t.calls('onValueChange') ).map(call => call.args);
         t.equal(change,[ [ [ 'File(report.pdf)', 'File(notes.txt)' ], `instance(${ID})` ] ],'the changed list reported');
+    },
+    'T-21':async t =>
+    {
+        const size = async config =>
+        {
+            await mount(t,config);
+            const [ chooser ] = await Promise.all([ t.page.waitForEvent('filechooser'), t.page.click(`#${ID}-choose`) ]);
+            await chooser.setFiles([ { name:'scan.pdf', mimeType:'application/pdf', buffer:Buffer.alloc(4200000) } ]);
+            await settle(t);
+            return t.page.$eval(`${ROOT} .ui-upload-files-size`,element => element.textContent.trim());
+        };
+        await t.page.evaluate(() => { document.documentElement.lang = 'de'; });
+        t.equal(await size(`{ label:'Receipts' }`),'4,2 MB','the page language');
+        await t.page.evaluate(() => { document.getElementById('host').replaceChildren(); });
+        t.equal(await size(`{ label:'Receipts', locale:'en' }`),'4.2 MB','the given language');
     },
     'T-02':async t =>
     {
@@ -192,8 +207,8 @@ export const cases =
     {
         const values = await t.page.evaluate(async () =>
         {
-            [ 'uploadFiles', 'form', 'button' ].forEach(sheet => document.head.appendChild(Object.assign(document.createElement('link'),{ rel:'stylesheet', href:`/source/components-js/${sheet}/${sheet}.css` })));
-            const [ { renderForm }, { renderUploadFiles } ] = await Promise.all([ import('/source/components-js/form/formIndex.js'), import('/source/components-js/uploadFiles/uploadFilesIndex.js') ]);
+            [ 'uploadFiles', 'form', 'button' ].forEach(sheet => document.head.appendChild(Object.assign(document.createElement('link'),{ rel:'stylesheet', href:componentUrl(sheet,`${sheet}.css`) })));
+            const [ { renderForm }, { renderUploadFiles } ] = await Promise.all([ import(componentUrl('form','formIndex.js')), import(componentUrl('uploadFiles','uploadFilesIndex.js')) ]);
             const form = renderForm(document.querySelector('#host'),{ id:'expense', showSubmit:false },[ host => ( window.harness.instance = renderUploadFiles(host,{ id:'docs', name:'receipts', label:'Receipts' }) ) ]);
             const data = new DataTransfer(); data.items.add(new File([ 'x' ],'r.pdf',{ type:'application/pdf' }));
             const input = document.getElementById('docs-input'); input.files = data.files; input.dispatchEvent(new Event('change',{ bubbles:true }));

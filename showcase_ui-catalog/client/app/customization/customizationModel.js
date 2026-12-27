@@ -13,25 +13,33 @@
 //   tokens:      { VALUE: path }         which option an ambiguous "Applies when" value refers to (e.g. BUTTON → buttonVariant)
 //   appliesWhen: { path: values => bool } replaces the README condition of an option
 //   callbacks:   { path: false }         callback options the live example must not receive
-//   uses:        [ componentId ]         other components rendered by prepare() (their showcase styling is loaded)
+//   uses:        [ componentId ]         other components rendered by prepare() (their stylesheets are loaded)
 //   checkboxes:  { path: value }         text options shown as a checkbox; checked sends value (e.g. an icon class), unchecked sends nothing;
 //                                        the checkbox text is "Use <value>", or valueLabels[path][value] when given
+//   labels:      { path: 'Shown name' }  the panel name of an option instead of its path (e.g. a showcase-only field)
+//   descriptions: { path: 'Short help' } the panel help of an option instead of its README description and condition
+//                                        (kept to two lines; the README keeps the full text)
+//   notSetLabels: { path: 'None' }      the name of a Select's "not set" choice (first in the list)
 //   valueLabels: { path: { VALUE: 'Shown' } }  panel names for values of an option (the value sent is unchanged), also
 //                                        used in that option's help text, e.g. { labelPosition:{ START:'LEFT' } }
 //   toggles:     { path: { off, on } }   an option with two values shown as a Toggle with both values written beside the
 //                                        switch (stateDisplay BOTH), e.g. { 'validation.numberType':{ off:'REAL', on:'INTEGER' } }
 //   choices:     { path: [ values ] }    text options shown as a Select with only these values (e.g. design tokens with a
 //                                        tested contrast); include the README default so it can be chosen again
+//   choicesWhen: { path: values => [ values ] }  narrows the Select of choices to the values allowed by the other fields
+//                                        (e.g. RadarChart pinned: only positions below "Data sets"); a value no longer
+//                                        allowed is cleared
 //   states:      { rows: path, config, disabledPath }  "States" section of the component page: one column per allowed value of
 //                                        the rows option, one row per state (default, hover, pressed, keyboard focus, disabled);
 //                                        config: the fixed configuration shown; disabledPath: the option that disables (default 'disabled')
 //   fields:      [ { path, kind, allowed, defaultValue, description, appliesText } ]  panel-only options that are not in the
 //                                        README (kind 'enum' or 'string'); always sent with their value, so prepare() can turn
 //                                        them into the real configuration; their conditions go in appliesWhen
-//   examples:    [ { title, fit, items:[ { label, config, surface } ] } ]  "Examples" section of the component page (after the
+//   examples:    [ { title, fit, wide, items:[ { label, config, surface } ] } ]  "Examples" section of the component page (after the
 //                                        states, before the README): groups of fixed configurations, each shown with its label; plain data
 //                                        only; fit: true sizes each example to its content, side by side, wrapping when there is no room
 //                                        (components with text, e.g. Badge), instead of equal columns;
+//                                        wide: true gives each example a column of at least 280px (KPIcard)
 //                                        surface 'SURFACE' or 'BRAND' places the example on a light or brand-coloured bar
 //   stage:       { width, minHeight }    live example at a fixed width in px (scaled down to fit), e.g. for components
 //                                        that switch layout at the 48rem breakpoint; minHeight: a design-token name
@@ -124,9 +132,10 @@ export function createCustomizationModel( table, adjustment = {}, renderCallback
     {
         path:param.path, kind:Array.isArray(adjustment.choices?.[param.path]) ? 'enum' : param.kind,
         allowed:Array.isArray(adjustment.choices?.[param.path]) ? [ ...adjustment.choices[param.path] ] : param.allowed, defaultValue:param.defaultValue, defaultText:param.defaultText,
-        description:param.description, appliesText:param.appliesText, virtual:param.virtual === true, valueLabels:adjustment.valueLabels?.[param.path] ?? null,
+        description:adjustment.descriptions?.[param.path] ?? param.description, appliesText:adjustment.descriptions?.[param.path] ? '' : param.appliesText, notSetLabel:adjustment.notSetLabels?.[param.path] ?? null, virtual:param.virtual === true, label:adjustment.labels?.[param.path] ?? null, valueLabels:adjustment.valueLabels?.[param.path] ?? null,
         checkboxValue:Object.hasOwn(adjustment.checkboxes ?? {},param.path) ? adjustment.checkboxes[param.path] : undefined,
         toggleValues:adjustment.toggles?.[param.path] ?? null,
+        choicesWhen:typeof adjustment.choicesWhen?.[param.path] === 'function' ? adjustment.choicesWhen[param.path] : null,
         // options listed in show keep the given order, so a dotted option (validation.maxLength) is not moved into a group
         group:param.path.includes('.') && !shown?.includes(param.path) ? param.path.split('.')[0] : '',
         hidden:hidden.has(param.path) || param.kind === 'function' || param.kind === 'element',
@@ -140,7 +149,7 @@ export function createCustomizationModel( table, adjustment = {}, renderCallback
     const rows = adjustment.states?.rows ? params.get(adjustment.states.rows) : null;
     const states = rows ? { rowPath:rows.path, rowValues:rows.allowed, config:adjustment.states.config ?? {}, disabledPath:adjustment.states.disabledPath ?? 'disabled' } : null;
     const examples = Array.isArray(adjustment.examples) && adjustment.examples.length
-        ? adjustment.examples.map(group => ( { title:String(group.title ?? ''), fit:group.fit === true, items:( group.items ?? [] ).map(item => ( { label:String(item.label ?? ''), config:item.config ?? {}, surface:[ 'SURFACE', 'BRAND' ].includes(item.surface) ? item.surface : '' } )) } )) : null;
+        ? adjustment.examples.map(group => ( { title:String(group.title ?? ''), fit:group.fit === true, wide:group.wide === true, items:( group.items ?? [] ).map(item => ( { label:String(item.label ?? ''), config:item.config ?? {}, surface:[ 'SURFACE', 'BRAND' ].includes(item.surface) ? item.surface : '' } )) } )) : null;
     return { fields, issues, startValues, positionalCallbacks, states, examples, fixedValues:Object.fromEntries(Object.entries(start).filter(( [ path ] ) => hidden.has(path))) };
 }
 

@@ -6,8 +6,8 @@
 // The header search opens the Search page with its text (the search Button and Enter, also with an empty field).
 // Pages update it through setPage().
 
-import { renderAppHeader } from '../components/appHeader/appHeaderIndex.js';
-import { renderSideNavigation } from '../components/sideNavigation/sideNavigationIndex.js';
+import { renderAppHeader } from '../components/common/appHeader/appHeaderIndex.js';
+import { renderSideNavigation } from '../components/common/sideNavigation/sideNavigationIndex.js';
 import { APP_CONFIG, APP_TEXTS } from './appConfig.js';
 import { reportAppIssue } from './appErrors.js';
 

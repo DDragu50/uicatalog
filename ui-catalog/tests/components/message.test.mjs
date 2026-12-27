@@ -1,6 +1,6 @@
 // message.test.mjs
 //
-// The "auto" cases of source/components-js/message/messageTESTS.md, by ID. Each case receives t (see
+// The "auto" cases of messageTESTS.md (in the component's folder), by ID. Each case receives t (see
 // tools/component-tests.mjs).
 
 const ID = 'note';

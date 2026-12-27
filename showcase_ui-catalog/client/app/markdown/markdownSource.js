@@ -4,7 +4,7 @@
 // Shown just before every Markdown file the app displays: the file's full path in the project (small text) and,
 // on the right, a Button ".md Reader" that downloads a single HTML file able to open and read any .md file.
 
-import { renderButton } from '../../components/button/buttonIndex.js';
+import { renderButton } from '../../components/common/button/buttonIndex.js';
 import { APP_CONFIG, APP_TEXTS } from '../appConfig.js';
 
 // Escapes text inserted into generated HTML.

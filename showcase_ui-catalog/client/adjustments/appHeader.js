@@ -32,7 +32,12 @@ const PANEL_FIELDS = Object.keys(ELEMENTS);
 
 export default
 {
-    // tooltipMode TOOLTIP loads the Tooltip module: its showcase styling is loaded too.
+    // panel help shortened to at most 4 lines (the README keeps the full text)
+    descriptions:
+    {
+        'tooltipMode':'How the header\'s links and buttons show their names: NONE, TITLE (the browser\'s tooltip, mouse only) or TOOLTIP (also on keyboard focus; needs tooltip.css).'
+    },
+    // tooltipMode TOOLTIP loads the Tooltip module: its stylesheet is loaded too.
     uses:[ 'tooltip' ],
     show:[ ...PANEL_FIELDS, 'tooltipMode' ],
     fields:

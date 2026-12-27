@@ -1,0 +1,63 @@
+/* ==========================================================================
+   sparkline.css
+
+   Default generated DOM (type LINE):
+
+   <span id="visits-trend" class="ui-sparkline ui-sparkline-type-line ui-sparkline-tone-accent" role="img"
+         aria-label="Visits: from 120 to 180, lowest 95, highest 180">
+     <svg class="ui-sparkline-plot" viewBox="0 0 100 30" preserveAspectRatio="none" aria-hidden="true">
+       <path class="ui-sparkline-path" d="…"/>
+     </svg>
+     <svg class="ui-sparkline-marker" aria-hidden="true"><circle class="ui-sparkline-last" …/></svg>   (showLast)
+   </span>
+
+   Conditional structures:
+   - type AREA: ui-sparkline-type-area; a filled <path class="ui-sparkline-fill"> under the line.
+   - type BAR: ui-sparkline-type-bar; <rect class="ui-sparkline-bar"> per value, from zero, without the marker SVG;
+     with showLast the bars before the last have ui-sparkline-bar-earlier (lighter), so the latest value stands out.
+   - tone MUTED: ui-sparkline-tone-muted (grey instead of the first chart colour).
+   - fullWidth: ui-sparkline-full-width (the width of the container instead of the default width).
+   The drawing is stretched to the element; the line keeps its thickness and the end dot stays round.
+
+   STYLE GROUPS. The rules are in three parts; a class can appear in more than one part, each time with
+   different properties. Values are design tokens written directly in the rules (no component variables).
+     1. APPEARANCE  colours, borders, corners, type, motion. Change freely: only the look changes.
+     2. DIMENSIONS  sizes, spacing, widths. Change with care: the component keeps working, its size changes.
+     3. STRUCTURE   layout, behaviour, states, accessibility (focus ring, hidden text). Do not change.
+   Text uses the typography roles of design-system.css (--font-ui, --fw-ui, --fw-ui-strong, …), never --font-sans
+   or --fw-* directly, so a change of a role reaches every component.
+   To restyle, change a value in part 1 or 2, or write the same selector with the new value in a stylesheet that
+   loads later, in @layer overrides.
+   Borders use physical sides (top, right, bottom, left): a value set for one side only does not mirror in
+   right-to-left languages.
+   ========================================================================== */
+
+@layer components {
+
+    /* ======================================================================
+       1. APPEARANCE — change freely
+       ====================================================================== */
+    /* the colour of the series (tone), used by every mark through currentColor */
+    .ui-sparkline-tone-accent { color:var(--c-chart-mono-1); }
+    .ui-sparkline-tone-muted { color:var(--c-muted); }
+    .ui-sparkline-path { stroke-width:var(--border-thick); }
+    .ui-sparkline-fill { fill:color-mix(in srgb, currentColor 18%, transparent); }
+    .ui-sparkline-bar { fill:currentColor; }
+    .ui-sparkline-bar-earlier { fill:color-mix(in srgb, currentColor 50%, transparent); }
+    /* the end dot: a ring in the surface colour keeps it apart from the line */
+    .ui-sparkline-last { stroke:var(--c-surface); stroke-width:var(--border-thick); }
+
+    /* ======================================================================
+       2. DIMENSIONS — change with care
+       ====================================================================== */
+    .ui-sparkline { inline-size:var(--sparkline-width); block-size:var(--sparkline-height); }
+
+    /* ======================================================================
+       3. STRUCTURE — do not change
+       ====================================================================== */
+    .ui-sparkline { position:relative; display:inline-block; max-inline-size:100%; vertical-align:middle; }
+    .ui-sparkline-full-width { display:block; inline-size:100%; }
+    .ui-sparkline-plot, .ui-sparkline-marker { position:absolute; inset:0; display:block; inline-size:100%; block-size:100%; overflow:visible; }
+    .ui-sparkline-path { fill:none; stroke:currentColor; stroke-linejoin:round; stroke-linecap:round; vector-effect:non-scaling-stroke; }
+    .ui-sparkline-last { fill:currentColor; }
+}

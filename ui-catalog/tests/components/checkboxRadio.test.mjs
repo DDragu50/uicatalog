@@ -1,6 +1,6 @@
 // checkboxRadio.test.mjs
 //
-// The "auto" cases of source/components-js/checkboxRadio/checkboxRadioTESTS.md, by ID. Each case receives t (see
+// The "auto" cases of checkboxRadioTESTS.md (in the component's folder), by ID. Each case receives t (see
 // tools/component-tests.mjs): t.render(config, { callbacks, args, stylesheets }), t.call(member, …), t.calls(name),
 // t.messages(), t.page (Playwright), t.assert, t.equal. onValueChange is a render argument, so it is passed as a
 // { $callback } value in args.

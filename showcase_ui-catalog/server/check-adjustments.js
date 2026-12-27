@@ -9,11 +9,12 @@
 //   UNKNOWN_OPTION       the adjustment file names an option the README does not have.
 // It also reports when client/data/catalog.json does not yet know about an adjustment file (run "npm run catalog").
 
-import { readdir, readFile, stat } from 'node:fs/promises';
+import { readFile, stat } from 'node:fs/promises';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { SERVER_CONFIG } from './serverConfig.js';
 import { reportServerIssue } from './serverErrors.js';
+import { componentFolder, listComponentFolders } from './libraryFiles.js';
 import { readConfigurationTable } from '../client/app/customization/readmeConfigReader.js';
 import { createCustomizationModel } from '../client/app/customization/customizationModel.js';
 
@@ -32,7 +33,7 @@ async function loadAdjustment( id )
 // Checks one component and returns its summary row and issues.
 async function checkComponent( id, catalog )
 {
-    const readme = await readFile(path.join(SERVER_CONFIG.componentsDir,id,`${id}README.md`),'utf8').catch(() => '');
+    const readme = await readFile(path.join(componentFolder(id),`${id}README.md`),'utf8').catch(() => '');
     const table = readConfigurationTable(readme);
     const { found, adjustment } = await loadAdjustment(id);
     const model = createCustomizationModel(table,adjustment);
@@ -55,9 +56,8 @@ function printTable( header, rows )
 // Runs the check for all components and prints the summary and the details.
 async function checkAdjustments()
 {
-    const entries = await readdir(SERVER_CONFIG.componentsDir,{ withFileTypes:true }).catch(() => []);
-    const ids = entries.filter(entry => entry.isDirectory()).map(entry => entry.name).sort();
-    if ( !ids.length ) { reportServerIssue('COMPONENTS_NOT_FOUND',{ id:'check', path:SERVER_CONFIG.componentsDir }); process.exitCode = 1; return; }
+    const ids = listComponentFolders().map(component => component.id);
+    if ( !ids.length ) { reportServerIssue('COMPONENTS_NOT_FOUND',{ id:'check', path:SERVER_CONFIG.sourceDir }); process.exitCode = 1; return; }
     const catalog = JSON.parse(await readFile(SERVER_CONFIG.catalogFile,'utf8').catch(() => 'null'));
     const results = await Promise.all(ids.map(id => checkComponent(id,catalog)));
     printTable([ 'Component', 'Options', 'In panel', 'Adjustment file', 'Unresolved values', 'Free-text conditions', 'Unknown options' ],results.map(result => result.row));

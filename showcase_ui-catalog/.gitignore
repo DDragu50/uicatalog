@@ -8,3 +8,17 @@ server/messages/
 # Operating-system files
 .DS_Store
 Thumbs.db
+
+# The folder to upload to the hosting (made by "npm run build")
+site/
+
+# Library files are read in place from ../ui-catalog; earlier copies must not come back
+client/components/
+client/assets/fonts/
+client/content/framework-component-development-guidelines.md
+client/content/how-to-use-the-framework.md
+client/content/how-to-build-a-design-system.md
+client/content/LICENSE.txt
+
+# Differences found by "npm run compare"
+baseline/result/

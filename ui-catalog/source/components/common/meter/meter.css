@@ -1,0 +1,91 @@
+/* ==========================================================================
+   meter.css
+
+   Default generated DOM (value, target and status):
+
+   <div id="storage" class="ui-meter ui-meter-status-on-target">
+     <div class="ui-meter-header">
+       <span id="storage-label" class="ui-meter-label">Storage</span>
+       <span class="ui-meter-value" aria-hidden="true">72 GB / 100 GB</span>                (showValue)
+     </div>
+     <div class="ui-meter-track" role="meter" aria-labelledby="storage-label" aria-valuemin="0" aria-valuemax="100"
+          aria-valuenow="72" aria-valuetext="72 GB of 100 GB, target 80 GB, On target">
+       <span class="ui-meter-fill" style="--ui-meter-share:72%"></span>
+       <span class="ui-meter-target" style="--ui-meter-target:80%"></span>              (target)
+     </div>
+     <div class="ui-meter-footer" aria-hidden="true">                                     (status or target)
+       <span class="ui-meter-status"><span class="ui-meter-mark ui-meter-mark-on-target"></span>On target</span>
+       <span class="ui-meter-target-text">Target 80 GB</span>
+     </div>
+   </div>
+
+   Conditional structures:
+   - without a status: no ui-meter-status-… class (the fill is the first chart colour) and no ui-meter-status.
+   - status classes: ui-meter-status-{on-target|at-risk|off-target|exceptional} colour the fill; the marks are a green
+     circle, an amber square, a red triangle and a blue diamond (the same shapes as TrendIndicator).
+   The fill and the target follow the writing direction (they start at the right in right-to-left pages).
+
+   Variables left: --ui-meter-share and --ui-meter-target, written by the component on the fill and the target mark
+   (the share of the range, 0–100 %).
+
+   STYLE GROUPS. The rules are in three parts; a class can appear in more than one part, each time with
+   different properties. Values are design tokens written directly in the rules (no component variables).
+     1. APPEARANCE  colours, borders, corners, type, motion. Change freely: only the look changes.
+     2. DIMENSIONS  sizes, spacing, widths. Change with care: the component keeps working, its size changes.
+     3. STRUCTURE   layout, behaviour, states, accessibility (focus ring, hidden text). Do not change.
+   Text uses the typography roles of design-system.css (--font-ui, --fw-ui, --fw-ui-strong, …), never --font-sans
+   or --fw-* directly, so a change of a role reaches every component.
+   To restyle, change a value in part 1 or 2, or write the same selector with the new value in a stylesheet that
+   loads later, in @layer overrides.
+   Borders use physical sides (top, right, bottom, left): a value set for one side only does not mirror in
+   right-to-left languages.
+   ========================================================================== */
+
+@layer components {
+
+    /* ======================================================================
+       1. APPEARANCE — change freely
+       ====================================================================== */
+    /* label and value above the bar; status and target below it */
+    .ui-meter { color:var(--c-text); font-family:var(--font-ui); font-size:var(--fs-label); font-weight:var(--fw-ui); line-height:var(--lh-compact); }
+    .ui-meter-value { font-weight:var(--fw-ui-strong); }
+    .ui-meter-footer { color:var(--c-muted); font-size:var(--fs-caption); }
+    .ui-meter-status { color:var(--c-text); }
+    /* the bar: track, fill (first chart colour, or the status colour) and the target mark */
+    .ui-meter-track, .ui-meter-fill { border-top-left-radius:var(--radius-pill); border-top-right-radius:var(--radius-pill); border-bottom-right-radius:var(--radius-pill); border-bottom-left-radius:var(--radius-pill); }
+    .ui-meter-track { background-color:var(--c-surface-muted); }
+    .ui-meter-fill { background-color:var(--c-chart-mono-1); }
+    .ui-meter-status-on-target .ui-meter-fill, .ui-meter-mark-on-target { background-color:var(--c-success); }
+    .ui-meter-status-at-risk .ui-meter-fill, .ui-meter-mark-at-risk { background-color:var(--c-warning); }
+    .ui-meter-status-off-target .ui-meter-fill, .ui-meter-mark-off-target { background-color:var(--c-danger); }
+    .ui-meter-status-exceptional .ui-meter-fill, .ui-meter-mark-exceptional { background-color:var(--c-info); }
+    .ui-meter-target { background-color:var(--c-text); }
+
+    /* ======================================================================
+       2. DIMENSIONS — change with care
+       ====================================================================== */
+    .ui-meter { gap:var(--space-sm-3); }
+    .ui-meter-header, .ui-meter-footer { gap:var(--gap-inline-items); }
+    .ui-meter-track { block-size:var(--meter-track-height); }
+    .ui-meter-target { inline-size:var(--border-thick); inset-block:calc(-1 * var(--space-sm-2)); }
+    .ui-meter-status { gap:var(--space-sm-2); }
+    .ui-meter-mark { inline-size:var(--status-mark-size); block-size:var(--status-mark-size); }
+
+    /* ======================================================================
+       3. STRUCTURE — do not change
+       ====================================================================== */
+    .ui-meter { display:flex; flex-direction:column; min-inline-size:0; }
+    .ui-meter-header, .ui-meter-footer { display:flex; flex-wrap:wrap; align-items:baseline; justify-content:space-between; }
+    .ui-meter-value, .ui-meter-target-text { margin-inline-start:auto; white-space:nowrap; }
+    .ui-meter-track { position:relative; }
+    .ui-meter-fill { position:absolute; inset-block:0; inset-inline-start:0; inline-size:var(--ui-meter-share); }
+    .ui-meter-target { position:absolute; inset-inline-start:var(--ui-meter-target); translate:-50% 0; }
+    .ui-meter-target:dir(rtl) { translate:50% 0; }
+    .ui-meter-status { display:inline-flex; align-items:center; }
+    .ui-meter-mark { display:inline-block; flex:0 0 auto; forced-color-adjust:none; }
+    .ui-meter-mark-on-target { border-top-left-radius:50%; border-top-right-radius:50%; border-bottom-right-radius:50%; border-bottom-left-radius:50%; }
+    .ui-meter-mark-off-target { clip-path:polygon(50% 0, 100% 100%, 0 100%); }
+    .ui-meter-mark-exceptional { rotate:45deg; scale:0.75; }
+    /* in forced-colours mode the fill keeps its colour, so the share stays visible */
+    .ui-meter-fill, .ui-meter-target { forced-color-adjust:none; }
+}

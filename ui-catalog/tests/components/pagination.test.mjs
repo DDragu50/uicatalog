@@ -1,6 +1,6 @@
 // pagination.test.mjs
 //
-// The "auto" cases of source/components-js/pagination/paginationTESTS.md, by ID. Each case receives t (see
+// The "auto" cases of paginationTESTS.md (in the component's folder), by ID. Each case receives t (see
 // tools/component-tests.mjs). onPageChange is the third render argument, passed as a { $callback } value in args.
 
 const ID = 'pages';

@@ -19,7 +19,7 @@ export const APP_CONFIG = Object.freeze(
         contact:'content/contact.md',
         guidelines:'content/framework-component-development-guidelines.md'
     }),
-    // Licence of the code, linked from the footer: a copy of ui-catalog/LICENSE made by "npm run sync".
+    // Licence of the code, linked from the footer: ui-catalog/LICENSE, served at this address (server/libraryFiles.js).
     license:Object.freeze({ href:'content/LICENSE.txt' }),
     // The author's LinkedIn page, linked from the footer and the contact page.
     author:Object.freeze({ href:'https://www.linkedin.com/in/dan-dragu-b215951a/' }),
@@ -27,7 +27,7 @@ export const APP_CONFIG = Object.freeze(
     homeColumnsMarker:'<!-- columns -->',
     // content/contact.md: what follows this line goes in the right-hand column of the contact page (beside the form).
     contactAsideMarker:'<!-- aside -->',
-    // Guides shown on the document page #/{key} (content copied from the library's components-js folder by "npm run sync").
+    // Guides shown on the document page #/{key} (the library's own files, served at content/<file> by server/libraryFiles.js).
     guides:Object.freeze([
         Object.freeze({ key:'framework', content:'content/how-to-use-the-framework.md' }),
         Object.freeze({ key:'guidelines', content:'content/framework-component-development-guidelines.md' }),
@@ -39,13 +39,13 @@ export const APP_CONFIG = Object.freeze(
     // (shown in a CopyArea). Order and texts: decision 215.
     faqs:Object.freeze([
         Object.freeze({ question:'How to use UI Catalog?', guide:'framework',
-            answer:'Give your AI tool the files in this order:\n\n1. `AGENTS.md`: the rules, a quick reference and a table for choosing components.\n2. `source/components-js/how-to-use-the-framework.md`: how to load, render and combine components.\n3. The `README.md` of each component the screen needs.\n\nA tool that reads a single file can read `llms-full.txt` instead. Then describe the screen:',
-            prompt:'Read AGENTS.md, then source/components-js/how-to-use-the-framework.md,\nthen the README of each UI Catalog component you need.\nBuild [describe the screen] with these components.\nConfigure them only through their options, texts and callbacks;\nnever change their files.\nBefore you finish, check that the browser console\nshows no UI Catalog errors.' }),
+            answer:'Give your AI tool the files in this order:\n\n1. `AGENTS.md`: the rules, a quick reference and a table for choosing components.\n2. `source/guides/how-to-use-the-framework.md`: how to load, render and combine components.\n3. The `README.md` of each component the screen needs.\n\nA tool that reads a single file can read `llms-full.txt` instead. Then describe the screen:',
+            prompt:'Read AGENTS.md, then source/guides/how-to-use-the-framework.md,\nthen the README of each UI Catalog component you need.\nBuild [describe the screen] with these components.\nConfigure them only through their options, texts and callbacks;\nnever change their files.\nBefore you finish, check that the browser console\nshows no UI Catalog errors.' }),
         Object.freeze({ question:'How to adapt the components to my design system?', guide:'design-system',
             answer:'Change the values of the tokens in `design-system.css`: colours, fonts, spacing, sizes and corners. Every component follows.\n\nWhere a component should look different, edit its `.css` file and choose other semantic tokens from those defined in `design-system.css`. Change only parts 1 and 2 of the file (appearance and dimensions); part 3 (structure) stays as it is.' }),
         Object.freeze({ question:'How to create a new component?', guide:'guidelines',
-            answer:'Write a few requirements for the new component, then ask your AI assistant to create its files following, in this order:\n\n1. `AGENTS.md`\n2. `source/components-js/framework-component-development-guidelines.md`\n3. The `README.md` and the test plan (`xTESTS.md`) of a similar component, as an example.\n\n`npm run check` and `npm run coverage` then confirm that nothing is missing.',
-            prompt:'Read AGENTS.md, then source/components-js/framework-component-development-guidelines.md,\nthen the README and the test plan of [a similar component].\nCreate a new UI Catalog component named [name]\nwith these requirements:\n[requirements]\nWrite every file the guidelines require,\nincluding the README contract and the test plan.\nThen run npm run check and npm run coverage\nand report the results.' }),
+            answer:'Write a few requirements for the new component, then ask your AI assistant to create its files following, in this order:\n\n1. `AGENTS.md`\n2. `source/guides/framework-component-development-guidelines.md`\n3. The `README.md` and the test plan (`xTESTS.md`) of a similar component, as an example.\n\n`npm run check` and `npm run coverage` then confirm that nothing is missing.',
+            prompt:'Read AGENTS.md, then source/guides/framework-component-development-guidelines.md,\nthen the README and the test plan of [a similar component].\nCreate a new UI Catalog component named [name]\nwith these requirements:\n[requirements]\nWrite every file the guidelines require,\nincluding the README contract and the test plan.\nThen run npm run check and npm run coverage\nand report the results.' }),
         Object.freeze({ question:'Can it be used commercially?',
             answer:'Yes: MIT licence, no conditions. Keep the copyright notice.' }),
         Object.freeze({ question:'How is it different from shadcn/ui?',
@@ -75,9 +75,6 @@ export const APP_TEXTS = Object.freeze(
         howToUse:'How to use the app',
         newComponents:'How to generate new components',
         contents:'Contents',
-        groupsLabel:'Component groups',
-        componentCount:'{count} components',
-        componentCountSingular:'1 component',
         expandAll:'Expand all',
         collapseAll:'Collapse all',
         sectionsLabel:'Guideline sections'
@@ -101,10 +98,26 @@ export const APP_TEXTS = Object.freeze(
         downloadPdf:'Download .pdf',
         downloadPdfDescription:'Opens the print dialog with the file only: choose "Save as PDF"'
     }),
-    footer:Object.freeze({ year:'2026', author:'Dan Dragu', authorDescription:'Opens the LinkedIn page of Dan Dragu in a new tab', iconLabel:'Copyright', license:'MIT License', licenseDescription:'Opens the licence text (MIT) in a new tab' }),
+    footer:Object.freeze({ version:'UI Catalog {version}', year:'2026', author:'Dan Dragu', authorDescription:'Opens the LinkedIn page of Dan Dragu in a new tab', iconLabel:'Copyright', license:'MIT License', licenseDescription:'Opens the licence text (MIT) in a new tab' }),
+    // service pages: input and output (guidelines §19.4)
+    service:Object.freeze({ flowLabel:'Input and output', input:'Input', output:'Output', callers:'Called by', yourCode:'your code', noExample:'See the functions below.',
+        examples:'Examples', gives:'gives', constants:'Constants', constant:'Constant', value:'Value',
+        // ChartColors page: the gradient steps of the current design system
+        chartSteps:Object.freeze({ title:'Colour steps in this design system',
+            intro:'Each source colour of design-system.css (marked Source) and the four steps chartPalette(count, { from }) makes from it, in the current theme. The steps are spread in lightness and checked so that neighbours stay apart in grey-scale and for colour-blind vision; step 1 has the most contrast.',
+            source:'Source', mixesTitle:'Mixes of two colours',
+            mixesIntro:'chartPalette(6, { from:[ first, second ] }) for every pair: the order that keeps neighbouring colours farthest apart for people with impaired colour vision. Mixes of three or four follow the same rule.',
+            pairAll:'Every reader tells all 6 colours apart, also with colour blindness.',
+            pairLimited:'Every reader tells the first {count} apart. With 4 to 6 colours (dashed), two of them look alike to some colour-blind readers: show names or values on the chart.',
+            levelsTitle:'Status scales with red (HeatMap levels)',
+            levelsIntro:'Best to worst: the good side from one colour (steps 2 and 3), a neutral grey, red for bad (steps 2 and 1). Only the colours every reader tells apart from red are offered.',
+            levelsRefused:'Not offered with red: {sources}. They are too close to red for some colour-blind readers.',
+            groups:Object.freeze({ primary:'Primary', support:'Support', hues:'Hues' }),
+            sources:Object.freeze({ PRIMARY:'Primary', SUPPORT_1:'Support 1', SUPPORT_2:'Support 2', SUPPORT_3:'Support 3', RED:'Red', AMBER:'Amber', GREEN:'Green', BLUE:'Blue' }) }) }),
     component:Object.freeze(
     {
         keywords:'Keywords',
+        services:'Services',
         dependsOn:'Uses',
         definition: 'Definition',
         usedBy:'Used by',
@@ -167,20 +180,26 @@ export const APP_TEXTS = Object.freeze(
     {
         title:'Search',
         resultsTitle:'Search results',
-        allTitle:'All components',
         headerLabel:'Search components',
         headerPlaceholder:'Search components',
         tableLabel:'Components found',
+        groupLabel:'Group',
+        allGroups:'All',
         keywordLabel:'Keyword',
         allKeywords:'All',
+        dependenciesLabel:'Dependencies',
         found:'{count} components found',
         foundSingular:'1 component found',
         foundNone:'0 components found',
         forText:'for "{text}"',
+        inGroup:'in {group}',
         withKeyword:'with the keyword "{keyword}"',
-        noResults:'No components to show. Type a word or choose a keyword.',
+        withDependencies:'with {dependencies}',
+        andDependencies:'and {dependencies}',
+        or:' or ',
+        noResults:'No components to show. Type a word or choose a group, a keyword or a number of dependencies.',
         pageLabel:'Search components (as you type - LIVE variant of the searchComponent)',
-        columns:Object.freeze({ name:'Component', groups:'Groups', keywords:'Keywords', summary:'Description' })
+        columns:Object.freeze({ name:'Component', groups:'Group', keywords:'Keywords', dependencies:'Dependencies', summary:'Description' })
     }),
     notFound:Object.freeze({ backHome:'Go to the home page' }),
     markdown:Object.freeze({ newTab:'(opens in a new tab)', code:'Code example', codeLanguage:'Code example ({language})', table:'Table' }),

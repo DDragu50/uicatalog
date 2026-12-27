@@ -1,50 +1,77 @@
 {
-  "generatedAt": "2026-11-11T13:23:45.036Z",
+  "generatedAt": "2026-12-27T17:29:43.388Z",
+  "version": "2.0.0-beta.2",
   "groups": [
     {
-      "id": "basic",
-      "label": "Basic components",
+      "id": "common",
+      "label": "Common components",
       "icon": "fa-solid fa-cube",
-      "description": "Components that use at most one other component, directly or indirectly.",
+      "description": "General interface components, small indicators included.",
       "components": [
+        "accordion",
         "actionMenu",
+        "appHeader",
         "badge",
+        "breadcrumbs",
         "button",
         "calendar",
         "checkboxRadio",
         "chip",
+        "collapsiblePanel",
         "contentGroup",
         "copyArea",
+        "form",
         "loader",
         "message",
+        "meter",
         "notification",
+        "notificationsPanel",
         "pagination",
+        "searchBox",
         "select",
+        "sideNavigation",
+        "sparkline",
+        "stepper",
+        "table",
         "textArea",
         "textInput",
         "toggle",
         "tooltip",
-        "topNavigation"
+        "topNavigation",
+        "treeView",
+        "trendIndicator",
+        "uploadFiles"
       ]
     },
     {
-      "id": "complex",
-      "label": "Complex components",
-      "icon": "fa-solid fa-cubes",
-      "description": "Components built from two or more other components, directly or indirectly.",
+      "id": "dashboard",
+      "label": "Dashboard components",
+      "icon": "fa-solid fa-chart-column",
+      "description": "Charts, their parts and dashboard cards.",
       "components": [
-        "accordion",
-        "appHeader",
-        "breadcrumbs",
-        "collapsiblePanel",
-        "form",
-        "notificationsPanel",
-        "searchBox",
-        "sideNavigation",
-        "stepper",
-        "table",
-        "treeView",
-        "uploadFiles"
+        "axesFrame",
+        "barChart",
+        "chartLegend",
+        "heatMap",
+        "KPIcard",
+        "lineChart",
+        "paretoChart",
+        "percentBarChart",
+        "pieChart",
+        "radarChart"
+      ]
+    },
+    {
+      "id": "services",
+      "label": "Services",
+      "icon": "fa-solid fa-gears",
+      "description": "Modules that calculate, format or coordinate for other components; they display nothing.",
+      "components": [
+        "announcer",
+        "chartColors",
+        "dateFormat",
+        "numberFormat",
+        "sizeWatcher"
       ]
     }
   ],
@@ -53,6 +80,10 @@
       "id": "accordion",
       "name": "Accordion",
       "summary": "Accordion stacks several sections of which only the titles are visible; the user opens a section to read or edit its content, such as frequently asked questions, the parts of a settings page or the steps of a long form.",
+      "kind": "visual",
+      "path": "components/common/accordion",
+      "libraryPath": "source/components/common/accordion",
+      "group": "common",
       "directDependencies": [
         "collapsiblePanel"
       ],
@@ -78,10 +109,16 @@
       "optionalUsedBy": [],
       "optionalUsedByVia": {},
       "groups": [
-        "complex"
+        "common"
       ],
       "keywords": [
-        "complex",
+        "containers",
+        "layout"
+      ],
+      "dependencyCount": 3,
+      "dependencyLabel": "3 dependencies",
+      "tags": [
+        "common",
         "containers",
         "layout",
         "3 dependencies"
@@ -91,6 +128,10 @@
       "id": "actionMenu",
       "name": "ActionMenu",
       "summary": "ActionMenu is the small \"more\" button (three dots) that opens a short list of actions, such as Edit, Duplicate, Download or Delete.",
+      "kind": "visual",
+      "path": "components/common/actionMenu",
+      "libraryPath": "source/components/common/actionMenu",
+      "group": "common",
       "directDependencies": [
         "button"
       ],
@@ -116,19 +157,65 @@
       "optionalUsedBy": [],
       "optionalUsedByVia": {},
       "groups": [
-        "basic"
+        "common"
       ],
       "keywords": [
-        "basic",
+        "actions",
+        "navigation"
+      ],
+      "dependencyCount": 1,
+      "dependencyLabel": "1 dependency",
+      "tags": [
+        "common",
         "actions",
         "navigation",
         "1 dependency"
       ]
     },
     {
+      "id": "announcer",
+      "name": "Announcer",
+      "summary": "Announcer writes a short message into a live region of a component, so screen readers read it out: \"Copied\", \"File uploaded\", \"3 results\".",
+      "kind": "service",
+      "path": "components/services/announcer",
+      "libraryPath": "source/components/services/announcer",
+      "group": "services",
+      "directDependencies": [],
+      "directOptional": [],
+      "hasAdjustment": false,
+      "dependencies": [],
+      "dependencyVia": {},
+      "optional": [],
+      "optionalVia": {},
+      "usedBy": [
+        "copyArea",
+        "uploadFiles"
+      ],
+      "usedByVia": {},
+      "optionalUsedBy": [],
+      "optionalUsedByVia": {},
+      "groups": [
+        "services"
+      ],
+      "keywords": [
+        "state"
+      ],
+      "dependencyCount": 0,
+      "dependencyLabel": "no dependency",
+      "tags": [
+        "services",
+        "state",
+        "no dependency"
+      ]
+    },
+    {
       "id": "appHeader",
       "name": "AppHeader",
       "summary": "AppHeader is the top area of every application page.",
+      "kind": "visual",
+      "path": "components/common/appHeader",
+      "libraryPath": "source/components/common/appHeader",
+      "group": "common",
       "directDependencies": [
         "badge",
         "breadcrumbs",
@@ -137,6 +224,7 @@
         "notification",
         "notificationsPanel",
         "searchBox",
+        "sizeWatcher",
         "topNavigation"
       ],
       "directOptional": [
@@ -154,6 +242,7 @@
         "notification",
         "notificationsPanel",
         "searchBox",
+        "sizeWatcher",
         "topNavigation"
       ],
       "dependencyVia": {
@@ -170,19 +259,78 @@
       "optionalUsedBy": [],
       "optionalUsedByVia": {},
       "groups": [
-        "complex"
+        "common"
       ],
       "keywords": [
-        "complex",
+        "layout",
+        "navigation"
+      ],
+      "dependencyCount": 12,
+      "dependencyLabel": "12 dependencies",
+      "tags": [
+        "common",
         "layout",
         "navigation",
-        "11 dependencies"
+        "12 dependencies"
+      ]
+    },
+    {
+      "id": "axesFrame",
+      "name": "AxesFrame",
+      "summary": "AxesFrame is the frame of a chart: the title, the periods shown with buttons to move them, the value axis with round steps, the category axis (e.g. the months, written \"Mar'26\"), the grid lines and an optional target line.",
+      "kind": "visual",
+      "path": "components/dashboard/axesFrame",
+      "libraryPath": "source/components/dashboard/axesFrame",
+      "group": "dashboard",
+      "directDependencies": [
+        "button",
+        "numberFormat",
+        "sizeWatcher"
+      ],
+      "directOptional": [],
+      "hasAdjustment": true,
+      "dependencies": [
+        "button",
+        "numberFormat",
+        "sizeWatcher"
+      ],
+      "dependencyVia": {},
+      "optional": [
+        "tooltip"
+      ],
+      "optionalVia": {
+        "tooltip": "button"
+      },
+      "usedBy": [
+        "barChart",
+        "lineChart",
+        "percentBarChart"
+      ],
+      "usedByVia": {},
+      "optionalUsedBy": [],
+      "optionalUsedByVia": {},
+      "groups": [
+        "dashboard"
+      ],
+      "keywords": [
+        "data"
+      ],
+      "dependencyCount": 3,
+      "dependencyLabel": "3 dependencies",
+      "tags": [
+        "dashboard",
+        "data",
+        "3 dependencies"
       ]
     },
     {
       "id": "badge",
       "name": "Badge",
       "summary": "Badge shows who someone is (or what something is) at a glance: a picture, initials or icon — with an optional marker such as an \"online\" dot or a count — next to a name and an optional role or description.",
+      "kind": "visual",
+      "path": "components/common/badge",
+      "libraryPath": "source/components/common/badge",
+      "group": "common",
       "directDependencies": [
         "notification"
       ],
@@ -205,18 +353,87 @@
       "optionalUsedBy": [],
       "optionalUsedByVia": {},
       "groups": [
-        "basic"
+        "common"
       ],
       "keywords": [
-        "basic",
+        "state"
+      ],
+      "dependencyCount": 1,
+      "dependencyLabel": "1 dependency",
+      "tags": [
+        "common",
         "state",
         "1 dependency"
+      ]
+    },
+    {
+      "id": "barChart",
+      "name": "BarChart",
+      "summary": "BarChart compares values per period with vertical bars, e.g. the monthly sales of up to four channels side by side, chosen from up to twelve.",
+      "kind": "visual",
+      "path": "components/dashboard/barChart",
+      "libraryPath": "source/components/dashboard/barChart",
+      "group": "dashboard",
+      "directDependencies": [
+        "axesFrame",
+        "button",
+        "chartColors",
+        "chartLegend",
+        "numberFormat",
+        "sizeWatcher",
+        "table"
+      ],
+      "directOptional": [],
+      "hasAdjustment": true,
+      "dependencies": [
+        "axesFrame",
+        "button",
+        "chartColors",
+        "chartLegend",
+        "loader",
+        "message",
+        "numberFormat",
+        "pagination",
+        "sizeWatcher",
+        "table"
+      ],
+      "dependencyVia": {
+        "loader": "table",
+        "message": "table",
+        "pagination": "table"
+      },
+      "optional": [
+        "tooltip"
+      ],
+      "optionalVia": {
+        "tooltip": "button"
+      },
+      "usedBy": [],
+      "usedByVia": {},
+      "optionalUsedBy": [],
+      "optionalUsedByVia": {},
+      "groups": [
+        "dashboard"
+      ],
+      "keywords": [
+        "data"
+      ],
+      "dependencyCount": 10,
+      "dependencyLabel": "10 dependencies",
+      "tags": [
+        "dashboard",
+        "data",
+        "10 dependencies"
       ]
     },
     {
       "id": "breadcrumbs",
       "name": "Breadcrumbs",
       "summary": "Breadcrumbs show where the user is in the application, as a path from the top level to the current page (e.g. Home › Customers › Northwind › Contracts).",
+      "kind": "visual",
+      "path": "components/common/breadcrumbs",
+      "libraryPath": "source/components/common/breadcrumbs",
+      "group": "common",
       "directDependencies": [
         "actionMenu",
         "button"
@@ -241,10 +458,15 @@
       "optionalUsedBy": [],
       "optionalUsedByVia": {},
       "groups": [
-        "complex"
+        "common"
       ],
       "keywords": [
-        "complex",
+        "navigation"
+      ],
+      "dependencyCount": 2,
+      "dependencyLabel": "2 dependencies",
+      "tags": [
+        "common",
         "navigation",
         "2 dependencies"
       ]
@@ -253,6 +475,10 @@
       "id": "button",
       "name": "Button",
       "summary": "Button lets a user start an action, such as saving, submitting a form or opening a dialog.",
+      "kind": "visual",
+      "path": "components/common/button",
+      "libraryPath": "source/components/common/button",
+      "group": "common",
       "directDependencies": [],
       "directOptional": [
         "tooltip"
@@ -268,15 +494,22 @@
         "accordion",
         "actionMenu",
         "appHeader",
+        "axesFrame",
+        "barChart",
         "breadcrumbs",
         "calendar",
         "collapsiblePanel",
         "copyArea",
         "form",
+        "heatMap",
+        "lineChart",
         "loader",
         "message",
         "notificationsPanel",
         "pagination",
+        "percentBarChart",
+        "pieChart",
+        "radarChart",
         "searchBox",
         "sideNavigation",
         "stepper",
@@ -292,10 +525,15 @@
       "optionalUsedBy": [],
       "optionalUsedByVia": {},
       "groups": [
-        "basic"
+        "common"
       ],
       "keywords": [
-        "basic",
+        "actions"
+      ],
+      "dependencyCount": 0,
+      "dependencyLabel": "no dependency",
+      "tags": [
+        "common",
         "actions",
         "no dependency"
       ]
@@ -304,15 +542,21 @@
       "id": "calendar",
       "name": "Calendar",
       "summary": "Calendar is the field for dates and times: a date, a time, a date with time, a month, a week, or a period from one date (or date and time) to another.",
+      "kind": "visual",
+      "path": "components/common/calendar",
+      "libraryPath": "source/components/common/calendar",
+      "group": "common",
       "directDependencies": [
-        "button"
+        "button",
+        "dateFormat"
       ],
       "directOptional": [
         "tooltip"
       ],
       "hasAdjustment": true,
       "dependencies": [
-        "button"
+        "button",
+        "dateFormat"
       ],
       "dependencyVia": {},
       "optional": [
@@ -324,19 +568,111 @@
       "optionalUsedBy": [],
       "optionalUsedByVia": {},
       "groups": [
-        "basic"
+        "common"
       ],
       "keywords": [
-        "basic",
+        "inputs",
+        "time/date"
+      ],
+      "dependencyCount": 2,
+      "dependencyLabel": "2 dependencies",
+      "tags": [
+        "common",
         "inputs",
         "time/date",
-        "1 dependency"
+        "2 dependencies"
+      ]
+    },
+    {
+      "id": "chartColors",
+      "name": "ChartColors",
+      "summary": "ChartColors chooses the colours of the series of a chart, so every chart in an application uses the same palettes in the same order.",
+      "kind": "service",
+      "path": "components/services/chartColors",
+      "libraryPath": "source/components/services/chartColors",
+      "group": "services",
+      "directDependencies": [],
+      "directOptional": [],
+      "hasAdjustment": false,
+      "dependencies": [],
+      "dependencyVia": {},
+      "optional": [],
+      "optionalVia": {},
+      "usedBy": [
+        "barChart",
+        "heatMap",
+        "lineChart",
+        "percentBarChart",
+        "pieChart",
+        "radarChart"
+      ],
+      "usedByVia": {},
+      "optionalUsedBy": [],
+      "optionalUsedByVia": {},
+      "groups": [
+        "services"
+      ],
+      "keywords": [],
+      "dependencyCount": 0,
+      "dependencyLabel": "no dependency",
+      "tags": [
+        "services",
+        "no dependency"
+      ]
+    },
+    {
+      "id": "chartLegend",
+      "name": "ChartLegend",
+      "summary": "ChartLegend is the legend of a chart: one button per series, with its mark (colour, point shape and line type) and its name.",
+      "kind": "visual",
+      "path": "components/dashboard/chartLegend",
+      "libraryPath": "source/components/dashboard/chartLegend",
+      "group": "dashboard",
+      "directDependencies": [],
+      "directOptional": [
+        "tooltip"
+      ],
+      "hasAdjustment": true,
+      "dependencies": [],
+      "dependencyVia": {},
+      "optional": [
+        "tooltip"
+      ],
+      "optionalVia": {},
+      "usedBy": [
+        "barChart",
+        "lineChart",
+        "percentBarChart",
+        "pieChart",
+        "radarChart"
+      ],
+      "usedByVia": {},
+      "optionalUsedBy": [],
+      "optionalUsedByVia": {},
+      "groups": [
+        "dashboard"
+      ],
+      "keywords": [
+        "data",
+        "inputs"
+      ],
+      "dependencyCount": 0,
+      "dependencyLabel": "no dependency",
+      "tags": [
+        "dashboard",
+        "data",
+        "inputs",
+        "no dependency"
       ]
     },
     {
       "id": "checkboxRadio",
       "name": "CheckboxRadio",
       "summary": "CheckboxRadio shows a fixed list of options from which the user picks exactly one (radio buttons) or any number (checkboxes).",
+      "kind": "visual",
+      "path": "components/common/checkboxRadio",
+      "libraryPath": "source/components/common/checkboxRadio",
+      "group": "common",
       "directDependencies": [
         "chip"
       ],
@@ -358,10 +694,15 @@
       "optionalUsedBy": [],
       "optionalUsedByVia": {},
       "groups": [
-        "basic"
+        "common"
       ],
       "keywords": [
-        "basic",
+        "inputs"
+      ],
+      "dependencyCount": 1,
+      "dependencyLabel": "1 dependency",
+      "tags": [
+        "common",
         "inputs",
         "1 dependency"
       ]
@@ -370,6 +711,10 @@
       "id": "chip",
       "name": "Chip",
       "summary": "Chip is a compact label for short information such as a status, a category, a count or an applied filter.",
+      "kind": "visual",
+      "path": "components/common/chip",
+      "libraryPath": "source/components/common/chip",
+      "group": "common",
       "directDependencies": [],
       "directOptional": [],
       "hasAdjustment": true,
@@ -392,10 +737,15 @@
       "optionalUsedBy": [],
       "optionalUsedByVia": {},
       "groups": [
-        "basic"
+        "common"
       ],
       "keywords": [
-        "basic",
+        "state"
+      ],
+      "dependencyCount": 0,
+      "dependencyLabel": "no dependency",
+      "tags": [
+        "common",
         "state",
         "no dependency"
       ]
@@ -404,6 +754,10 @@
       "id": "collapsiblePanel",
       "name": "CollapsiblePanel",
       "summary": "CollapsiblePanel groups related content under a titled header that the user can open and close.",
+      "kind": "visual",
+      "path": "components/common/collapsiblePanel",
+      "libraryPath": "source/components/common/collapsiblePanel",
+      "group": "common",
       "directDependencies": [
         "button",
         "chip"
@@ -428,10 +782,16 @@
       "optionalUsedBy": [],
       "optionalUsedByVia": {},
       "groups": [
-        "complex"
+        "common"
       ],
       "keywords": [
-        "complex",
+        "containers",
+        "layout"
+      ],
+      "dependencyCount": 2,
+      "dependencyLabel": "2 dependencies",
+      "tags": [
+        "common",
         "containers",
         "layout",
         "2 dependencies"
@@ -441,6 +801,10 @@
       "id": "contentGroup",
       "name": "ContentGroup",
       "summary": "ContentGroup is a framed block that groups related content the user perceives as one unit: \"Personal data\", \"Address\", \"Usage settings\" or \"Important information\".",
+      "kind": "visual",
+      "path": "components/common/contentGroup",
+      "libraryPath": "source/components/common/contentGroup",
+      "group": "common",
       "directDependencies": [],
       "directOptional": [],
       "hasAdjustment": true,
@@ -453,10 +817,16 @@
       "optionalUsedBy": [],
       "optionalUsedByVia": {},
       "groups": [
-        "basic"
+        "common"
       ],
       "keywords": [
-        "basic",
+        "containers",
+        "layout"
+      ],
+      "dependencyCount": 0,
+      "dependencyLabel": "no dependency",
+      "tags": [
+        "common",
         "containers",
         "layout",
         "no dependency"
@@ -466,12 +836,18 @@
       "id": "copyArea",
       "name": "CopyArea",
       "summary": "CopyArea shows content with a Copy button that puts it on the clipboard in one click: code, a value such as an IBAN or an API key, or formatted content such as a standard reply or a table.",
+      "kind": "visual",
+      "path": "components/common/copyArea",
+      "libraryPath": "source/components/common/copyArea",
+      "group": "common",
       "directDependencies": [
+        "announcer",
         "button"
       ],
       "directOptional": [],
       "hasAdjustment": true,
       "dependencies": [
+        "announcer",
         "button"
       ],
       "dependencyVia": {},
@@ -486,18 +862,64 @@
       "optionalUsedBy": [],
       "optionalUsedByVia": {},
       "groups": [
-        "basic"
+        "common"
       ],
       "keywords": [
-        "basic",
+        "actions"
+      ],
+      "dependencyCount": 2,
+      "dependencyLabel": "2 dependencies",
+      "tags": [
+        "common",
         "actions",
-        "1 dependency"
+        "2 dependencies"
+      ]
+    },
+    {
+      "id": "dateFormat",
+      "name": "DateFormat",
+      "summary": "DateFormat writes dates, times, months, weeks and periods as text, so every component of a page shows them the same way.",
+      "kind": "service",
+      "path": "components/services/dateFormat",
+      "libraryPath": "source/components/services/dateFormat",
+      "group": "services",
+      "directDependencies": [],
+      "directOptional": [],
+      "hasAdjustment": false,
+      "dependencies": [],
+      "dependencyVia": {},
+      "optional": [],
+      "optionalVia": {},
+      "usedBy": [
+        "calendar"
+      ],
+      "usedByVia": {},
+      "optionalUsedBy": [],
+      "optionalUsedByVia": {},
+      "groups": [
+        "services"
+      ],
+      "keywords": [
+        "data",
+        "time/date"
+      ],
+      "dependencyCount": 0,
+      "dependencyLabel": "no dependency",
+      "tags": [
+        "services",
+        "data",
+        "time/date",
+        "no dependency"
       ]
     },
     {
       "id": "form",
       "name": "Form",
       "summary": "Form turns a set of input fields into one unit the user can submit, or into a filter panel that updates results.",
+      "kind": "visual",
+      "path": "components/common/form",
+      "libraryPath": "source/components/common/form",
+      "group": "common",
       "directDependencies": [
         "button",
         "loader",
@@ -522,19 +944,194 @@
       "optionalUsedBy": [],
       "optionalUsedByVia": {},
       "groups": [
-        "complex"
+        "common"
       ],
       "keywords": [
-        "complex",
+        "containers",
+        "inputs"
+      ],
+      "dependencyCount": 3,
+      "dependencyLabel": "3 dependencies",
+      "tags": [
+        "common",
         "containers",
         "inputs",
         "3 dependencies"
       ]
     },
     {
+      "id": "heatMap",
+      "name": "HeatMap",
+      "summary": "HeatMap shows many small results at once as coloured cells, grouped, e.g. the feedback on every touchpoint of each stage of a customer journey, or the visits per weekday and hour.",
+      "kind": "visual",
+      "path": "components/dashboard/heatMap",
+      "libraryPath": "source/components/dashboard/heatMap",
+      "group": "dashboard",
+      "directDependencies": [
+        "button",
+        "chartColors",
+        "numberFormat",
+        "sizeWatcher",
+        "table"
+      ],
+      "directOptional": [],
+      "hasAdjustment": true,
+      "dependencies": [
+        "button",
+        "chartColors",
+        "loader",
+        "message",
+        "numberFormat",
+        "pagination",
+        "sizeWatcher",
+        "table"
+      ],
+      "dependencyVia": {
+        "loader": "table",
+        "message": "table",
+        "pagination": "table"
+      },
+      "optional": [
+        "tooltip"
+      ],
+      "optionalVia": {
+        "tooltip": "button"
+      },
+      "usedBy": [],
+      "usedByVia": {},
+      "optionalUsedBy": [],
+      "optionalUsedByVia": {},
+      "groups": [
+        "dashboard"
+      ],
+      "keywords": [
+        "data"
+      ],
+      "dependencyCount": 8,
+      "dependencyLabel": "8 dependencies",
+      "tags": [
+        "dashboard",
+        "data",
+        "8 dependencies"
+      ]
+    },
+    {
+      "id": "KPIcard",
+      "name": "KPIcard",
+      "summary": "KPIcard shows one key figure on a dashboard: its name, the value in large type and, when useful, how it changed, whether it meets its target, how it moved recently and how much of a goal it reaches.",
+      "kind": "visual",
+      "path": "components/dashboard/KPIcard",
+      "libraryPath": "source/components/dashboard/KPIcard",
+      "group": "dashboard",
+      "directDependencies": [
+        "meter",
+        "numberFormat",
+        "sparkline",
+        "trendIndicator"
+      ],
+      "directOptional": [],
+      "hasAdjustment": true,
+      "dependencies": [
+        "meter",
+        "numberFormat",
+        "sparkline",
+        "trendIndicator"
+      ],
+      "dependencyVia": {},
+      "optional": [
+        "tooltip"
+      ],
+      "optionalVia": {
+        "tooltip": "trendIndicator"
+      },
+      "usedBy": [],
+      "usedByVia": {},
+      "optionalUsedBy": [],
+      "optionalUsedByVia": {},
+      "groups": [
+        "dashboard"
+      ],
+      "keywords": [
+        "data",
+        "state"
+      ],
+      "dependencyCount": 4,
+      "dependencyLabel": "4 dependencies",
+      "tags": [
+        "dashboard",
+        "data",
+        "state",
+        "4 dependencies"
+      ]
+    },
+    {
+      "id": "lineChart",
+      "name": "LineChart",
+      "summary": "LineChart follows values over time as lines, for up to 20 series, e.g. the visits of 12 cities per month.",
+      "kind": "visual",
+      "path": "components/dashboard/lineChart",
+      "libraryPath": "source/components/dashboard/lineChart",
+      "group": "dashboard",
+      "directDependencies": [
+        "axesFrame",
+        "button",
+        "chartColors",
+        "chartLegend",
+        "numberFormat",
+        "sizeWatcher",
+        "table"
+      ],
+      "directOptional": [],
+      "hasAdjustment": true,
+      "dependencies": [
+        "axesFrame",
+        "button",
+        "chartColors",
+        "chartLegend",
+        "loader",
+        "message",
+        "numberFormat",
+        "pagination",
+        "sizeWatcher",
+        "table"
+      ],
+      "dependencyVia": {
+        "loader": "table",
+        "message": "table",
+        "pagination": "table"
+      },
+      "optional": [
+        "tooltip"
+      ],
+      "optionalVia": {
+        "tooltip": "button"
+      },
+      "usedBy": [],
+      "usedByVia": {},
+      "optionalUsedBy": [],
+      "optionalUsedByVia": {},
+      "groups": [
+        "dashboard"
+      ],
+      "keywords": [
+        "data"
+      ],
+      "dependencyCount": 10,
+      "dependencyLabel": "10 dependencies",
+      "tags": [
+        "dashboard",
+        "data",
+        "10 dependencies"
+      ]
+    },
+    {
       "id": "loader",
       "name": "Loader",
       "summary": "Loader shows that a long action is running (an upload, an export, a report, a server check) and, when the application knows it, how far it has got.",
+      "kind": "visual",
+      "path": "components/common/loader",
+      "libraryPath": "source/components/common/loader",
+      "group": "common",
       "directDependencies": [
         "button"
       ],
@@ -551,20 +1148,38 @@
         "tooltip": "button"
       },
       "usedBy": [
+        "barChart",
         "form",
+        "heatMap",
+        "lineChart",
+        "percentBarChart",
+        "pieChart",
+        "radarChart",
         "stepper",
         "table",
         "treeView",
         "uploadFiles"
       ],
-      "usedByVia": {},
+      "usedByVia": {
+        "barChart": "table",
+        "heatMap": "table",
+        "lineChart": "table",
+        "percentBarChart": "table",
+        "pieChart": "table",
+        "radarChart": "table"
+      },
       "optionalUsedBy": [],
       "optionalUsedByVia": {},
       "groups": [
-        "basic"
+        "common"
       ],
       "keywords": [
-        "basic",
+        "state"
+      ],
+      "dependencyCount": 1,
+      "dependencyLabel": "1 dependency",
+      "tags": [
+        "common",
         "state",
         "1 dependency"
       ]
@@ -573,6 +1188,10 @@
       "id": "message",
       "name": "Message",
       "summary": "Message tells users something about the system or their work: that something succeeded, needs attention, failed, or is simply useful to know.",
+      "kind": "visual",
+      "path": "components/common/message",
+      "libraryPath": "source/components/common/message",
+      "group": "common",
       "directDependencies": [
         "button"
       ],
@@ -590,20 +1209,77 @@
       },
       "usedBy": [
         "appHeader",
+        "barChart",
         "form",
+        "heatMap",
+        "lineChart",
+        "percentBarChart",
+        "pieChart",
+        "radarChart",
         "searchBox",
         "sideNavigation",
         "table",
         "treeView"
       ],
+      "usedByVia": {
+        "barChart": "table",
+        "heatMap": "table",
+        "lineChart": "table",
+        "percentBarChart": "table",
+        "pieChart": "table",
+        "radarChart": "table"
+      },
+      "optionalUsedBy": [],
+      "optionalUsedByVia": {},
+      "groups": [
+        "common"
+      ],
+      "keywords": [
+        "state"
+      ],
+      "dependencyCount": 1,
+      "dependencyLabel": "1 dependency",
+      "tags": [
+        "common",
+        "state",
+        "1 dependency"
+      ]
+    },
+    {
+      "id": "meter",
+      "name": "Meter",
+      "summary": "Meter shows how much of a range is used, as a filled bar with its value, e.g. \"Storage 72 GB / 100 GB\".",
+      "kind": "visual",
+      "path": "components/common/meter",
+      "libraryPath": "source/components/common/meter",
+      "group": "common",
+      "directDependencies": [
+        "numberFormat"
+      ],
+      "directOptional": [],
+      "hasAdjustment": true,
+      "dependencies": [
+        "numberFormat"
+      ],
+      "dependencyVia": {},
+      "optional": [],
+      "optionalVia": {},
+      "usedBy": [
+        "KPIcard"
+      ],
       "usedByVia": {},
       "optionalUsedBy": [],
       "optionalUsedByVia": {},
       "groups": [
-        "basic"
+        "common"
       ],
       "keywords": [
-        "basic",
+        "state"
+      ],
+      "dependencyCount": 1,
+      "dependencyLabel": "1 dependency",
+      "tags": [
+        "common",
         "state",
         "1 dependency"
       ]
@@ -612,6 +1288,10 @@
       "id": "notification",
       "name": "Notification",
       "summary": "Notification is a small round element — an icon, a picture or a short text — with an optional marker in one corner that draws attention: a number (\"3 new messages\"), a coloured dot (\"online\", \"something new\") or a short word (\"NEW\").",
+      "kind": "visual",
+      "path": "components/common/notification",
+      "libraryPath": "source/components/common/notification",
+      "group": "common",
       "directDependencies": [],
       "directOptional": [
         "tooltip"
@@ -632,10 +1312,15 @@
       "optionalUsedBy": [],
       "optionalUsedByVia": {},
       "groups": [
-        "basic"
+        "common"
       ],
       "keywords": [
-        "basic",
+        "state"
+      ],
+      "dependencyCount": 0,
+      "dependencyLabel": "no dependency",
+      "tags": [
+        "common",
         "state",
         "no dependency"
       ]
@@ -644,6 +1329,10 @@
       "id": "notificationsPanel",
       "name": "NotificationsPanel",
       "summary": "NotificationsPanel is the bell that tells users something new happened — and, when they click it, shows the latest notifications in a small panel: \"Order ORD-1042 was paid\", \"Ana approved your invoice\".",
+      "kind": "visual",
+      "path": "components/common/notificationsPanel",
+      "libraryPath": "source/components/common/notificationsPanel",
+      "group": "common",
       "directDependencies": [
         "button",
         "notification"
@@ -668,25 +1357,86 @@
       "optionalUsedBy": [],
       "optionalUsedByVia": {},
       "groups": [
-        "complex"
+        "common"
       ],
       "keywords": [
-        "complex",
+        "state"
+      ],
+      "dependencyCount": 2,
+      "dependencyLabel": "2 dependencies",
+      "tags": [
+        "common",
         "state",
         "2 dependencies"
+      ]
+    },
+    {
+      "id": "numberFormat",
+      "name": "NumberFormat",
+      "summary": "NumberFormat writes numbers as text in the page language, with the browser's own number formatting: thousands separators, decimals, percentages, currencies and units.",
+      "kind": "service",
+      "path": "components/services/numberFormat",
+      "libraryPath": "source/components/services/numberFormat",
+      "group": "services",
+      "directDependencies": [],
+      "directOptional": [],
+      "hasAdjustment": false,
+      "dependencies": [],
+      "dependencyVia": {},
+      "optional": [],
+      "optionalVia": {},
+      "usedBy": [
+        "KPIcard",
+        "axesFrame",
+        "barChart",
+        "heatMap",
+        "lineChart",
+        "meter",
+        "pagination",
+        "paretoChart",
+        "percentBarChart",
+        "pieChart",
+        "radarChart",
+        "sparkline",
+        "table",
+        "textArea",
+        "trendIndicator",
+        "uploadFiles"
+      ],
+      "usedByVia": {},
+      "optionalUsedBy": [],
+      "optionalUsedByVia": {},
+      "groups": [
+        "services"
+      ],
+      "keywords": [
+        "data"
+      ],
+      "dependencyCount": 0,
+      "dependencyLabel": "no dependency",
+      "tags": [
+        "services",
+        "data",
+        "no dependency"
       ]
     },
     {
       "id": "pagination",
       "name": "Pagination",
       "summary": "Pagination lets the user move through long lists (orders, customers, search results) page by page.",
+      "kind": "visual",
+      "path": "components/common/pagination",
+      "libraryPath": "source/components/common/pagination",
+      "group": "common",
       "directDependencies": [
-        "button"
+        "button",
+        "numberFormat"
       ],
       "directOptional": [],
       "hasAdjustment": true,
       "dependencies": [
-        "button"
+        "button",
+        "numberFormat"
       ],
       "dependencyVia": {},
       "optional": [
@@ -696,25 +1446,261 @@
         "tooltip": "button"
       },
       "usedBy": [
+        "barChart",
+        "heatMap",
+        "lineChart",
+        "percentBarChart",
+        "pieChart",
+        "radarChart",
         "table"
       ],
+      "usedByVia": {
+        "barChart": "table",
+        "heatMap": "table",
+        "lineChart": "table",
+        "percentBarChart": "table",
+        "pieChart": "table",
+        "radarChart": "table"
+      },
+      "optionalUsedBy": [],
+      "optionalUsedByVia": {},
+      "groups": [
+        "common"
+      ],
+      "keywords": [
+        "data",
+        "navigation"
+      ],
+      "dependencyCount": 2,
+      "dependencyLabel": "2 dependencies",
+      "tags": [
+        "common",
+        "data",
+        "navigation",
+        "2 dependencies"
+      ]
+    },
+    {
+      "id": "paretoChart",
+      "name": "ParetoChart",
+      "summary": "ParetoChart ranks items from the largest and shows how quickly they add up, e.g. the reasons for returns: each row has a bar, its value, its share and the running total.",
+      "kind": "visual",
+      "path": "components/dashboard/paretoChart",
+      "libraryPath": "source/components/dashboard/paretoChart",
+      "group": "dashboard",
+      "directDependencies": [
+        "numberFormat"
+      ],
+      "directOptional": [],
+      "hasAdjustment": true,
+      "dependencies": [
+        "numberFormat"
+      ],
+      "dependencyVia": {},
+      "optional": [],
+      "optionalVia": {},
+      "usedBy": [],
       "usedByVia": {},
       "optionalUsedBy": [],
       "optionalUsedByVia": {},
       "groups": [
-        "basic"
+        "dashboard"
       ],
       "keywords": [
-        "basic",
+        "data"
+      ],
+      "dependencyCount": 1,
+      "dependencyLabel": "1 dependency",
+      "tags": [
+        "dashboard",
         "data",
-        "navigation",
         "1 dependency"
+      ]
+    },
+    {
+      "id": "percentBarChart",
+      "name": "PercentBarChart",
+      "summary": "PercentBarChart shows how a whole splits into parts, period by period: every bar is 100% of its period, divided into the shares of two to five series, e.g. the share of each sales channel per month.",
+      "kind": "visual",
+      "path": "components/dashboard/percentBarChart",
+      "libraryPath": "source/components/dashboard/percentBarChart",
+      "group": "dashboard",
+      "directDependencies": [
+        "axesFrame",
+        "button",
+        "chartColors",
+        "chartLegend",
+        "numberFormat",
+        "sizeWatcher",
+        "table"
+      ],
+      "directOptional": [],
+      "hasAdjustment": true,
+      "dependencies": [
+        "axesFrame",
+        "button",
+        "chartColors",
+        "chartLegend",
+        "loader",
+        "message",
+        "numberFormat",
+        "pagination",
+        "sizeWatcher",
+        "table"
+      ],
+      "dependencyVia": {
+        "loader": "table",
+        "message": "table",
+        "pagination": "table"
+      },
+      "optional": [
+        "tooltip"
+      ],
+      "optionalVia": {
+        "tooltip": "button"
+      },
+      "usedBy": [],
+      "usedByVia": {},
+      "optionalUsedBy": [],
+      "optionalUsedByVia": {},
+      "groups": [
+        "dashboard"
+      ],
+      "keywords": [
+        "data"
+      ],
+      "dependencyCount": 10,
+      "dependencyLabel": "10 dependencies",
+      "tags": [
+        "dashboard",
+        "data",
+        "10 dependencies"
+      ]
+    },
+    {
+      "id": "pieChart",
+      "name": "PieChart",
+      "summary": "PieChart shows how a whole splits into a few parts, as a pie or as a donut with the total in its centre, e.g. the sales of each channel this month.",
+      "kind": "visual",
+      "path": "components/dashboard/pieChart",
+      "libraryPath": "source/components/dashboard/pieChart",
+      "group": "dashboard",
+      "directDependencies": [
+        "button",
+        "chartColors",
+        "chartLegend",
+        "numberFormat",
+        "sizeWatcher",
+        "table"
+      ],
+      "directOptional": [],
+      "hasAdjustment": true,
+      "dependencies": [
+        "button",
+        "chartColors",
+        "chartLegend",
+        "loader",
+        "message",
+        "numberFormat",
+        "pagination",
+        "sizeWatcher",
+        "table"
+      ],
+      "dependencyVia": {
+        "loader": "table",
+        "message": "table",
+        "pagination": "table"
+      },
+      "optional": [
+        "tooltip"
+      ],
+      "optionalVia": {
+        "tooltip": "button"
+      },
+      "usedBy": [],
+      "usedByVia": {},
+      "optionalUsedBy": [],
+      "optionalUsedByVia": {},
+      "groups": [
+        "dashboard"
+      ],
+      "keywords": [
+        "data"
+      ],
+      "dependencyCount": 9,
+      "dependencyLabel": "9 dependencies",
+      "tags": [
+        "dashboard",
+        "data",
+        "9 dependencies"
+      ]
+    },
+    {
+      "id": "radarChart",
+      "name": "RadarChart",
+      "summary": "RadarChart compares several measures at once, on 3 to 9 branches that share one scale, e.g. the skills of two teams from 0 to 10.",
+      "kind": "visual",
+      "path": "components/dashboard/radarChart",
+      "libraryPath": "source/components/dashboard/radarChart",
+      "group": "dashboard",
+      "directDependencies": [
+        "button",
+        "chartColors",
+        "chartLegend",
+        "numberFormat",
+        "sizeWatcher",
+        "table"
+      ],
+      "directOptional": [],
+      "hasAdjustment": true,
+      "dependencies": [
+        "button",
+        "chartColors",
+        "chartLegend",
+        "loader",
+        "message",
+        "numberFormat",
+        "pagination",
+        "sizeWatcher",
+        "table"
+      ],
+      "dependencyVia": {
+        "loader": "table",
+        "message": "table",
+        "pagination": "table"
+      },
+      "optional": [
+        "tooltip"
+      ],
+      "optionalVia": {
+        "tooltip": "button"
+      },
+      "usedBy": [],
+      "usedByVia": {},
+      "optionalUsedBy": [],
+      "optionalUsedByVia": {},
+      "groups": [
+        "dashboard"
+      ],
+      "keywords": [
+        "data"
+      ],
+      "dependencyCount": 9,
+      "dependencyLabel": "9 dependencies",
+      "tags": [
+        "dashboard",
+        "data",
+        "9 dependencies"
       ]
     },
     {
       "id": "searchBox",
       "name": "SearchBox",
       "summary": "SearchBox is the field where a user types what to look for.",
+      "kind": "visual",
+      "path": "components/common/searchBox",
+      "libraryPath": "source/components/common/searchBox",
+      "group": "common",
       "directDependencies": [
         "button",
         "checkboxRadio",
@@ -744,10 +1730,15 @@
       "optionalUsedBy": [],
       "optionalUsedByVia": {},
       "groups": [
-        "complex"
+        "common"
       ],
       "keywords": [
-        "complex",
+        "inputs"
+      ],
+      "dependencyCount": 4,
+      "dependencyLabel": "4 dependencies",
+      "tags": [
+        "common",
         "inputs",
         "4 dependencies"
       ]
@@ -756,10 +1747,18 @@
       "id": "select",
       "name": "Select",
       "summary": "Select lets a user choose one option, or several, from a predefined list: a country, a role, product colours.",
-      "directDependencies": [],
+      "kind": "visual",
+      "path": "components/common/select",
+      "libraryPath": "source/components/common/select",
+      "group": "common",
+      "directDependencies": [
+        "sizeWatcher"
+      ],
       "directOptional": [],
       "hasAdjustment": true,
-      "dependencies": [],
+      "dependencies": [
+        "sizeWatcher"
+      ],
       "dependencyVia": {},
       "optional": [],
       "optionalVia": {},
@@ -768,18 +1767,27 @@
       "optionalUsedBy": [],
       "optionalUsedByVia": {},
       "groups": [
-        "basic"
+        "common"
       ],
       "keywords": [
-        "basic",
+        "inputs"
+      ],
+      "dependencyCount": 1,
+      "dependencyLabel": "1 dependency",
+      "tags": [
+        "common",
         "inputs",
-        "no dependency"
+        "1 dependency"
       ]
     },
     {
       "id": "sideNavigation",
       "name": "SideNavigation",
       "summary": "SideNavigation is the application's main menu at the side of the screen.",
+      "kind": "visual",
+      "path": "components/common/sideNavigation",
+      "libraryPath": "source/components/common/sideNavigation",
+      "group": "common",
       "directDependencies": [
         "button",
         "message"
@@ -802,19 +1810,114 @@
       "optionalUsedBy": [],
       "optionalUsedByVia": {},
       "groups": [
-        "complex"
+        "common"
       ],
       "keywords": [
-        "complex",
+        "layout",
+        "navigation"
+      ],
+      "dependencyCount": 2,
+      "dependencyLabel": "2 dependencies",
+      "tags": [
+        "common",
         "layout",
         "navigation",
         "2 dependencies"
       ]
     },
     {
+      "id": "sizeWatcher",
+      "name": "SizeWatcher",
+      "summary": "SizeWatcher tells a component when the space it has changed: a window made narrower, a phone turned, a side panel opened.",
+      "kind": "service",
+      "path": "components/services/sizeWatcher",
+      "libraryPath": "source/components/services/sizeWatcher",
+      "group": "services",
+      "directDependencies": [],
+      "directOptional": [],
+      "hasAdjustment": false,
+      "dependencies": [],
+      "dependencyVia": {},
+      "optional": [],
+      "optionalVia": {},
+      "usedBy": [
+        "appHeader",
+        "axesFrame",
+        "barChart",
+        "heatMap",
+        "lineChart",
+        "percentBarChart",
+        "pieChart",
+        "radarChart",
+        "select",
+        "table",
+        "textArea",
+        "topNavigation"
+      ],
+      "usedByVia": {},
+      "optionalUsedBy": [],
+      "optionalUsedByVia": {},
+      "groups": [
+        "services"
+      ],
+      "keywords": [
+        "layout"
+      ],
+      "dependencyCount": 0,
+      "dependencyLabel": "no dependency",
+      "tags": [
+        "services",
+        "layout",
+        "no dependency"
+      ]
+    },
+    {
+      "id": "sparkline",
+      "name": "Sparkline",
+      "summary": "Sparkline is a small chart of a series without axes or numbers, e.g. the visits of the last 12 weeks next to the visits of this week.",
+      "kind": "visual",
+      "path": "components/common/sparkline",
+      "libraryPath": "source/components/common/sparkline",
+      "group": "common",
+      "directDependencies": [
+        "numberFormat"
+      ],
+      "directOptional": [],
+      "hasAdjustment": true,
+      "dependencies": [
+        "numberFormat"
+      ],
+      "dependencyVia": {},
+      "optional": [],
+      "optionalVia": {},
+      "usedBy": [
+        "KPIcard"
+      ],
+      "usedByVia": {},
+      "optionalUsedBy": [],
+      "optionalUsedByVia": {},
+      "groups": [
+        "common"
+      ],
+      "keywords": [
+        "data"
+      ],
+      "dependencyCount": 1,
+      "dependencyLabel": "1 dependency",
+      "tags": [
+        "common",
+        "data",
+        "1 dependency"
+      ]
+    },
+    {
       "id": "stepper",
       "name": "Stepper",
       "summary": "Stepper shows a task split into ordered steps: where the user is, what is done and what is left.",
+      "kind": "visual",
+      "path": "components/common/stepper",
+      "libraryPath": "source/components/common/stepper",
+      "group": "common",
       "directDependencies": [
         "button",
         "loader"
@@ -837,10 +1940,17 @@
       "optionalUsedBy": [],
       "optionalUsedByVia": {},
       "groups": [
-        "complex"
+        "common"
       ],
       "keywords": [
-        "complex",
+        "containers",
+        "navigation",
+        "state"
+      ],
+      "dependencyCount": 2,
+      "dependencyLabel": "2 dependencies",
+      "tags": [
+        "common",
         "containers",
         "navigation",
         "state",
@@ -851,11 +1961,17 @@
       "id": "table",
       "name": "Table",
       "summary": "Table shows lists of records (orders, customers, invoices) in rows and columns.",
+      "kind": "visual",
+      "path": "components/common/table",
+      "libraryPath": "source/components/common/table",
+      "group": "common",
       "directDependencies": [
         "button",
         "loader",
         "message",
-        "pagination"
+        "numberFormat",
+        "pagination",
+        "sizeWatcher"
       ],
       "directOptional": [
         "tooltip"
@@ -865,34 +1981,58 @@
         "button",
         "loader",
         "message",
-        "pagination"
+        "numberFormat",
+        "pagination",
+        "sizeWatcher"
       ],
       "dependencyVia": {},
       "optional": [
         "tooltip"
       ],
       "optionalVia": {},
-      "usedBy": [],
+      "usedBy": [
+        "barChart",
+        "heatMap",
+        "lineChart",
+        "percentBarChart",
+        "pieChart",
+        "radarChart"
+      ],
       "usedByVia": {},
       "optionalUsedBy": [],
       "optionalUsedByVia": {},
       "groups": [
-        "complex"
+        "common"
       ],
       "keywords": [
-        "complex",
+        "data"
+      ],
+      "dependencyCount": 6,
+      "dependencyLabel": "6 dependencies",
+      "tags": [
+        "common",
         "data",
-        "4 dependencies"
+        "6 dependencies"
       ]
     },
     {
       "id": "textArea",
       "name": "TextArea",
       "summary": "TextArea is a multi-line field for free text such as comments, descriptions, notes or reasons.",
-      "directDependencies": [],
+      "kind": "visual",
+      "path": "components/common/textArea",
+      "libraryPath": "source/components/common/textArea",
+      "group": "common",
+      "directDependencies": [
+        "numberFormat",
+        "sizeWatcher"
+      ],
       "directOptional": [],
       "hasAdjustment": true,
-      "dependencies": [],
+      "dependencies": [
+        "numberFormat",
+        "sizeWatcher"
+      ],
       "dependencyVia": {},
       "optional": [],
       "optionalVia": {},
@@ -901,18 +2041,27 @@
       "optionalUsedBy": [],
       "optionalUsedByVia": {},
       "groups": [
-        "basic"
+        "common"
       ],
       "keywords": [
-        "basic",
+        "inputs"
+      ],
+      "dependencyCount": 2,
+      "dependencyLabel": "2 dependencies",
+      "tags": [
+        "common",
         "inputs",
-        "no dependency"
+        "2 dependencies"
       ]
     },
     {
       "id": "textInput",
       "name": "TextInput",
       "summary": "TextInput is a single-line field where the user types a value: text, e-mail address, password, web address, phone number or number.",
+      "kind": "visual",
+      "path": "components/common/textInput",
+      "libraryPath": "source/components/common/textInput",
+      "group": "common",
       "directDependencies": [
         "button"
       ],
@@ -933,10 +2082,15 @@
       "optionalUsedBy": [],
       "optionalUsedByVia": {},
       "groups": [
-        "basic"
+        "common"
       ],
       "keywords": [
-        "basic",
+        "inputs"
+      ],
+      "dependencyCount": 1,
+      "dependencyLabel": "1 dependency",
+      "tags": [
+        "common",
         "inputs",
         "1 dependency"
       ]
@@ -945,6 +2099,10 @@
       "id": "toggle",
       "name": "Toggle",
       "summary": "Toggle captures one yes/no decision.",
+      "kind": "visual",
+      "path": "components/common/toggle",
+      "libraryPath": "source/components/common/toggle",
+      "group": "common",
       "directDependencies": [],
       "directOptional": [],
       "hasAdjustment": true,
@@ -957,10 +2115,15 @@
       "optionalUsedBy": [],
       "optionalUsedByVia": {},
       "groups": [
-        "basic"
+        "common"
       ],
       "keywords": [
-        "basic",
+        "inputs"
+      ],
+      "dependencyCount": 0,
+      "dependencyLabel": "no dependency",
+      "tags": [
+        "common",
         "inputs",
         "no dependency"
       ]
@@ -969,6 +2132,10 @@
       "id": "tooltip",
       "name": "Tooltip",
       "summary": "Tooltip shows a short text next to an element when the user points at it or reaches it with the keyboard: the name of an icon-only button (\"Delete\"), the full text of a cut-off name, or a short explanation (\"Fill in the required fields first\").",
+      "kind": "visual",
+      "path": "components/common/tooltip",
+      "libraryPath": "source/components/common/tooltip",
+      "group": "common",
       "directDependencies": [],
       "directOptional": [],
       "hasAdjustment": true,
@@ -979,21 +2146,30 @@
       "usedBy": [],
       "usedByVia": {},
       "optionalUsedBy": [
+        "KPIcard",
         "accordion",
         "actionMenu",
         "appHeader",
+        "axesFrame",
         "badge",
+        "barChart",
         "breadcrumbs",
         "button",
         "calendar",
+        "chartLegend",
         "collapsiblePanel",
         "copyArea",
         "form",
+        "heatMap",
+        "lineChart",
         "loader",
         "message",
         "notification",
         "notificationsPanel",
         "pagination",
+        "percentBarChart",
+        "pieChart",
+        "radarChart",
         "searchBox",
         "sideNavigation",
         "stepper",
@@ -1001,27 +2177,39 @@
         "textInput",
         "topNavigation",
         "treeView",
+        "trendIndicator",
         "uploadFiles"
       ],
       "optionalUsedByVia": {
+        "KPIcard": "trendIndicator",
         "accordion": "button",
         "actionMenu": "button",
+        "axesFrame": "button",
+        "barChart": "button",
         "collapsiblePanel": "button",
         "copyArea": "button",
         "form": "button",
+        "heatMap": "button",
+        "lineChart": "button",
         "loader": "button",
         "message": "button",
         "notificationsPanel": "button",
         "pagination": "button",
+        "percentBarChart": "button",
+        "pieChart": "button",
+        "radarChart": "button",
         "searchBox": "button",
         "textInput": "button",
         "topNavigation": "button"
       },
       "groups": [
-        "basic"
+        "common"
       ],
-      "keywords": [
-        "basic",
+      "keywords": [],
+      "dependencyCount": 0,
+      "dependencyLabel": "no dependency",
+      "tags": [
+        "common",
         "no dependency"
       ]
     },
@@ -1029,13 +2217,19 @@
       "id": "topNavigation",
       "name": "TopNavigation",
       "summary": "TopNavigation is the application's main navigation as a horizontal bar, usually inside the page header.",
+      "kind": "visual",
+      "path": "components/common/topNavigation",
+      "libraryPath": "source/components/common/topNavigation",
+      "group": "common",
       "directDependencies": [
-        "button"
+        "button",
+        "sizeWatcher"
       ],
       "directOptional": [],
       "hasAdjustment": true,
       "dependencies": [
-        "button"
+        "button",
+        "sizeWatcher"
       ],
       "dependencyVia": {},
       "optional": [
@@ -1051,18 +2245,27 @@
       "optionalUsedBy": [],
       "optionalUsedByVia": {},
       "groups": [
-        "basic"
+        "common"
       ],
       "keywords": [
-        "basic",
+        "navigation"
+      ],
+      "dependencyCount": 2,
+      "dependencyLabel": "2 dependencies",
+      "tags": [
+        "common",
         "navigation",
-        "1 dependency"
+        "2 dependencies"
       ]
     },
     {
       "id": "treeView",
       "name": "TreeView",
       "summary": "TreeView shows information that has parents and children — folders and files, departments and people, categories and products — as a list the user opens level by level.",
+      "kind": "visual",
+      "path": "components/common/treeView",
+      "libraryPath": "source/components/common/treeView",
+      "group": "common",
       "directDependencies": [
         "button",
         "loader",
@@ -1087,10 +2290,17 @@
       "optionalUsedBy": [],
       "optionalUsedByVia": {},
       "groups": [
-        "complex"
+        "common"
       ],
       "keywords": [
-        "complex",
+        "data",
+        "inputs",
+        "navigation"
+      ],
+      "dependencyCount": 3,
+      "dependencyLabel": "3 dependencies",
+      "tags": [
+        "common",
         "data",
         "inputs",
         "navigation",
@@ -1098,20 +2308,71 @@
       ]
     },
     {
-      "id": "uploadFiles",
-      "name": "UploadFiles",
-      "summary": "UploadFiles lets the user add files to a form: an invoice, a contract, photos of a damage, a profile picture.",
+      "id": "trendIndicator",
+      "name": "TrendIndicator",
+      "summary": "TrendIndicator shows how a value changed, at a glance: an arrow and the signed change, e.g. \"↑ +4.2%\", in green when the change is good and in red when it is bad.",
+      "kind": "visual",
+      "path": "components/common/trendIndicator",
+      "libraryPath": "source/components/common/trendIndicator",
+      "group": "common",
       "directDependencies": [
-        "button",
-        "loader"
+        "numberFormat"
       ],
       "directOptional": [
         "tooltip"
       ],
       "hasAdjustment": true,
       "dependencies": [
+        "numberFormat"
+      ],
+      "dependencyVia": {},
+      "optional": [
+        "tooltip"
+      ],
+      "optionalVia": {},
+      "usedBy": [
+        "KPIcard"
+      ],
+      "usedByVia": {},
+      "optionalUsedBy": [],
+      "optionalUsedByVia": {},
+      "groups": [
+        "common"
+      ],
+      "keywords": [
+        "state"
+      ],
+      "dependencyCount": 1,
+      "dependencyLabel": "1 dependency",
+      "tags": [
+        "common",
+        "state",
+        "1 dependency"
+      ]
+    },
+    {
+      "id": "uploadFiles",
+      "name": "UploadFiles",
+      "summary": "UploadFiles lets the user add files to a form: an invoice, a contract, photos of a damage, a profile picture.",
+      "kind": "visual",
+      "path": "components/common/uploadFiles",
+      "libraryPath": "source/components/common/uploadFiles",
+      "group": "common",
+      "directDependencies": [
+        "announcer",
         "button",
-        "loader"
+        "loader",
+        "numberFormat"
+      ],
+      "directOptional": [
+        "tooltip"
+      ],
+      "hasAdjustment": true,
+      "dependencies": [
+        "announcer",
+        "button",
+        "loader",
+        "numberFormat"
       ],
       "dependencyVia": {},
       "optional": [
@@ -1123,31 +2384,70 @@
       "optionalUsedBy": [],
       "optionalUsedByVia": {},
       "groups": [
-        "complex"
+        "common"
       ],
       "keywords": [
-        "complex",
+        "inputs"
+      ],
+      "dependencyCount": 4,
+      "dependencyLabel": "4 dependencies",
+      "tags": [
+        "common",
         "inputs",
-        "2 dependencies"
+        "4 dependencies"
       ]
     }
   ],
   "keywords": [
     "actions",
-    "basic",
-    "complex",
     "containers",
     "data",
     "inputs",
     "layout",
     "navigation",
     "state",
-    "time/date",
-    "no dependency",
-    "1 dependency",
-    "2 dependencies",
-    "3 dependencies",
-    "4 dependencies",
-    "11 dependencies"
+    "time/date"
+  ],
+  "dependencyCounts": [
+    {
+      "count": 0,
+      "label": "no dependency"
+    },
+    {
+      "count": 1,
+      "label": "1 dependency"
+    },
+    {
+      "count": 2,
+      "label": "2 dependencies"
+    },
+    {
+      "count": 3,
+      "label": "3 dependencies"
+    },
+    {
+      "count": 4,
+      "label": "4 dependencies"
+    },
+    {
+      "count": 6,
+      "label": "6 dependencies"
+    },
+    {
+      "count": 8,
+      "label": "8 dependencies"
+    },
+    {
+      "count": 9,
+      "label": "9 dependencies"
+    },
+    {
+      "count": 10,
+      "label": "10 dependencies"
+    },
+    {
+      "count": 12,
+      "label": "12 dependencies"
+    }
   ]
 }

@@ -1,6 +1,6 @@
 // sideNavigation.test.mjs
 //
-// The "auto" cases of source/components-js/sideNavigation/sideNavigationTESTS.md, by ID. Each case receives t (see
+// The "auto" cases of sideNavigationTESTS.md (in the component's folder), by ID. Each case receives t (see
 // tools/component-tests.mjs). Cases that need an element option (drawerToggleHost) render through mount(), which
 // evaluates the configuration in the page with record(name) in scope; the instance is still harness.instance.
 
@@ -24,9 +24,9 @@ async function mount( t, source )
 {
     return t.page.evaluate(async ( [ code, id ] ) =>
     {
-        [ 'sideNavigation', 'button', 'message', 'tooltip' ].forEach(sheet => { const href = `/source/components-js/${sheet}/${sheet}.css`; if ( !document.querySelector(`link[href="${href}"]`) ) { document.head.appendChild(Object.assign(document.createElement('link'),{ rel:'stylesheet', href })); } });
+        [ 'sideNavigation', 'button', 'message', 'tooltip' ].forEach(sheet => { const href = componentUrl(sheet,`${sheet}.css`); if ( !document.querySelector(`link[href="${href}"]`) ) { document.head.appendChild(Object.assign(document.createElement('link'),{ rel:'stylesheet', href })); } });
         if ( !document.querySelector('#page-header') ) { document.body.prepend(Object.assign(document.createElement('header'),{ id:'page-header', innerHTML:'<span id="menu-host"></span> Header' })); }
-        const { renderSideNavigation } = await import('/source/components-js/sideNavigation/sideNavigationIndex.js');
+        const { renderSideNavigation } = await import(componentUrl('sideNavigation','sideNavigationIndex.js'));
         const record = name => ( ...args ) => { window.harness.calls.push({ name, args:args.map(arg => ( arg && typeof arg.destroy === 'function' ? `instance(${id})` : arg instanceof Event ? `Event(${arg.type})` : arg )) }); };
         window.harness.instance = renderSideNavigation(document.querySelector('#host'),{ id, ...new Function('record',`return (${code});`)(record) });
         await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));

@@ -1,6 +1,6 @@
 // chip.test.mjs
 //
-// The "auto" cases of source/components-js/chip/chipTESTS.md, by ID. Each case receives t (see
+// The "auto" cases of chipTESTS.md (in the component's folder), by ID. Each case receives t (see
 // tools/component-tests.mjs). The harness renders through renderChips(container, configs, onRemove): the "config" is
 // the collection, and onRemove is passed as a { $callback } value in args.
 
@@ -65,7 +65,7 @@ export const cases =
     'T-08':async t =>
     {
         t.equal(await t.render('not a list',RECORD),null,'not a list');
-        t.equal(await t.page.evaluate(async () => { const { renderChips } = await import('/source/components-js/chip/chipIndex.js'); return renderChips(null,[]); }),null,'no container');
+        t.equal(await t.page.evaluate(async () => { const { renderChips } = await import(componentUrl('chip','chipIndex.js')); return renderChips(null,[]); }),null,'no container');
         t.assert(await t.render([ { label:'' }, { label:'X', removable:true }, { label:'Bad bg', backgroundToken:'red' }, { label:'Bad colour', colorToken:'blue' }, { id:'d', label:'One', removable:true }, { id:'d', label:'Two', removable:true }, { label:'Fine' } ],RECORD),'the valid chips render');
         t.equal(await errors(t),[ 'CONFIGS_NOT_ARRAY', 'CONTAINER_REQUIRED', 'LABEL_REQUIRED', 'ID_REQUIRED_WHEN_REMOVABLE', 'INVALID_BACKGROUND_TOKEN', 'INVALID_COLOR_TOKEN', 'DUPLICATE_ID' ],'errors');
         t.equal(await t.page.$$eval('#host .ui-chip',items => items.map(item => item.textContent.replace('×','').trim())),[ 'One', 'Fine' ],'invalid chips are omitted');

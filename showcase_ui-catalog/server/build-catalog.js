@@ -1,7 +1,7 @@
 // build-catalog.js
 //
 // CATALOG BUILDER ("npm run catalog").
-// Reads the component copies in client/components (their imports and READMEs) and server/catalog-rules.json,
+// Reads the library's components in place (libraryFiles.js, either folder layout: their imports and READMEs) and server/catalog-rules.json,
 // computes dependencies, groups and keywords, writes client/data/catalog.json and prints the result.
 // Dependencies are counted in full: the components a component imports (direct) and, recursively, everything those
 // import (indirect, "through" a direct one). Groups, dependency keywords, "Uses" and "Used by" all use the full list.
@@ -13,11 +13,12 @@ import { mkdir, readdir, readFile, stat, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { SERVER_CONFIG } from './serverConfig.js';
 import { reportServerIssue } from './serverErrors.js';
+import { listComponentFolders, listGroupFolders, readLibraryVersion } from './libraryFiles.js';
 
 // Matches imports of another component's public entry point: from '../button/buttonIndex.js'.
-const COMPONENT_IMPORT = /from\s+['"]\.\.\/([A-Za-z0-9]+)\/\1Index\.js['"]/g;
+const COMPONENT_IMPORT = /from\s+['"](?:\.\.\/)+(?:[A-Za-z0-9_-]+\/)*([A-Za-z0-9]+)\/\1Index\.js['"]/g;
 // Matches dynamic imports of another component's public entry point: import('../tooltip/tooltipIndex.js').
-const OPTIONAL_IMPORT = /import\(\s*['"]\.\.\/([A-Za-z0-9]+)\/\1Index\.js['"]\s*\)/g;
+const OPTIONAL_IMPORT = /import\(\s*['"](?:\.\.\/)+(?:[A-Za-z0-9_-]+\/)*([A-Za-z0-9]+)\/\1Index\.js['"]\s*\)/g;
 
 // Returns whether a path exists.
 async function exists( target ) { return Boolean(await stat(target).catch(() => null)); }
@@ -55,16 +56,20 @@ function readReadmeSummary( readme )
 // and whether client/adjustments/<id>.js exists.
 async function readComponent( id )
 {
-    const folder = path.join(SERVER_CONFIG.componentsDir,id);
+    const { folder, url, libraryPath, group } = listComponentFolders().find(component => component.id === id);
+    const where = { path:url, libraryPath, group };   // web address and library path of the folder (either layout), its group
     const files = await readdir(folder);
     const sources = await Promise.all(files.filter(file => file.endsWith('.js')).map(file => readFile(path.join(folder,file),'utf8')));
     const importsOf = pattern => [ ...new Set(sources.flatMap(source => [ ...source.matchAll(pattern) ].map(match => match[1]))) ].filter(name => name !== id).sort();
     const directDependencies = importsOf(COMPONENT_IMPORT);
     const directOptional = importsOf(OPTIONAL_IMPORT).filter(name => !directDependencies.includes(name));
     const readmeFile = path.join(folder,`${id}README.md`);
-    if ( !( await exists(readmeFile) ) ) { reportServerIssue('README_MISSING',{ id:'catalog', value:id }); return { id, name:id, summary:'', directDependencies, directOptional, hasAdjustment:false }; }
-    const { name, summary } = readReadmeSummary(await readFile(readmeFile,'utf8'));
-    return { id, name:name || id, summary, directDependencies, directOptional, hasAdjustment:await exists(path.join(SERVER_CONFIG.adjustmentsDir,`${id}.js`)) };
+    if ( !( await exists(readmeFile) ) ) { reportServerIssue('README_MISSING',{ id:'catalog', value:id }); return { id, name:id, summary:'', ...where, directDependencies, directOptional, hasAdjustment:false }; }
+    const readme = await readFile(readmeFile,'utf8');
+    const { name, summary } = readReadmeSummary(readme);
+    // A service is marked "Kind: service" in its Contracts line (guidelines §19.4).
+    const kind = /\*\*Contracts:\*\*\s*Kind:\s*service\b/.test(readme) ? 'service' : 'visual';
+    return { id, name:name || id, summary, kind, ...where, directDependencies, directOptional, hasAdjustment:await exists(path.join(SERVER_CONFIG.adjustmentsDir,`${id}.js`)) };
 }
 
 // Completes every component with its full dependency list: the direct imports and, recursively, theirs.
@@ -101,19 +106,18 @@ function resolveDependencies( components )
     });
 }
 
-// Returns the component ids a group rule selects; unknown hand-picked ids are reported and ignored.
-function selectGroupMembers( group, components )
+// Returns the menu groups: the library's group folders, in the order of rules.groupMenu, then the others alphabetically;
+// each with its label and description (group.json), icon and components (sorted by name).
+function buildGroups( components, rules )
 {
-    const rule = group.rule ?? {};
-    const known = new Set(components.map(component => component.id));
-    if ( Array.isArray(rule.components) )
+    const menu = rules.groupMenu ?? [], folders = listGroupFolders();
+    const position = id => { const index = menu.findIndex(entry => entry.id === id); return index < 0 ? menu.length : index; };
+    menu.filter(entry => !folders.some(group => group.id === entry.id)).forEach(entry => reportServerIssue('UNKNOWN_COMPONENT',{ id:'catalog', key:'groupMenu', value:entry.id }));
+    return [ ...folders ].sort(( a, b ) => position(a.id) - position(b.id) || ( a.id < b.id ? -1 : 1 )).map(group => (
     {
-        rule.components.filter(id => !known.has(id)).forEach(id => reportServerIssue('UNKNOWN_COMPONENT',{ id:'catalog', key:`group "${group.id}"`, value:id }));
-        return components.filter(component => rule.components.includes(component.id)).map(component => component.id);
-    }
-    return components.filter(component =>
-        ( rule.maxDependencies === undefined || component.dependencies.length <= rule.maxDependencies )
-        && ( rule.minDependencies === undefined || component.dependencies.length >= rule.minDependencies )).map(component => component.id);
+        id:group.id, label:group.label, icon:menu.find(entry => entry.id === group.id)?.icon ?? 'fa-solid fa-folder', description:group.description,
+        components:components.filter(component => component.group === group.id).map(component => component.id)
+    }));
 }
 
 // Returns the dependency keyword of a component from rules.dependencyKeywords ("{count}" is replaced by the number),
@@ -130,7 +134,7 @@ function buildCatalog( components, rules )
 {
     const known = new Set(components.map(component => component.id));
     const byName = ( a, b ) => a.name.localeCompare(b.name);
-    const groups = ( rules.groups ?? [] ).map(group => ( { id:group.id, label:group.label, icon:group.icon ?? '', description:group.description ?? '', components:selectGroupMembers(group,[ ...components ].sort(byName)) } ));
+    const groups = buildGroups([ ...components ].sort(byName),rules);
     const keywordRules = rules.keywords ?? {};
     Object.entries(keywordRules).forEach(( [ keyword, ids ] ) => ids.filter(id => !known.has(id)).forEach(id => reportServerIssue('UNKNOWN_COMPONENT',{ id:'catalog', key:`keyword "${keyword}"`, value:id })));
     const entries = [ ...components ].sort(byName).map(component =>
@@ -146,14 +150,17 @@ function buildCatalog( components, rules )
         const optionalConsumers = components.filter(other => ( other.optional ?? [] ).includes(component.id));
         const optionalUsedBy = optionalConsumers.map(other => other.id).sort();
         const optionalUsedByVia = Object.fromEntries(optionalConsumers.filter(other => other.optionalVia?.[component.id]).map(other => [ other.id, other.optionalVia[component.id] ]));
-        const dependencyIds = dependencyKeyword(component.dependencies.length,rules.dependencyKeywords);
-        return { ...component, usedBy, usedByVia, optionalUsedBy, optionalUsedByVia, groups:groupIds, keywords:[ ...groupIds, ...keywords, ...( dependencyIds ? [ dependencyIds ] : [] ) ] };
+        const dependencyLabel = dependencyKeyword(component.dependencies.length,rules.dependencyKeywords);
+        // three separate criteria: the group, the hand-picked keywords (none, one or more) and the number of dependencies;
+        // tags = all three together, for the Chips under a component's title
+        return { ...component, usedBy, usedByVia, optionalUsedBy, optionalUsedByVia, groups:groupIds, keywords, dependencyCount:component.dependencies.length, dependencyLabel,
+            tags:[ ...new Set([ ...groupIds, ...keywords, ...( dependencyLabel ? [ dependencyLabel ] : [] ) ]) ] };
     });
-    // Keyword list: the group and hand-picked keywords alphabetically, then the dependency keywords by number.
-    const byCount = [ ...entries ].sort(( a, b ) => a.dependencies.length - b.dependencies.length);
-    const counted = new Set(byCount.map(entry => dependencyKeyword(entry.dependencies.length,rules.dependencyKeywords)).filter(Boolean));
-    const named = [ ...new Set(entries.flatMap(entry => entry.keywords)) ].filter(keyword => !counted.has(keyword)).sort();
-    return { generatedAt:new Date().toISOString(), groups, components:entries, keywords:[ ...named, ...counted ] };
+    // Search criteria: the keywords alphabetically, the dependency counts that occur, from the smallest.
+    const keywordList = [ ...new Set(entries.flatMap(entry => entry.keywords)) ].sort();
+    const counts = [ ...new Set(entries.map(entry => entry.dependencyCount)) ].sort(( a, b ) => a - b);
+    const dependencyCounts = counts.map(count => ( { count, label:dependencyKeyword(count,rules.dependencyKeywords) || String(count) } ));
+    return { generatedAt:new Date().toISOString(), version:readLibraryVersion(), groups, components:entries, keywords:keywordList, dependencyCounts };
 }
 
 // Prints the resulting assignment as a readable table.
@@ -177,11 +184,8 @@ async function buildCatalogFile()
     try { rules = JSON.parse(await readFile(SERVER_CONFIG.catalogRulesFile,'utf8')); }
     catch ( error ) { reportServerIssue('CATALOG_RULES_INVALID',{ id:'catalog', path:SERVER_CONFIG.catalogRulesFile, reason:error.message }); process.exitCode = 1; return; }
 
-    const entries = await readdir(SERVER_CONFIG.componentsDir,{ withFileTypes:true }).catch(() => []);
-    const folders = entries.filter(entry => entry.isDirectory()).map(entry => entry.name);
-    const checks = await Promise.all(folders.map(id => exists(path.join(SERVER_CONFIG.componentsDir,id,`${id}Index.js`))));
-    const ids = folders.filter(( id, index ) => checks[index]);
-    if ( !ids.length ) { reportServerIssue('COMPONENTS_NOT_FOUND',{ id:'catalog', path:SERVER_CONFIG.componentsDir }); process.exitCode = 1; return; }
+    const ids = listComponentFolders().map(component => component.id);
+    if ( !ids.length ) { reportServerIssue('COMPONENTS_NOT_FOUND',{ id:'catalog', path:SERVER_CONFIG.sourceDir }); process.exitCode = 1; return; }
 
     const catalog = buildCatalog(resolveDependencies(await Promise.all(ids.map(readComponent))),rules);
     await mkdir(path.dirname(SERVER_CONFIG.catalogFile),{ recursive:true });

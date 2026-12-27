@@ -1,0 +1,5 @@
+{
+  "label": "Common components",
+  "description": "General interface components, small indicators included.",
+  "uses": [ "services" ]
+}

@@ -1,6 +1,6 @@
 // loader.test.mjs
 //
-// The "auto" cases of source/components-js/loader/loaderTESTS.md, by ID. Each case receives t (see
+// The "auto" cases of loaderTESTS.md (in the component's folder), by ID. Each case receives t (see
 // tools/component-tests.mjs). Short times keep the cases quick: shown after 100 ms, at least 300 ms on screen, the end
 // shown for 300 ms, unless a case says otherwise. Cases that need a region (EDGE, OVERLAY) or an element as target
 // render through mount(), which puts #host inside <section id="region"> (with a button before it) and evaluates the
@@ -30,8 +30,8 @@ async function mount( t, source, { tall = false, positioned = false } = {} )
             if ( flags.positioned ) { const box = Object.assign(document.createElement('div'),{ id:'box' }); box.style.position = 'relative'; box.appendChild(host); region.appendChild(box); }
             else { region.appendChild(host); }
         }
-        [ 'loader', 'button' ].forEach(sheet => { const href = `/source/components-js/${sheet}/${sheet}.css`; if ( !document.querySelector(`link[href="${href}"]`) ) { document.head.appendChild(Object.assign(document.createElement('link'),{ rel:'stylesheet', href })); } });
-        const { renderLoader } = await import('/source/components-js/loader/loaderIndex.js');
+        [ 'loader', 'button' ].forEach(sheet => { const href = componentUrl(sheet,`${sheet}.css`); if ( !document.querySelector(`link[href="${href}"]`) ) { document.head.appendChild(Object.assign(document.createElement('link'),{ rel:'stylesheet', href })); } });
+        const { renderLoader } = await import(componentUrl('loader','loaderIndex.js'));
         const record = name => ( ...args ) => { window.harness.calls.push({ name, args:args.map(arg => ( arg && typeof arg.destroy === 'function' ? `instance(${id})` : arg )) }); };
         const config = new Function('record',`return (${code});`)(record);
         window.harness.instance = renderLoader(document.querySelector('#host'),{ id, ...config });

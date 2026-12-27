@@ -16,7 +16,7 @@ const AVATAR = 'data:image/svg+xml;utf8,' + encodeURIComponent('<svg xmlns="http
 const BELL = 'fa-solid fa-bell';
 const ICONS = [ 'fa-solid fa-bell', 'fa-solid fa-envelope', 'fa-solid fa-user' ];
 const PANEL_FIELDS = [ 'contentType', 'contentIcon', 'contentText', 'corner', 'indicatorType', 'shape', 'indicatorText', 'background' ];
-// Background of the shape when the "background" checkbox is checked, with a text/icon colour of good contrast (6.6:1 in the showcase look).
+// Background of the shape when the "background" checkbox is checked, with a text/icon colour of good contrast (13.8:1 with the library colours).
 const BACKGROUND = { backgroundToken:'--c-accent', colorToken:'--c-on-accent' };
 
 // Returns a randomly generated picture (inline SVG): a person shape on a random background colour.
@@ -32,7 +32,12 @@ function randomImage()
 
 export default
 {
-    // tooltipMode TOOLTIP loads the Tooltip module: its showcase styling is loaded too.
+    // panel help shortened to at most 4 lines (the README keeps the full text)
+    descriptions:
+    {
+        'tooltipMode':'How a clickable notification shows its label: NONE, TITLE (the browser\'s tooltip, mouse only) or TOOLTIP (also on keyboard focus; needs tooltip.css).'
+    },
+    // tooltipMode TOOLTIP loads the Tooltip module: its stylesheet is loaded too.
     uses:[ 'tooltip' ],
     hide:[ 'label', 'icon', 'image', 'text', 'size', 'clickable', 'disabled', 'border', 'colorToken', 'backgroundToken', 'indicator', 'texts.count' ],
     fields:

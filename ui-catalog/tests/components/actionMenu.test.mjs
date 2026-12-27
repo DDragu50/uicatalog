@@ -1,6 +1,6 @@
 // actionMenu.test.mjs
 //
-// The "auto" cases of source/components-js/actionMenu/actionMenuTESTS.md, by ID. Each case receives t (see
+// The "auto" cases of actionMenuTESTS.md (in the component's folder), by ID. Each case receives t (see
 // tools/component-tests.mjs). onAction is the third render argument, passed as a { $callback } value in args.
 
 const ID = 'more';

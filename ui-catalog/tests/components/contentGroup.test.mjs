@@ -1,6 +1,6 @@
 // contentGroup.test.mjs
 //
-// The "auto" cases of source/components-js/contentGroup/contentGroupTESTS.md, by ID. Each case receives t (see
+// The "auto" cases of contentGroupTESTS.md (in the component's folder), by ID. Each case receives t (see
 // tools/component-tests.mjs). Children are the third render argument: strings (static HTML) go through args as they
 // are; mount() renders with real functions when a case needs child instances.
 
@@ -16,9 +16,9 @@ async function mount( t, configSource, childrenSource )
 {
     return t.page.evaluate(async ( [ config, children, id ] ) =>
     {
-        const href = '/source/components-js/contentGroup/contentGroup.css';
+        const href = componentUrl('contentGroup','contentGroup.css');
         if ( !document.querySelector(`link[href="${href}"]`) ) { document.head.appendChild(Object.assign(document.createElement('link'),{ rel:'stylesheet', href })); }
-        const { renderContentGroup } = await import('/source/components-js/contentGroup/contentGroupIndex.js');
+        const { renderContentGroup } = await import(componentUrl('contentGroup','contentGroupIndex.js'));
         window.destroyed = [];
         window.harness.instance = renderContentGroup(document.querySelector('#host'),{ id, ...new Function(`return (${config});`)() },new Function('renderContentGroup',`return (${children});`)(renderContentGroup));
         return window.harness.instance ? id : null;

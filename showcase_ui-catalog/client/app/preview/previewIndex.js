@@ -1,7 +1,7 @@
 // previewIndex.js
 //
 // LIVE EXAMPLE (runs inside preview.html, in a frame of the component page).
-// Renders one component with the showcase styling, wires its callbacks so they are reported, and reports the
+// Renders one component with the library's styling, wires its callbacks so they are reported, and reports the
 // instance's public state, the developer messages and the page height to the component page.
 // The component page talks to it through window.showcasePreview: connect(handler), render(request).
 // A request with a gallery renders the "States" table instead: one column per value of an option, one row per state.
@@ -11,6 +11,7 @@
 // the component element. The look therefore always follows the stylesheets actually loaded. The gallery cells are inert.
 
 import { reportAppIssue } from '../appErrors.js';
+import { componentFileUrl } from '../componentPaths.js';
 
 // Zero-argument getters reported as "state" when the instance has them.
 const STATE_GETTERS = [ 'getValue', 'getError', 'getState', 'getStatus', 'isDisabled', 'isDirty', 'isRail', 'getExpandedIds', 'getItems', 'getValues', 'getSelection', 'getSort', 'getPage', 'getItemsPerPage', 'getVisibleColumns', 'getLabelPosition', 'getMandatoryState' ];
@@ -63,14 +64,17 @@ function setPath( target, path, value )
     parent[last] = value;
 }
 
-// Adds the showcase stylesheets the component needs (once each) and waits until they are loaded.
-function ensureStylesheets( names )
+// Adds the library stylesheets the component needs (once each) and waits until they are loaded.
+async function ensureStylesheets( names )
 {
-    const pending = names.filter(name => !document.querySelector(`link[data-component="${name}"]`)).map(name => new Promise(resolve =>
+    const missing = names.filter(name => !document.querySelector(`link[data-component="${name}"]`));
+    const addresses = await Promise.all(missing.map(name => componentFileUrl(name,`${name}.css`)));
+    const pending = missing.map(( name, index ) => new Promise(resolve =>
     {
+        if ( document.querySelector(`link[data-component="${name}"]`) ) { resolve(); return; }
         const link = document.createElement('link');
         link.rel = 'stylesheet';
-        link.href = `showcase-styling/${name}.css`;
+        link.href = addresses[index];
         link.dataset.component = name;
         link.addEventListener('load',resolve,{ once:true });
         link.addEventListener('error',resolve,{ once:true });
@@ -149,7 +153,7 @@ async function renderGallery( request )
     stage.replaceChildren();
     report({ kind:'start' });
     await ensureStylesheets(request.stylesheets);
-    const module = await import(`../../components/${request.componentId}/${request.componentId}Index.js`);
+    const module = await import(await componentFileUrl(request.componentId,`${request.componentId}Index.js`));
     if ( current !== version ) { return; }
     forceStateRules();
     const { rowPath, rowValues, disabledPath, columns } = request.gallery;
@@ -185,13 +189,13 @@ async function renderExamples( request )
     stage.replaceChildren();
     report({ kind:'start' });
     await ensureStylesheets(request.stylesheets);
-    const module = await import(`../../components/${request.componentId}/${request.componentId}Index.js`);
+    const module = await import(await componentFileUrl(request.componentId,`${request.componentId}Index.js`));
     if ( current !== version ) { return; }
     const escape = value => String(value).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
     const wrapper = document.createElement('div');
     wrapper.className = 'app-examples';
     wrapper.innerHTML = request.examples.map(( group, groupIndex ) => `<section class="app-examples-group" aria-labelledby="examples-title-${groupIndex}">`
-        + `<h2 class="app-examples-title" id="examples-title-${groupIndex}">${escape(group.title)}</h2><ul class="app-examples-list${group.fit ? ' app-examples-list-fit' : ''}">`
+        + `<h2 class="app-examples-title" id="examples-title-${groupIndex}">${escape(group.title)}</h2><ul class="app-examples-list${group.fit ? ' app-examples-list-fit' : ''}${group.wide ? ' app-examples-list-wide' : ''}">`
         + group.items.map(item => `<li class="app-examples-item"><div class="app-examples-cell${item.surface ? ` app-preview-bar app-preview-bar-${item.surface.toLowerCase()}` : ''}"></div><span class="app-examples-label">${escape(item.label)}</span></li>`).join('')
         + '</ul></section>').join('');
     stage.append(wrapper);
@@ -219,7 +223,7 @@ async function render( request )
     else { stage.style.removeProperty('--app-preview-stage-min-height'); }
     report({ kind:'start' });
     await ensureStylesheets(request.stylesheets);
-    const module = await import(`../../components/${request.componentId}/${request.componentId}Index.js`);
+    const module = await import(await componentFileUrl(request.componentId,`${request.componentId}Index.js`));
     const adjustment = request.hasAdjustment ? ( await import(`../../adjustments/${request.componentId}.js`) ).default ?? {} : {};
     if ( current !== version ) { return; }
     const host = document.createElement('div');
@@ -246,13 +250,22 @@ async function render( request )
     console[level] = ( ...args ) => { report({ kind:'console', level, text:args.map(String).join(' ') }); original(...args); };
 });
 
-// Reports the page height so the frame can grow with the example.
-new ResizeObserver(() => report({ kind:'size', height:document.documentElement.scrollHeight })).observe(document.body);
+// The height of the content (the body and anything overflowing it, plus its margins). Not the page's scrollHeight: that is
+// never smaller than the frame itself, so the frame could only grow, and an example that was once taller (a narrower
+// window, an open panel) left empty space under it.
+function contentHeight()
+{
+    const body = document.body, style = getComputedStyle(body);
+    return Math.ceil(Math.max(body.scrollHeight,body.getBoundingClientRect().height) + parseFloat(style.marginTop) + parseFloat(style.marginBottom));
+}
+
+// Reports the content height so the frame grows and shrinks with the example.
+new ResizeObserver(() => report({ kind:'size', height:contentHeight() })).observe(document.body);
 
 window.showcasePreview =
 {
     // Sets the function that receives every report ({ kind, … }).
-    connect:( handler ) => { report = typeof handler === 'function' ? handler : () => {}; report({ kind:'size', height:document.documentElement.scrollHeight }); },
+    connect:( handler ) => { report = typeof handler === 'function' ? handler : () => {}; report({ kind:'size', height:contentHeight() }); },
     // Renders a component (see render()).
     render:( request ) => render(request).catch(error => reportAppIssue('PREVIEW_RENDER_FAILED',{ value:request.componentId, reason:error.message }))
 };

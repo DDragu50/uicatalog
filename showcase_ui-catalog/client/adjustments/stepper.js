@@ -44,12 +44,18 @@ const SCENARIOS =
 
 export default
 {
-    // tooltipMode TOOLTIP loads the Tooltip module: its showcase styling is loaded too.
+    // panel help shortened to at most 4 lines (the README keeps the full text)
+    descriptions:
+    {
+        'contentPosition':'Vertical steps only: SEPARATE (one area beside the steps) or INLINE (under the current step). Horizontal: always below.',
+        'tooltipMode':'With hidden labels: how the step labels show. NONE, TITLE (the browser\'s tooltip, mouse only) or TOOLTIP (also on keyboard focus; needs tooltip.css).'
+    },
+    // tooltipMode TOOLTIP loads the Tooltip module: its stylesheet is loaded too.
     uses:[ 'tooltip' ],
     show:[ 'scenario', 'navigation', 'orientation', 'marker', 'labelPlacement', 'connectors', 'statusText', 'showContent', 'contentPosition', 'showButtons', 'showDescriptions', 'addActions', 'checkSteps', 'tooltipMode' ],
     fields:
     [
-        { path:'scenario', kind:'enum', allowed:[ 'CHECKOUT', 'APPROVAL', 'TRACKING' ], defaultValue:'CHECKOUT', description:'Sample steps: a checkout (one optional step), an approval (three reviews that open together after the request; LINEAR only), or an order tracking with statuses set by the application (best with navigation NONE).' },
+        { path:'scenario', kind:'enum', allowed:[ 'CHECKOUT', 'APPROVAL', 'TRACKING' ], defaultValue:'CHECKOUT', description:'Sample steps: CHECKOUT (one optional step), APPROVAL (three reviews at once; LINEAR only) or TRACKING (statuses; best with navigation NONE).' },
         { path:'showDescriptions', kind:'string', description:'Adds a short description under every label (the step\'s description option).' },
         { path:'addActions', kind:'string', description:'Adds the application\'s own "Save draft" button to the bar (actions option); pressing it is reported as onAction in the Output with the current step.' },
         { path:'checkSteps', kind:'string', description:'Next and Finish wait 1.5 s for a simulated server check (canLeave returning a Promise): the Stepper is busy and a line runs above the button bar.' }

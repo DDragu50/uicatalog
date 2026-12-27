@@ -6,14 +6,19 @@
 // Submit is reported in the Output, then the example saves for 1.5 s (as tests/form.html), so the busy indicator
 // (busyIndicator: a ring before the buttons, or a layer over the form) can be seen.
 
-import { renderSelect } from '../components/select/selectIndex.js';
-import { renderTextInput } from '../components/textInput/textInputIndex.js';
-import { renderToggle } from '../components/toggle/toggleIndex.js';
+import { renderSelect } from '../components/common/select/selectIndex.js';
+import { renderTextInput } from '../components/common/textInput/textInputIndex.js';
+import { renderToggle } from '../components/common/toggle/toggleIndex.js';
 
 const star = { mandatoryIndicator:'MANDATORY_ASTERISK' };
 
 export default
 {
+    // panel help shortened to at most 4 lines (the README keeps the full text)
+    descriptions:
+    {
+        'busyIndicator':'While the form is busy: BUTTONS (a small ring by the buttons), OVERLAY (a Loader over the form) or NONE (only the main button disabled).'
+    },
     // "Applies when: AUTO" refers to liveApply (requiredNote also has the value AUTO).
     tokens:{ AUTO:'liveApply' },
     // Panel names as in TextInput: labelPosition START → LEFT; buttonsAlign START / END → LEFT / RIGHT (the values sent

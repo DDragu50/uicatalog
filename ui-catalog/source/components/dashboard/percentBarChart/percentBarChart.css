@@ -1,0 +1,83 @@
+/* ==========================================================================
+   percentBarChart.css
+
+   Default generated DOM (three series):
+
+   <div id="channels" class="ui-percent-bar-chart">
+     <div class="ui-percent-bar-chart-frame"> → AxesFrame (figure#channels-frame: title, range bar, axes 0–100 %) </div>
+     <div class="ui-percent-bar-chart-footer">
+       <div class="ui-percent-bar-chart-legend"> → ChartLegend (TOGGLE) </div>
+       <div class="ui-percent-bar-chart-view"> → Button "Show table" (aria-expanded, aria-controls="channels-values") </div>
+     </div>
+     <div id="channels-values" class="ui-percent-bar-chart-table" hidden> → Table (when shown) </div>
+   </div>
+
+   In the AxesFrame's marks layer, per period, bottom to top in the series order:
+     <rect class="ui-percent-bar-chart-part ui-percent-bar-chart-slot-{1–5}" …/>   (the series' position)
+     with a surface gap (--chart-bar-gap) between parts.
+
+   Conditional structures:
+   - tableView, the table shown: ui-percent-bar-chart-table-view on the root, which keeps the chart's height; the legend hidden,
+     the table in their place, scrolling inside, the footer (the Button "Show chart") under it.
+   - legend.orientation VERTICAL: ui-percent-bar-chart-legend-side on the root; the legend sits beside the drawing (at its end), the
+     footer's other parts and the table under them; when the chart is narrower than 36rem, or the drawing would get less
+     than 60% of the width, the legend goes under it.
+   - colours: --ui-percent-bar-chart-slot-1 … -5, set on the root from `colors` or the default palette of ChartColors.
+   - the thickness (SLIM, MEDIUM, LARGE) reads --chart-bar-slim / -medium / -large; the column of a period is the bar
+     and --chart-group-gap; the AxesFrame fits as many columns as the width allows.
+
+   STYLE GROUPS. The rules are in three parts; a class can appear in more than one part, each time with
+   different properties. Values are design tokens written directly in the rules (no component variables).
+     1. APPEARANCE  colours, borders, corners, type, motion. Change freely: only the look changes.
+     2. DIMENSIONS  sizes, spacing, widths. Change with care: the component keeps working, its size changes.
+     3. STRUCTURE   layout, behaviour, states, accessibility (focus ring, hidden text). Do not change.
+   Text uses the typography roles of design-system.css (--font-ui, --fw-ui, --fw-ui-strong, …), never --font-sans
+   or --fw-* directly, so a change of a role reaches every component.
+   To restyle, change a value in part 1 or 2, or write the same selector with the new value in a stylesheet that
+   loads later, in @layer overrides.
+   Borders use physical sides (top, right, bottom, left): a value set for one side only does not mirror in
+   right-to-left languages.
+   ========================================================================== */
+
+@layer components {
+
+    /* ======================================================================
+       1. APPEARANCE — change freely
+       ====================================================================== */
+    .ui-percent-bar-chart-slot-1 { fill:var(--ui-percent-bar-chart-slot-1); }
+    .ui-percent-bar-chart-slot-2 { fill:var(--ui-percent-bar-chart-slot-2); }
+    .ui-percent-bar-chart-slot-3 { fill:var(--ui-percent-bar-chart-slot-3); }
+    .ui-percent-bar-chart-slot-4 { fill:var(--ui-percent-bar-chart-slot-4); }
+    .ui-percent-bar-chart-slot-5 { fill:var(--ui-percent-bar-chart-slot-5); }
+
+    /* ======================================================================
+       2. DIMENSIONS — change with care
+       ====================================================================== */
+    .ui-percent-bar-chart { gap:var(--space-md-1); }
+    .ui-percent-bar-chart-footer { gap:var(--space-sm-2) var(--space-md-3); }
+
+    /* ======================================================================
+       3. STRUCTURE — do not change
+       ====================================================================== */
+    .ui-percent-bar-chart { display:flex; flex-direction:column; min-inline-size:0; }
+    .ui-percent-bar-chart-footer { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; }
+    .ui-percent-bar-chart-legend { flex:1 1 auto; min-inline-size:0; }
+    .ui-percent-bar-chart-view { margin-inline-start:auto; }
+    .ui-percent-bar-chart-table[hidden] { display:none; }
+    .ui-percent-bar-chart-part { forced-color-adjust:none; }
+    /* table view (tableView): the table in the chart's place and height, scrolling inside; the footer under it */
+    .ui-percent-bar-chart-table-view { overflow:hidden; }
+    .ui-percent-bar-chart-table-view .ui-percent-bar-chart-legend { display:none; }
+    /* the table fills this box (Table fillHeight): its own area scrolls both ways, the sideways scrollbar always in view */
+    .ui-percent-bar-chart-table-view > .ui-percent-bar-chart-table { order:1; flex:1 1 0; min-block-size:0; overflow:hidden; }
+    .ui-percent-bar-chart-table-view > .ui-percent-bar-chart-footer { order:2; }
+    /* VERTICAL legend: beside the drawing; under it below 36rem, or when the drawing would get less than 60% of the width */
+    .ui-percent-bar-chart-legend-side { flex-direction:row; flex-wrap:wrap; align-items:center; container-type:inline-size; }
+    .ui-percent-bar-chart-legend-side > * { flex:0 0 100%; }
+    .ui-percent-bar-chart-legend-side > .ui-percent-bar-chart-frame { flex:999 1 0; min-inline-size:60%; }
+    .ui-percent-bar-chart-legend-side > .ui-percent-bar-chart-footer { display:contents; }
+    .ui-percent-bar-chart-legend-side .ui-percent-bar-chart-footer > * { flex:0 0 100%; }
+    .ui-percent-bar-chart-legend-side .ui-percent-bar-chart-footer > .ui-percent-bar-chart-legend { flex:1 1 auto; inline-size:auto; min-inline-size:0; }
+    .ui-percent-bar-chart-legend-side .ui-percent-bar-chart-footer > .ui-percent-bar-chart-view { display:flex; justify-content:flex-end; }
+    @container (max-width:36rem) { .ui-percent-bar-chart-legend-side > .ui-percent-bar-chart-footer > .ui-percent-bar-chart-legend { flex:0 0 100%; } }
+}

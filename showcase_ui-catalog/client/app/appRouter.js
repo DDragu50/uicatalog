@@ -6,13 +6,17 @@
 
 import { APP_CONFIG, APP_TEXTS } from './appConfig.js';
 import { componentHref } from './appShell.js';
-import { renderHomePage } from './pages/homePage.js';
-import { renderContactPage } from './pages/contactPage.js';
-import { renderComponentPage } from './pages/componentPage.js';
-import { renderCustomizePage } from './pages/customizePage.js';
-import { renderDocumentPage } from './pages/documentPage.js';
-import { renderSearchPage } from './pages/searchPage.js';
-import { renderNotFoundPage } from './pages/notFoundPage.js';
+
+// Each page's code (and the components it uses) loads only when the page is first shown, not with the app.
+const lazy = ( file, name ) => async ( root, context ) => ( await import(file) )[name](root,context);
+const renderHomePage = lazy('./pages/homePage.js','renderHomePage');
+const renderContactPage = lazy('./pages/contactPage.js','renderContactPage');
+const renderComponentPage = lazy('./pages/componentPage.js','renderComponentPage');
+const renderCustomizePage = lazy('./pages/customizePage.js','renderCustomizePage');
+const renderDocumentPage = lazy('./pages/documentPage.js','renderDocumentPage');
+const renderSearchPage = lazy('./pages/searchPage.js','renderSearchPage');
+const renderNotFoundPage = lazy('./pages/notFoundPage.js','renderNotFoundPage');
+const renderServicePage = lazy('./pages/servicePage.js','renderServicePage');
 
 const HOME_CRUMB = { label:APP_TEXTS.navigation.home, href:'#/' };
 
@@ -22,11 +26,15 @@ function describeComponent( match, catalog, subpage )
 {
     const component = catalog.components.find(entry => entry.id === match[1]);
     if ( !component ) { return null; }
+    if ( component.kind === 'service' && subpage === 'variants' ) { subpage = ''; }   // a service has no Variants page: its own page
     const last = { variants:APP_TEXTS.pages.variants, readme:`${component.id}README.md` }[subpage];
     const crumbs = last ? [ HOME_CRUMB, { label:component.name, href:componentHref(component.id) }, { label:last } ] : [ HOME_CRUMB, { label:component.name } ];
     const title = subpage === 'variants' ? APP_TEXTS.customize.pageTitle.replace('{name}',component.name) : last ?? component.name;
     return { title, navigationKey:componentHref(component.id), breadcrumbs:crumbs, params:{ component } };
 }
+
+// Returns a renderer that shows the service page for a service (guidelines §19.4) and the given page otherwise.
+const byKind = render => ( root, context ) => ( context.params?.component?.kind === 'service' ? renderServicePage(root,context) : render(root,context) );
 
 // Routes: address pattern → page renderer and description (title, menu entry, breadcrumbs); describe returns null for unknown items.
 const ROUTES =
@@ -38,9 +46,9 @@ const ROUTES =
     { pattern:/^\/(framework|guidelines|design-system)$/, render:renderDocumentPage, describe:match => { const guide = APP_CONFIG.guides.find(entry => entry.key === match[1]); const name = guide.content.split('/').pop(); return { title:name, navigationKey:'home', breadcrumbs:[ HOME_CRUMB, { label:name } ], params:{ guide } }; } },
     { pattern:/^\/contact$/, render:renderContactPage, describe:() => ( { title:APP_TEXTS.pages.contact, navigationKey:'contact', breadcrumbs:[ HOME_CRUMB, { label:APP_TEXTS.pages.contact } ] } ) },
     { pattern:/^\/search$/, render:renderSearchPage, describe:() => ( { title:APP_TEXTS.pages.search, navigationKey:'search', breadcrumbs:[ HOME_CRUMB, { label:APP_TEXTS.pages.search } ] } ) },
-    { pattern:/^\/component\/([A-Za-z0-9]+)$/, render:renderComponentPage, describe:( match, catalog ) => describeComponent(match,catalog,'') },
+    { pattern:/^\/component\/([A-Za-z0-9]+)$/, render:byKind(renderComponentPage), describe:( match, catalog ) => describeComponent(match,catalog,'') },
     // Variants page (narrow screens); /customize is the earlier address of the same page (kept for bookmarks).
-    { pattern:/^\/component\/([A-Za-z0-9]+)\/(?:variants|customize)$/, render:renderCustomizePage, describe:( match, catalog ) => describeComponent(match,catalog,'variants') },
+    { pattern:/^\/component\/([A-Za-z0-9]+)\/(?:variants|customize)$/, render:byKind(renderCustomizePage), describe:( match, catalog ) => describeComponent(match,catalog,'variants') },
     // README page: the component's .md file whole, with downloads.
     { pattern:/^\/component\/([A-Za-z0-9]+)\/readme$/, render:renderDocumentPage, describe:( match, catalog ) => describeComponent(match,catalog,'readme') }
 ];

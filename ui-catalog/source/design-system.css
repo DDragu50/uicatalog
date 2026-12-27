@@ -24,12 +24,9 @@
      --space-<sm|md|lg|xl>-<n>      spacing, ascending across the family
      --size-<sm|md|lg|xl>-<n>       element / container dimensions
      --radius-*   corner radii      --border-*   border widths
-
-   App look: ui-catalog source and client/local-styling use this file; the values marked [APP] differ from
-   client/showcase-styling, which keeps the original values (named in brackets: original / library).
    ========================================================================== */
 
-/* Inter 4.1 (variable font: every weight from 100 to 900 in one file). Files: client/assets/fonts/Inter-4.1/web/ */
+/* Inter 4.1 (variable font: every weight from 100 to 900 in one file). Files: ../assets/fonts/Inter-4.1/web/ (relative to this file) */
 @font-face {
     font-family: "Inter";
     font-style: normal;
@@ -51,7 +48,7 @@
      tokens      this file
      reset, base app-shell.css (reset; bare HTML elements: body, headings, paragraphs, links)
      layout      the application's page layout (e.g. client/app/app.css)
-     components  every component stylesheet (components-js/<name>/<name>.css)
+     components  every component stylesheet (components/<group>/<name>/<name>.css)
      overrides   a project's corrections, loaded last */
 @layer tokens, reset, base, layout, components, overrides;
 
@@ -97,8 +94,8 @@
        "-light-N / -dark-N" always means a LIGHTER/DARKER VARIANT of the
        color itself — never a theme. Themes re-point semantic tokens below. */
 
-      /* Primary: dark teal-blue → mostly light variants. */
-      --c-primary: #315e71;
+      /* Primary: near-black grey → mostly light variants. Used through --c-accent (links, current items, switches). */
+      --c-primary: var(--c-grey-90);
       --c-primary-light-10: color-mix(in srgb, var(--c-primary), var(--c-grey-05) 10%);
       --c-primary-light-20: color-mix(in srgb, var(--c-primary), var(--c-grey-05) 20%);
       --c-primary-light-40: color-mix(in srgb, var(--c-primary), var(--c-grey-05) 40%);
@@ -108,65 +105,67 @@
       --c-primary-dark-10:  color-mix(in srgb, var(--c-primary), var(--c-grey-95) 10%);
       --c-primary-dark-20:  color-mix(in srgb, var(--c-primary), var(--c-grey-95) 20%);
 
-      /* Support 1: bright yellow → mostly dark variants. */
-      --c-support-1: #fdd017;
-      --c-support-1-light-10: color-mix(in srgb, var(--c-support-1), var(--c-grey-05) 10%);
-      --c-support-1-light-30: color-mix(in srgb, var(--c-support-1), var(--c-grey-05) 30%);
+      /* Support 1: dark blue (8.6:1 on --c-surface) → mostly light variants. The colour next to the grey primary:
+         highlights, illustrations, charts, a brand mark. */
+      --c-support-1: #1c4397;
+      --c-support-1-light-20: color-mix(in srgb, var(--c-support-1), var(--c-grey-05) 20%);
+      --c-support-1-light-40: color-mix(in srgb, var(--c-support-1), var(--c-grey-05) 40%);
       --c-support-1-light-60: color-mix(in srgb, var(--c-support-1), var(--c-grey-05) 60%);
-      --c-support-1-dark-10:  color-mix(in srgb, var(--c-support-1), var(--c-grey-95) 10%);
+      --c-support-1-light-80: color-mix(in srgb, var(--c-support-1), var(--c-grey-05) 80%);
+      --c-support-1-light-90: color-mix(in srgb, var(--c-support-1), var(--c-grey-05) 90%);
       --c-support-1-dark-20:  color-mix(in srgb, var(--c-support-1), var(--c-grey-95) 20%);
-      --c-support-1-dark-40:  color-mix(in srgb, var(--c-support-1), var(--c-grey-95) 40%);
-      --c-support-1-dark-60:  color-mix(in srgb, var(--c-support-1), var(--c-grey-95) 60%);
 
-      /* Support 2: pale mint → dark variants only. */
-      --c-support-2: #ccffcc;
-      --c-support-2-light-10: color-mix(in srgb, var(--c-support-2), var(--c-grey-05) 10%);
-      --c-support-2-dark-10:  color-mix(in srgb, var(--c-support-2), var(--c-grey-95) 10%);
+      /* Support 2: deep teal (5.2:1 on --c-surface) → both directions. A cool neighbour of Support 1, clearly apart from
+         the status colours (green success, blue info): secondary highlights. */
+      --c-support-2: #0f7285;
+      --c-support-2-light-20: color-mix(in srgb, var(--c-support-2), var(--c-grey-05) 20%);
+      --c-support-2-light-40: color-mix(in srgb, var(--c-support-2), var(--c-grey-05) 40%);
+      --c-support-2-light-60: color-mix(in srgb, var(--c-support-2), var(--c-grey-05) 60%);
+      --c-support-2-light-80: color-mix(in srgb, var(--c-support-2), var(--c-grey-05) 80%);
       --c-support-2-dark-20:  color-mix(in srgb, var(--c-support-2), var(--c-grey-95) 20%);
       --c-support-2-dark-40:  color-mix(in srgb, var(--c-support-2), var(--c-grey-95) 40%);
-      --c-support-2-dark-60:  color-mix(in srgb, var(--c-support-2), var(--c-grey-95) 60%);
-      --c-support-2-dark-80:  color-mix(in srgb, var(--c-support-2), var(--c-grey-95) 80%);
 
-      /* Support 3: mid olive → both directions evenly. */
-      --c-support-3: #ada967;
+      /* Support 3: deep gold, the complement of Support 1 (OKLCH hue 263° → 83°) → both directions. With Support 1 it
+         makes the chart colours (DATA VISUALISATION below); blue and gold stay apart for the common colour blindness. */
+      --c-support-3: #916a04;
       --c-support-3-light-20: color-mix(in srgb, var(--c-support-3), var(--c-grey-05) 20%);
       --c-support-3-light-40: color-mix(in srgb, var(--c-support-3), var(--c-grey-05) 40%);
       --c-support-3-light-60: color-mix(in srgb, var(--c-support-3), var(--c-grey-05) 60%);
+      --c-support-3-light-80: color-mix(in srgb, var(--c-support-3), var(--c-grey-05) 80%);
       --c-support-3-dark-20:  color-mix(in srgb, var(--c-support-3), var(--c-grey-95) 20%);
       --c-support-3-dark-40:  color-mix(in srgb, var(--c-support-3), var(--c-grey-95) 40%);
-      --c-support-3-dark-60:  color-mix(in srgb, var(--c-support-3), var(--c-grey-95) 60%);
 
     /* === 2. GRADIENTS (derived) =========================================== */
       --g-primary:   linear-gradient(135deg, var(--c-primary-light-20),   var(--c-primary-dark-20));
-      --g-support-1: linear-gradient(135deg, var(--c-support-1-light-30), var(--c-support-1-dark-40));
-      --g-support-2: linear-gradient(135deg, var(--c-support-2-light-10), var(--c-support-2-dark-40));
-      --g-support-3: linear-gradient(135deg, var(--c-support-3-light-40), var(--c-support-3-dark-40));
+      --g-support-1: linear-gradient(135deg, var(--c-support-1-light-20), var(--c-support-1-dark-20));
+      --g-support-2: linear-gradient(135deg, var(--c-support-2-light-20), var(--c-support-2-dark-40));
+      --g-support-3: linear-gradient(135deg, var(--c-support-3-light-20), var(--c-support-3-dark-40));
 
     /* === 3. SEMANTIC COLORS ================================================
        Roles, not values. Every entry points at a grey, a hue ramp step, or
        a brand variant above. This is the tier a theme re-points, and the
        only color tier the other CSS files may reference. */
-      --c-page:           var(--c-grey-05);   /* page behind the cards  [APP] same almost-white as --c-surface (original: --c-grey-10) */
+      --c-page:           var(--c-grey-05);   /* page behind the cards */
       --c-surface:        var(--c-grey-05);   /* cards, panels, header, nav */
-      --c-surface-muted:  var(--c-grey-10);   /* disabled fields, secondary hover  [APP] lighter (original: --c-grey-20) */
+      --c-surface-muted:  var(--c-grey-10);   /* disabled fields, secondary hover */
       --c-surface-hover:  var(--c-grey-20);   /* row / item hover */
       --c-surface-alt:    var(--c-grey-10);   /* zebra striping */
 
-      --c-text:           var(--c-black);     /* body text        ~20:1 on surface  [APP] maximum contrast (library: var(--c-grey-95)) */
+      --c-text:           var(--c-black);     /* body text        ~20:1 on surface */
       --c-muted:          var(--c-grey-60);   /* secondary text    4.9:1 on surface (AA) */
       --c-border:         var(--c-grey-30);   /* borders, dividers */
 
       --c-accent:         var(--c-primary);         /* links, active tab, focused border */
-      --c-accent-hover:   var(--c-primary-dark-20);
+      --c-accent-hover:   var(--c-grey-70);
       --c-on-accent:      var(--c-grey-05);         /* text on an accent background */
-      --c-selected:       var(--c-primary-light-80);/* selected row / item */
+      --c-selected:       var(--c-blue-20);         /* selected row / item */
 
       /* LINKS — one set of tokens for every state of a text link (a link inside text or a path; menu rows, icon
          links and other control-like links are not text links).
-         Used by Button hierarchy LINK (decision 185). Other components keep their own link look (Breadcrumbs accent +
+         Used by Button hierarchy LINK. Other components keep their own link look (Breadcrumbs accent +
          underline, Message links in the message colour, the app's contents list as a navigation list); they can
          later share one behaviour by pointing their rules at these tokens.
-         Current choices (decision 111): a visited link looks like any other; pressed looks like hover; keyboard focus
+         Current choices: a visited link looks like any other; pressed looks like hover; keyboard focus
          uses the common focus ring. Dark mode follows, because the colours point at --c-accent / --c-accent-hover. */
       --c-link:                   var(--c-accent);         /* at rest */
       --c-link-hover:             var(--c-accent-hover);   /* under the pointer */
@@ -198,7 +197,7 @@
       --calendar-weekend-bg:     var(--c-surface-muted);  /* default highlight group (Saturday and Sunday) */
       --calendar-highlight-bg:   var(--c-warning-soft);   /* highlight groups without their own token */
 
-      --copy-area-bg:    var(--c-surface-muted);   /* CopyArea code box (decision 187) */
+      --copy-area-bg:    var(--c-surface-muted);   /* CopyArea code box */
       --copy-area-color: var(--c-text);           /* CopyArea code text */
 
       --c-code-bg:        var(--c-grey-90);
@@ -302,6 +301,7 @@
          ui           component text            --font-ui; sizes --fs-control / --fs-label / --fs-caption;
                                                 weights --fw-ui / -medium / -strong / -emphasis; --lh-body / --lh-compact
          code         code and output           --font-code (size: an em proportion of the surrounding text)
+         hand         handwritten accent        --font-hand --fs-hand --fw-hand --lh-hand
 
        WEIGHT PAIR — the two weights of all running text. Normal text (page text, paragraphs, component text: menu
        items, fields, panel headers, table cells) uses --fw-normal; strong text (labels, buttons, current items,
@@ -312,21 +312,21 @@
       --fw-strong: var(--fw-semi-bold);
 
       /* body: all running text (inherited); --lh-body is defined with the line-height primitives above */
-      --font-body: var(--font-sans);    --fs-body: var(--fs-sm);    --fw-body: var(--fw-normal);   /* [APP] 14px (library: --fs-md, 16px) */
+      --font-body: var(--font-sans);    --fs-body: var(--fs-sm);    --fw-body: var(--fw-normal);
       /* p: paragraphs follow the body role (change here only to make paragraphs differ from other running text) */
       --font-p:    var(--font-body);    --fs-p:    var(--fs-body);  --fw-p:    var(--fw-body);    --lh-p:    var(--lh-body);
       /* lead: the larger introduction under a page title */
       --font-lead: var(--font-body);    --fs-lead: var(--fs-lg);    --fw-lead: var(--fw-body);    --lh-lead: var(--lh-body);
-      --font-italic: "InterItalic", var(--font-sans);   /* em, i, cite and italic component text  [APP] the Inter italic file is loaded under this family name (library: var(--font-sans)) */
+      --font-italic: "InterItalic", var(--font-sans);   /* em, i, cite and italic component text */
 
       /* Headings: one family, size, weight and line height per level; -narrow sizes apply below 680px (app-shell.css);
          h4–h6 use --fs-md (16px) directly, so they stay larger than the 14px body text */
       --font-h1:  var(--font-sans);    --fs-h1:  var(--fs-page-title);       --fw-h1:  var(--fw-light);
-      --font-h2:  var(--font-sans);    --fs-h2:  var(--fs-section-title);    --fw-h2:  var(--fw-light);   /* [APP] library: var(--fw-bold) */
-      --font-h3:  var(--font-sans);    --fs-h3:  var(--fs-block-title);      --fw-h3:  var(--fw-light);   /* [APP] library: var(--fw-bold) */
-      --font-h4:  var(--font-sans);    --fs-h4:  var(--fs-md);               --fw-h4:  var(--fw-light);   /* [APP] library: var(--fw-bold) */
-      --font-h5:  var(--font-sans);    --fs-h5:  var(--fs-md);               --fw-h5:  var(--fw-light);   /* [APP] library: var(--fw-bold) */
-      --font-h6:  var(--font-sans);    --fs-h6:  var(--fs-md);               --fw-h6:  var(--fw-light);   /* [APP] library: var(--fw-bold) */
+      --font-h2:  var(--font-sans);    --fs-h2:  var(--fs-section-title);    --fw-h2:  var(--fw-light);
+      --font-h3:  var(--font-sans);    --fs-h3:  var(--fs-block-title);      --fw-h3:  var(--fw-light);
+      --font-h4:  var(--font-sans);    --fs-h4:  var(--fs-md);               --fw-h4:  var(--fw-light);
+      --font-h5:  var(--font-sans);    --fs-h5:  var(--fs-md);               --fw-h5:  var(--fw-light);
+      --font-h6:  var(--font-sans);    --fs-h6:  var(--fs-md);               --fw-h6:  var(--fw-light);
       --lh-h1: var(--lh-heading);  --lh-h2: var(--lh-heading);  --lh-h3: var(--lh-heading);
       --lh-h4: var(--lh-heading);  --lh-h5: var(--lh-heading);  --lh-h6: var(--lh-heading);
       --fs-h1-narrow: var(--fs-page-title-narrow);
@@ -338,6 +338,11 @@
       --fw-ui-strong:   var(--fw-strong);       /* labels, buttons, titles, current items */
       --fw-ui-emphasis: var(--fw-extra-bold);   /* highlighted part of a search match */
       --font-code: var(--font-mono);   /* code, configuration output */
+      /* hand: handwritten accent (the "beta" mark next to the logo) */
+      --font-hand: "Segoe Print", "Bradley Hand", "Comic Sans MS", cursive;   --fs-hand: var(--fs-lg);   --fw-hand: var(--fw-regular);   --lh-hand: var(--lh-compact);
+      /* metric: the large figure of a KPIcard (dashboards); compact: the smaller look */
+      --font-metric: var(--font-sans);   --fs-metric: var(--fs-3xl);   --fw-metric: var(--fw-semi-bold);   --lh-metric: var(--lh-heading);
+      --fs-metric-compact: var(--fs-2xl);
 
     /* === 3c. TAGS ==========================================================
        Shared look of tag-like elements: Chip (also used by CheckboxRadio presentation CHIP and the keyword chips)
@@ -354,20 +359,22 @@
     /* === 1. SPACING SCALE (primitives) =====================================
        --space-<category>-<step>: category sm|md|lg|xl, step ascending.
        Values ascend across the whole family: sm-1 < ... < xl-3.
-       Not every category needs every step. */
-      --space-sm-1: 2px;
-      --space-sm-2: 4px;
-      --space-sm-3: 6px;   /* [APP] (original: 8px) */
-      --space-md-1: 8px;
-      --space-md-2: 10px;
-      --space-md-3: 12px;
-      --space-md-4: 14px;
-      --space-lg-1: 16px;
-      --space-lg-2: 20px;
-      --space-lg-3: 24px;
-      --space-xl-1: 32px;
-      --space-xl-2: 36px;
-      --space-xl-3: 40px;
+       Not every category needs every step. Every step is a multiple of --space-unit (the px in
+       comments are the values at the default unit). */
+      --space-unit: 2px;   /* one number for the whole spacing scale: 1px denser, 3px looser */
+      --space-sm-1: calc(1 * var(--space-unit));  /* 2px */
+      --space-sm-2: calc(2 * var(--space-unit));  /* 4px */
+      --space-sm-3: calc(3 * var(--space-unit));  /* 6px */
+      --space-md-1: calc(4 * var(--space-unit));  /* 8px */
+      --space-md-2: calc(5 * var(--space-unit));  /* 10px */
+      --space-md-3: calc(6 * var(--space-unit));  /* 12px */
+      --space-md-4: calc(7 * var(--space-unit));  /* 14px */
+      --space-lg-1: calc(8 * var(--space-unit));  /* 16px */
+      --space-lg-2: calc(10 * var(--space-unit)); /* 20px */
+      --space-lg-3: calc(12 * var(--space-unit)); /* 24px */
+      --space-xl-1: calc(16 * var(--space-unit)); /* 32px */
+      --space-xl-2: calc(18 * var(--space-unit)); /* 36px */
+      --space-xl-3: calc(20 * var(--space-unit)); /* 40px */
 
     /* === 3. SEMANTIC SPACING ===============================================
        Roles the components reference. A denser or looser design system
@@ -376,7 +383,7 @@
       --padding-page:     var(--space-lg-3);   /* workspace inset */
       --padding-panel:    var(--space-lg-2);   /* panel inner padding */
       --padding-card:     var(--space-lg-1);   /* card inner padding */
-      --padding-control:  var(--space-sm-1) var(--space-md-2);  /* inputs  [APP] (original: var(--space-md-2) var(--space-md-3)) */
+      --padding-control:  var(--space-sm-1) var(--space-md-2);  /* inputs */
       --padding-cell:     var(--space-md-3);   /* table cells */
 
       --gap-section:      var(--space-xl-1);   /* between page sections */
@@ -390,19 +397,21 @@
 
     /* === 1. SIZING SCALE (primitives) ======================================
        Same convention as spacing. sm = control sizes, md = small blocks,
-       lg = content containers, xl = full page containers. */
-      --size-sm-1: 40px;
-      --size-sm-2: 44px;
-      --size-md-1: 120px;
-      --size-md-2: 280px;
-      --size-md-3: 320px;
-      --size-md-4: 400px;
-      --size-lg-1: 560px;
-      --size-lg-2: 640px;
-      --size-lg-3: 720px;
-      --size-lg-4: 960px;
-      --size-xl-1: 1180px;
-      --size-xl-2: 1360px;
+       lg = content containers, xl = full page containers. Every step is a
+       multiple of --size-unit. */
+      --size-unit: 4px;
+      --size-sm-1: calc(10 * var(--size-unit));  /* 40px */
+      --size-sm-2: calc(11 * var(--size-unit));  /* 44px */
+      --size-md-1: calc(30 * var(--size-unit));  /* 120px */
+      --size-md-2: calc(70 * var(--size-unit));  /* 280px */
+      --size-md-3: calc(80 * var(--size-unit));  /* 320px */
+      --size-md-4: calc(100 * var(--size-unit)); /* 400px */
+      --size-lg-1: calc(140 * var(--size-unit)); /* 560px */
+      --size-lg-2: calc(160 * var(--size-unit)); /* 640px */
+      --size-lg-3: calc(180 * var(--size-unit)); /* 720px */
+      --size-lg-4: calc(240 * var(--size-unit)); /* 960px */
+      --size-xl-1: calc(295 * var(--size-unit)); /* 1180px */
+      --size-xl-2: calc(340 * var(--size-unit)); /* 1360px */
 
       /* Percentage scale */
       --percentage-s: 25%;
@@ -411,7 +420,7 @@
       --percentage-full: 100%;
 
     /* === 3. SEMANTIC SIZING ================================================ */
-      --page-header-height: 80px;  
+      --page-header-height: calc(20 * var(--size-unit));   /* 80px */
 
 
       --control-height:       var(--size-sm-1);   /* inputs, buttons */
@@ -435,7 +444,24 @@
       --reading-width:        var(--percentage-l);     /* comfortable text column */
       --modal-width:          var(--percentage-m);
       --modal-max-height:     var(--size-lg-3);
-      --copy-area-max-height: var(--size-md-3);   /* CopyArea: taller code or content scrolls (decision 187) */
+      --copy-area-max-height: var(--size-md-3);   /* CopyArea: taller code or content scrolls */
+      --sparkline-width:      var(--size-md-1);               /* Sparkline: default width (the container can set another) */
+      --sparkline-height:     calc(8 * var(--size-unit));     /* 32px */
+      --meter-track-height:   calc(2 * var(--size-unit));     /* Meter: the bar, 8px */
+      --status-mark-size:     calc(3 * var(--size-unit));     /* TrendIndicator, Meter: the status shape, 12px */
+      --chart-plot-height:    calc(60 * var(--size-unit));    /* AxesFrame: the drawing with its axes and labels, 240px */
+      --chart-swatch-size:    calc(3 * var(--size-unit));     /* ChartLegend: the colour square or shape of an item, 12px */
+      --chart-bar-slim:       calc(2 * var(--size-unit));     /* BarChart, PercentBarChart: bar thickness SLIM, 8px */
+      --chart-bar-medium:     calc(4 * var(--size-unit));     /* … MEDIUM, 16px */
+      --chart-bar-large:      calc(7 * var(--size-unit));     /* … LARGE, 28px */
+      --chart-bar-gap:        var(--border-thick);            /* the surface gap between bars of one period and between stacked parts */
+      --chart-group-gap:      calc(2 * var(--size-unit));     /* the space between two periods, 8px */
+      --chart-star-size:      calc(3 * var(--size-unit));     /* BarChart: the star over a bar above target, 12px */
+      --chart-marker-size:    calc(2 * var(--size-unit));     /* LineChart: the point shapes of emphasised series, 8px */
+      --chart-pie-size:       calc(60 * var(--size-unit));    /* PieChart: the largest pie or donut, 240px */
+      --chart-radar-size:     calc(90 * var(--size-unit));    /* RadarChart: the largest drawing with its labels, 360px */
+      --chart-heat-cell-size: calc(5 * var(--size-unit));     /* HeatMap: a cell (LIST: its side; GRID: its height), 20px */
+      --chart-heat-gap:       calc(2 * var(--size-unit));     /* HeatMap: the space between cells, 8px */
 
       --container-sm: var(--percentage-s);
       --container-md: var(--percentage-m);
@@ -443,35 +469,39 @@
       --container-xl: var(--percentage-full);
 
       --navigation-width: var(--percentage-s);
-      --header-height:       64px;
-      --footer-height:       48px;
-      --breadcrumb-height:   36px;
-      --workspace-max-width: 1600px;
-      /* [APP] Working area: at least --workspace-margin on each side, never wider than --workspace-max-width.
+      --header-height:       calc(16 * var(--size-unit));   /* 64px */
+      --footer-height:       calc(12 * var(--size-unit));   /* 48px */
+      --breadcrumb-height:   calc(9 * var(--size-unit));    /* 36px */
+      --workspace-max-width: calc(400 * var(--size-unit));  /* 1600px */
+      /* Working area: at least --workspace-margin on each side, never wider than --workspace-max-width.
          The percentages resolve where the token is used (padding: share of the window width). */
       --workspace-margin: 5%;
       --workspace-gutter: max(var(--workspace-margin), (100% - var(--workspace-max-width)) / 2);
 
     /* === 1. RADIUS / BORDERS / SHADOW / MOTION (primitives) ================ */
-      --radius-xs:   4px;
-      --radius-sm:   6px;
-      --radius-md:   8px;
-      --radius-lg:   12px;
+      --radius-unit: 2px;   /* one number for every corner: 0 square, 3px rounder (pill stays round) */
+      --radius-xs:   calc(2 * var(--radius-unit));   /* 4px */
+      --radius-sm:   calc(3 * var(--radius-unit));   /* 6px */
+      --radius-md:   calc(4 * var(--radius-unit));   /* 8px */
+      --radius-lg:   calc(6 * var(--radius-unit));   /* 12px */
       --radius-pill: 999px;
 
-      --border-thin:  1px;
-      --border-thick: 2px;
-      --border-heavy: 4px;
+      --border-unit: 1px;   /* one number for every border width */
+      --border-thin:  calc(1 * var(--border-unit));   /* 1px */
+      --border-thick: calc(2 * var(--border-unit));   /* 2px */
+      --border-heavy: calc(4 * var(--border-unit));   /* 4px */
 
       /* Shadows tint with the darkest grey rather than a literal color. */
       --shadow-color: var(--c-grey-95);
-      /* [APP] flat design: no shadows in the app (originals: 0 2px 8px … 8% / 0 14px 38px … 12%). */
+
       --shadow-sm: none;
       --shadow-md: none;
 
-      --transition-1: 0.2s ease;
-      --spinner-duration: 0.8s;   /* one full turn of a busy spinner */
-      --progress-sweep-duration: 1.6s;   /* one sweep of an indeterminate progress bar (Loader) */
+      --duration-unit: 100ms;   /* one number for every duration: 0ms turns motion off, 150ms slows it */
+      --duration-short: calc(2 * var(--duration-unit));    /* 200ms: state changes (hover, open, slide) */
+      --duration-spin:  calc(8 * var(--duration-unit));    /* 800ms */
+      --duration-sweep: calc(16 * var(--duration-unit));   /* 1.6s */
+      --ease-standard: ease;
 
     /* === 3. SEMANTIC RADIUS ================================================ */
       --radius-control: var(--radius-md);   /* inputs, buttons */
@@ -479,6 +509,106 @@
       --radius-control-large: var(--radius-lg);   /* enlarged control corner (Button LARGE radius) */
       --radius-panel:   var(--radius-md);   /* panels, cards, alerts */
       --radius-modal:   var(--radius-lg);
+
+    /* === 3. DATA VISUALISATION ============================================
+       Chart colours are lightness steps of the support colours, made in OKLCH (same hue and chroma, only the
+       lightness changes), because mixing with grey would wash them out. Each set was checked against the page
+       surface for lightness, chroma, colour-blind and normal-vision separation, and contrast; colours below 3:1
+       always come with a legend, labels or a table view.
+         1–3 series  --c-chart-mono-1 … -3: Support 1 only (blue: dark, light, middle; all pairs distinct).
+                     Dark theme: three blues cannot stay apart in the dark range, so -3 is gold.
+         4–6 series  --c-chart-1 … -6: Support 1 and Support 3 alternating (neighbours always differ in hue).
+         More than 6 series: fold the smallest into "Other" or split the chart; never a seventh colour.
+       Changing a support colour: recompute the steps and check them again. */
+      --c-chart-mono-1: #2049a0;   /* oklch(0.43 0.15 263) */
+      --c-chart-mono-2: #88b0ff;   /* oklch(0.76 0.15 263) */
+      --c-chart-mono-3: #4d7bd7;   /* oklch(0.60 0.15 263) */
+      --c-chart-1: #254fa7;   /* blue oklch(0.45 0.15 263) */
+      --c-chart-2: #b28308;   /* gold oklch(0.64 0.15 83) */
+      --c-chart-3: #4f7cd9;   /* blue oklch(0.60 0.15 263) */
+      --c-chart-4: #dca316;   /* gold oklch(0.75 0.15 83) */
+      --c-chart-5: #82adff;   /* blue oklch(0.75 0.15 263) */
+      --c-chart-6: #7c5a02;   /* gold oklch(0.49 0.15 83) */
+      --c-chart-grid: color-mix(in srgb, var(--c-border), transparent 45%);
+      --c-chart-axis: var(--c-muted);
+      --c-chart-above-target: var(--c-support-3);   /* no longer used by BarChart (stars in the bar's colour, delivery 213); kept for apps that use it */
+      --c-chart-context: color-mix(in srgb, var(--c-muted), transparent 35%);   /* LineChart: series not emphasised */
+      --c-chart-zone-good: color-mix(in srgb, var(--c-success), transparent 90%);   /* no longer used by LineChart (delivery 218); kept for apps that use it */
+      --c-chart-zone-bad: color-mix(in srgb, var(--c-danger), transparent 90%);     /* no longer used by LineChart (delivery 218); kept for apps that use it */
+      /* HeatMap. Diverging (levels, or numbers where high or low is good): two blues for good, a grey middle, two
+         reds for bad; checked for colour-blind separation (all pairs). Sequential (numbers, no good side): one blue,
+         light to dark; the light end recedes towards the surface. Cells without data are outlined, not filled. */
+      --c-chart-good-2: #264fa7;   /* oklch(0.45 0.15 263) */
+      --c-chart-good-1: #7a9ee3;   /* oklch(0.70 0.11 263) */
+      --c-chart-neutral: #c9cace;  /* oklch(0.84 0.005 263) */
+      --c-chart-bad-1: #ec8e76;    /* oklch(0.74 0.12 35) */
+      --c-chart-bad-2: #c53829;    /* oklch(0.55 0.18 30) */
+      --c-chart-seq-1: #d0dff9;    /* oklch(0.90 0.04 263) */
+      --c-chart-seq-2: #99b8f2;    /* oklch(0.78 0.09 263) */
+      --c-chart-seq-3: #618ce4;    /* oklch(0.65 0.14 263) */
+      --c-chart-seq-4: #3864be;    /* oklch(0.52 0.15 263) */
+      --c-chart-seq-5: #20428d;    /* oklch(0.40 0.13 263) */
+      /* Gradients for ChartColors (options.from): four lightness steps of each source colour in OKLCH, step 1 with the most
+         contrast, evenly spread down to a step still clearly visible on the chart surface (1.5:1). Every gradient and mix
+         ChartColors returns is checked for grey-scale and colour-blind separation of neighbours. Written by tools/chartColors.mjs: change a
+         source colour, then run node tools/chartColors.mjs (never edit these lines by hand). */
+      /* chart-steps:light:start */
+      --c-chart-primary-1: #282e36;   --c-chart-primary-2: #575e66;   --c-chart-primary-3: #8a919a;   --c-chart-primary-4: #c1c9d2;
+      --c-chart-support1-1: #012275;   --c-chart-support1-2: #2e58ad;   --c-chart-support1-3: #608ee9;   --c-chart-support1-4: #adc9fe;
+      --c-chart-support2-1: #01343e;   --c-chart-support2-2: #056779;   --c-chart-support2-3: #479cb0;   --c-chart-support2-4: #80d4e8;
+      --c-chart-support3-1: #3d2a00;   --c-chart-support3-2: #785701;   --c-chart-support3-3: #b28a35;   --c-chart-support3-4: #ecc26f;
+      --c-chart-red-1: #5d0004;   --c-chart-red-2: #a52a26;   --c-chart-red-3: #e4655a;   --c-chart-red-4: #feb6ac;
+      --c-chart-amber-1: #422701;   --c-chart-amber-2: #815104;   --c-chart-amber-3: #c88003;   --c-chart-amber-4: #febb69;
+      --c-chart-green-1: #003914;   --c-chart-green-2: #016e2e;   --c-chart-green-3: #2fa753;   --c-chart-green-4: #6edf88;
+      --c-chart-blue-1: #002177;   --c-chart-blue-2: #2956b5;   --c-chart-blue-3: #5b8df2;   --c-chart-blue-4: #acc9ff;
+      /* chart-steps:light:end */
+
+    /* === 3. SEMANTIC MOTION ================================================ */
+      --transition-1: var(--duration-short) var(--ease-standard);   /* every state transition of the components */
+      --spinner-duration: var(--duration-spin);           /* one full turn of a busy spinner */
+      --progress-sweep-duration: var(--duration-sweep);   /* one sweep of an indeterminate progress bar (Loader) */
+
+    /* === 3. SEMANTIC ELEVATION AND LAYERING ================================
+       Shadows by role; stacking order (z-index) by role, from local to page-wide. */
+      --shadow-raised:  var(--shadow-sm);   /* a block lifted from the page: Accordion, CollapsiblePanel, pinned header */
+      --shadow-popover: var(--shadow-md);   /* menus, lists, flyouts, popups */
+      --shadow-overlay: var(--shadow-md);   /* toasts, dialogs, the navigation drawer */
+
+      --z-raised:         1;    /* above its siblings inside one component */
+      --z-sticky:         2;    /* sticky bars inside one component (Table) */
+      --z-dropdown:       10;   /* lists that open below their trigger */
+      --z-busy:           20;   /* busy layers over a region (Loader) */
+      --z-header:         30;   /* the pinned page header */
+      --z-skip-link:      calc(var(--z-header) + 1);
+      --z-popover:        35;   /* panels opened from the header */
+      --z-drawer-backdrop: 38;
+      --z-drawer:         39;   /* the navigation drawer on narrow screens */
+      --z-toast:          40;
+      --z-tooltip:        50;
+
+    /* === 3. SEMANTIC POPOVERS AND OVERLAYS =================================
+       Everything that opens above the page: menus, lists, flyouts, popups. */
+      --radius-popover:  var(--radius-control);
+      --padding-popover: var(--gap-tight);
+      --max-height-popover: 70vh;   /* a popover never covers the whole window */
+      --max-height-panel:   80vh;   /* a full-width panel (navigation on narrow screens) */
+      --max-width-overlay:  90vw;   /* toasts, dialogs, drawers, panels on narrow screens */
+      --radius-tooltip:  var(--radius-xs);
+      --padding-tooltip: var(--space-sm-2) var(--space-md-1);
+
+    /* === 3. SEMANTIC PROPORTIONS ===========================================
+       Sizes relative to the surrounding text (em): they follow every text size. */
+      --fs-relative-small: 0.9em;    /* inline icons and code, slightly smaller than the text around */
+      --fs-relative-large: 1.5em;    /* a chevron next to a title */
+      --size-line-number:  2.5em;    /* the column of line numbers (CopyArea) */
+      --size-page-number:  4ch;      /* a page number of up to four digits (Pagination "go to" field) */
+      --letter-spacing-caps: 0.04em; /* small uppercase labels */
+
+    /* Breakpoints: custom properties cannot be used in @media or @container conditions, so components
+       write these values literally and npm run check accepts only them:
+         30rem  narrow container (a block stacks its parts)
+         36rem  form container (labels move beside their fields)
+         48rem  narrow window (navigation and header switch to their compact form) */
 
     /* === MISC ============================================================== */
       --opacity-disabled: 0.6;
@@ -509,6 +639,30 @@
 
       --c-page:          var(--c-grey-95);
       --c-surface:       var(--c-grey-90);
+    --c-chart-mono-1: #608fed;   /* blue oklch(0.66 0.15 263): the lighter blue first, for one series on the dark surface */
+    --c-chart-mono-2: #335eb7;   /* blue oklch(0.50 0.15 263) */
+    --c-chart-mono-3: #ab7e07;   /* gold oklch(0.62 0.15 83): a third blue would not stay apart */
+    --c-chart-1: #3864be;   --c-chart-2: #9c7205;   --c-chart-3: #4c79d5;
+    --c-chart-4: #ba8909;   --c-chart-5: #608fed;   --c-chart-6: #7f5d02;   --c-chart-above-target: #ba8909;
+    --c-chart-good-2: #7fa9fd;   --c-chart-good-1: #4e72bb;   --c-chart-neutral: #46484a;   --c-chart-bad-1: #b25634;   --c-chart-bad-2: #f87966;   /* HeatMap, checked on the dark surface */
+    --c-chart-seq-1: #284072;   --c-chart-seq-2: #3e60a7;   --c-chart-seq-3: #5883da;   --c-chart-seq-4: #82aaf7;   --c-chart-seq-5: #b9d2ff;   /* light end recedes towards the dark surface */
+      --c-chart-mono-1: #608fed;   /* blue oklch(0.66 0.15 263): the lighter blue first, for one series on the dark surface */
+      --c-chart-mono-2: #335eb7;   /* blue oklch(0.50 0.15 263) */
+      --c-chart-mono-3: #ab7e07;   /* gold oklch(0.62 0.15 83): a third blue would not stay apart */
+      --c-chart-1: #3864be;   --c-chart-2: #9c7205;   --c-chart-3: #4c79d5;
+      --c-chart-4: #ba8909;   --c-chart-5: #608fed;   --c-chart-6: #7f5d02;   --c-chart-above-target: #ba8909;
+      --c-chart-good-2: #7fa9fd;   --c-chart-good-1: #4e72bb;   --c-chart-neutral: #46484a;   --c-chart-bad-1: #b25634;   --c-chart-bad-2: #f87966;   /* HeatMap, checked on the dark surface */
+      --c-chart-seq-1: #284072;   --c-chart-seq-2: #3e60a7;   --c-chart-seq-3: #5883da;   --c-chart-seq-4: #82aaf7;   --c-chart-seq-5: #b9d2ff;   /* light end recedes towards the dark surface */
+      /* chart-steps:dark:start (dark theme: step 1 is the lightest) */
+      --c-chart-primary-1: #d7dfe8;   --c-chart-primary-2: #a2a9b2;   --c-chart-primary-3: #70777f;   --c-chart-primary-4: #414850;
+      --c-chart-support1-1: #cedffe;   --c-chart-support1-2: #7ba8fe;   --c-chart-support1-3: #4874cc;   --c-chart-support1-4: #1b4296;
+      --c-chart-support2-1: #a0ecff;   --c-chart-support2-2: #62b6ca;   --c-chart-support2-3: #288295;   --c-chart-support2-4: #034f5d;
+      --c-chart-support3-1: #ffd890;   --c-chart-support3-2: #cba24f;   --c-chart-support3-3: #966f11;   --c-chart-support3-4: #5d4301;
+      --c-chart-red-1: #ffd2cb;   --c-chart-red-2: #ff7f72;   --c-chart-red-3: #c74b42;   --c-chart-red-4: #901113;
+      --c-chart-amber-1: #fed6a9;   --c-chart-amber-2: #e79406;   --c-chart-amber-3: #a46804;   --c-chart-amber-4: #663f03;
+      --c-chart-green-1: #8bfba3;   --c-chart-green-2: #50c26d;   --c-chart-green-3: #028c3c;   --c-chart-green-4: #015321;
+      --c-chart-blue-1: #cddfff;   --c-chart-blue-2: #7ba8ff;   --c-chart-blue-3: #4372d5;   --c-chart-blue-4: #15409e;
+      /* chart-steps:dark:end */
       --c-surface-muted: var(--c-grey-80);
       --c-surface-hover: var(--c-grey-80);
       --c-surface-alt:   var(--c-grey-80);
@@ -520,7 +674,7 @@
       --c-accent:       var(--c-primary-light-60);
       --c-accent-hover: var(--c-primary-light-80);
       --c-on-accent:    var(--c-grey-95);
-      --c-selected:     var(--c-primary-dark-20);
+      --c-selected:     color-mix(in srgb, var(--c-blue-60) 35%, var(--c-surface));
 
       --c-code-bg:   var(--c-grey-95);
       --c-code-text: var(--c-grey-05);
@@ -559,6 +713,23 @@
 
     --c-page:          var(--c-grey-95);
     --c-surface:       var(--c-grey-90);
+    --c-chart-mono-1: #608fed;   /* blue oklch(0.66 0.15 263): the lighter blue first, for one series on the dark surface */
+    --c-chart-mono-2: #335eb7;   /* blue oklch(0.50 0.15 263) */
+    --c-chart-mono-3: #ab7e07;   /* gold oklch(0.62 0.15 83): a third blue would not stay apart */
+    --c-chart-1: #3864be;   --c-chart-2: #9c7205;   --c-chart-3: #4c79d5;
+    --c-chart-4: #ba8909;   --c-chart-5: #608fed;   --c-chart-6: #7f5d02;   --c-chart-above-target: #ba8909;
+    --c-chart-good-2: #7fa9fd;   --c-chart-good-1: #4e72bb;   --c-chart-neutral: #46484a;   --c-chart-bad-1: #b25634;   --c-chart-bad-2: #f87966;   /* HeatMap, checked on the dark surface */
+    --c-chart-seq-1: #284072;   --c-chart-seq-2: #3e60a7;   --c-chart-seq-3: #5883da;   --c-chart-seq-4: #82aaf7;   --c-chart-seq-5: #b9d2ff;   /* light end recedes towards the dark surface */
+    /* chart-steps:dark:start (dark theme: step 1 is the lightest) */
+    --c-chart-primary-1: #d7dfe8;   --c-chart-primary-2: #a2a9b2;   --c-chart-primary-3: #70777f;   --c-chart-primary-4: #414850;
+    --c-chart-support1-1: #cedffe;   --c-chart-support1-2: #7ba8fe;   --c-chart-support1-3: #4874cc;   --c-chart-support1-4: #1b4296;
+    --c-chart-support2-1: #a0ecff;   --c-chart-support2-2: #62b6ca;   --c-chart-support2-3: #288295;   --c-chart-support2-4: #034f5d;
+    --c-chart-support3-1: #ffd890;   --c-chart-support3-2: #cba24f;   --c-chart-support3-3: #966f11;   --c-chart-support3-4: #5d4301;
+    --c-chart-red-1: #ffd2cb;   --c-chart-red-2: #ff7f72;   --c-chart-red-3: #c74b42;   --c-chart-red-4: #901113;
+    --c-chart-amber-1: #fed6a9;   --c-chart-amber-2: #e79406;   --c-chart-amber-3: #a46804;   --c-chart-amber-4: #663f03;
+    --c-chart-green-1: #8bfba3;   --c-chart-green-2: #50c26d;   --c-chart-green-3: #028c3c;   --c-chart-green-4: #015321;
+    --c-chart-blue-1: #cddfff;   --c-chart-blue-2: #7ba8ff;   --c-chart-blue-3: #4372d5;   --c-chart-blue-4: #15409e;
+    /* chart-steps:dark:end */
     --c-surface-muted: var(--c-grey-80);
     --c-surface-hover: var(--c-grey-80);
     --c-surface-alt:   var(--c-grey-80);
@@ -570,7 +741,7 @@
     --c-accent:       var(--c-primary-light-60);
     --c-accent-hover: var(--c-primary-light-80);
     --c-on-accent:    var(--c-grey-95);
-    --c-selected:     var(--c-primary-dark-20);
+    --c-selected:     color-mix(in srgb, var(--c-blue-60) 35%, var(--c-surface));
 
     --c-code-bg:   var(--c-grey-95);
     --c-code-text: var(--c-grey-05);

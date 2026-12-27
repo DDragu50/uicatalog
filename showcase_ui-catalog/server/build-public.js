@@ -32,8 +32,14 @@ const EXCLUDED_PATHS = [
     'showcase_ui-catalog/DECISIONS.md',                  // working decisions
     'showcase_ui-catalog/REPOSITORY-ASSESSMENTS.md',     // notes on other repositories
     'showcase_ui-catalog/UI-CATALOG-TYPOGRAPHY-RULE.md', // working note
+    'showcase_ui-catalog/PLAN-2.0.md',                   // working plan for release 2.0.0
+    'showcase_ui-catalog/NEXT-CHAT.md',                  // working instructions for new chats
+    'showcase_ui-catalog/baseline',                      // safety net for release 2.0.0 (recorded pictures and HTML)
     'ui-catalog/source/UI-CATALOG-SYSTEM-CSS-NOTICE.md', // working note
-    `showcase_ui-catalog/client/assets/${PUBLIC_NAME}.zip` // the archive itself
+    `showcase_ui-catalog/client/assets/${PUBLIC_NAME}.zip`, // the archive itself
+    'showcase_ui-catalog/site',                          // the upload folder (npm run build)
+    'showcase_ui-catalog/client/components',             // earlier copies of the library (now read in place)
+    'showcase_ui-catalog/client/assets/fonts'
 ];
 const EXCLUDED_PATTERNS = [ /^ui-catalog\/reports\/status-[^/]*\.md$/ ]; // on-demand status reports (release records stay)
 

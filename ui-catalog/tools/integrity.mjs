@@ -1,21 +1,22 @@
 // integrity.mjs
 //
-// INTEGRITY: FINGERPRINTS OF THE ORIGINAL COMPONENTS (decision 193). Run only on an explicit command.
+// INTEGRITY: FINGERPRINTS OF THE ORIGINAL COMPONENTS. Run only on an explicit command.
 //   node tools/integrity.mjs save [version]   stores the fingerprints (SHA-256) and a copy of the protected parts
 //   node tools/integrity.mjs verify           compares the components with the stored fingerprints, names every change
 //   node tools/integrity.mjs restore          puts the protected parts back as stored (at most 3 times per save)
-// Protected: every JavaScript file, README and test plan of source/components-js, and part 3 (STRUCTURE) of each
+// Protected: every JavaScript file, README and test plan of source/components, and part 3 (STRUCTURE) of each
 // stylesheet. Parts 1 and 2 of the stylesheets (APPEARANCE, DIMENSIONS) are free to change and not tracked.
-// Stored in integrity/: integrity.json (fingerprints, version, date, restores) and snapshot/ (the protected parts).
+// Stored in integrity/: integrity.json (fingerprints, version, date, restores) and snapshot.json (the protected parts
+// as released, one entry per path: one file, so the copies are never mistaken for a second library).
 
 import { createHash } from 'node:crypto';
 import { readFileSync, writeFileSync, mkdirSync, existsSync, readdirSync, rmSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { ROOT, COMPONENTS, listComponents } from './lib.mjs';
+import { ROOT, SOURCE, FLAT, componentDir, findComponent, listComponents } from './lib.mjs';
 
 const STORE = join(ROOT,'integrity');
-const SNAPSHOT = join(STORE,'snapshot');
+const SNAPSHOT = join(STORE,'snapshot.json');
 const INDEX = join(STORE,'integrity.json');
 export const MAX_RESTORES = 3;
 
@@ -29,15 +30,15 @@ export function structurePart( css )
     return lines.slice(start < 0 ? heading : start).join('\n');
 }
 
-// Returns the protected parts: [{ path (relative to components-js), text }].
+// Returns the protected parts: [{ path (<component>/<file>, the same in both folder layouts), text }].
 export function protectedParts()
 {
     const parts = [];
     for ( const name of listComponents() )
     {
-        for ( const file of readdirSync(join(COMPONENTS,name)).sort() )
+        for ( const file of readdirSync(componentDir(name)).sort() )
         {
-            const text = readFileSync(join(COMPONENTS,name,file),'utf8');
+            const text = readFileSync(join(componentDir(name),file),'utf8');
             if ( file.endsWith('.js') || file.endsWith('.md') ) { parts.push({ path:`${name}/${file}`, text }); }
             else if ( file.endsWith('.css') ) { const structure = structurePart(text); if ( structure !== null ) { parts.push({ path:`${name}/${file}#STRUCTURE`, text:structure }); } }
         }
@@ -50,17 +51,16 @@ const hash = text => createHash('sha256').update(text.replace(/\r\n/g,'\n')).dig
 // Stores fingerprints and the snapshot; returns the index.
 export function save( version = 'unversioned' )
 {
-    rmSync(SNAPSHOT,{ recursive:true, force:true });
-    const files = {};
+    const files = {}, snapshot = {};
     for ( const part of protectedParts() )
     {
         files[part.path] = hash(part.text);
-        const target = join(SNAPSHOT,part.path.replace('#STRUCTURE','.structure'));
-        mkdirSync(dirname(target),{ recursive:true });
-        writeFileSync(target,part.text);
+        snapshot[part.path] = part.text;
     }
     const index = { version, saved:new Date().toISOString(), restores:0, files };
     mkdirSync(STORE,{ recursive:true });
+    rmSync(join(STORE,'snapshot'),{ recursive:true, force:true });   // the earlier one-file-per-part folder
+    writeFileSync(SNAPSHOT,`${JSON.stringify(snapshot,null,1)}\n`);
     writeFileSync(INDEX,`${JSON.stringify(index,null,1)}\n`);
     return index;
 }
@@ -85,11 +85,14 @@ export function restore()
     const result = verify();
     if ( !result ) { throw new Error('Nothing stored: run "save" first.'); }
     if ( result.stored.restores >= MAX_RESTORES ) { throw new Error(`Restored ${MAX_RESTORES} times since ${result.stored.saved}: a person decides now (see the integrity section of the guidelines).`); }
+    const snapshot = JSON.parse(readFileSync(SNAPSHOT,'utf8'));
     const restored = [];
     for ( const path of [ ...result.changed, ...result.removed ] )
     {
-        const saved = readFileSync(join(SNAPSHOT,path.replace('#STRUCTURE','.structure')),'utf8');
-        const file = join(COMPONENTS,path.replace('#STRUCTURE',''));
+        const saved = snapshot[path];
+        if ( saved === undefined ) { throw new Error(`${path} is missing from integrity/snapshot.json.`); }
+        const [ name, part ] = path.replace('#STRUCTURE','').split('/');
+        const file = join(findComponent(name)?.dir ?? join(SOURCE,FLAT,name),part);   // a removed component comes back in the flat layout
         if ( path.endsWith('#STRUCTURE') )
         {
             const css = readFileSync(file,'utf8'), structure = structurePart(css);

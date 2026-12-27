@@ -1,8 +1,8 @@
 /* ==========================================================================
    preview.css — the stage of the live example (preview.html, shown in a frame on the component page)
 
-   Uses only tokens from showcase-styling/design-system.css, so the stage follows the showcase look.
-   Reset and bare-element typography: showcase-styling/app-shell.css (loaded before this file).
+   Uses only tokens from the library's design-system.css (components/design-system.css), so the stage follows the library.
+   Reset and bare-element typography: components/app-shell.css (loaded before this file).
    Layer: layout (declared in design-system.css; never redeclared here).
 
    <main id="preview-stage" class="app-preview-stage">
@@ -37,12 +37,17 @@
     .app-examples { display:flex; flex-direction:column; gap:var(--gap-block); }
     .app-examples-group { display:flex; flex-direction:column; gap:var(--gap-toolbar); }
     .app-examples-title { color:var(--c-muted); font-size:var(--fs-label); font-weight:var(--fw-ui-strong); line-height:var(--lh-compact); }
-    .app-examples-list { display:grid; grid-template-columns:repeat(auto-fill,minmax(var(--size-md-1),1fr)); gap:var(--gap-block) var(--gap-toolbar); margin:0; padding:0; list-style:none; }
+    /* a larger gap between examples side by side (as between blocks), so each stays clearly apart */
+    .app-examples-list { display:grid; grid-template-columns:repeat(auto-fill,minmax(var(--size-md-1),1fr)); gap:var(--gap-block) var(--gap-section); margin:0; padding:0; list-style:none; }
     /* fit: each example as wide as its content, side by side, wrapping when there is no room (Badge) */
-    .app-examples-list-fit { display:flex; flex-wrap:wrap; justify-content:space-between; }
+    .app-examples-list-fit { display:flex; flex-wrap:wrap; justify-content:space-between; column-gap:var(--gap-section); }
     .app-examples-list-fit .app-examples-item { flex:0 1 auto; max-inline-size:calc(var(--size-md-1) * 1.75); }
     /* the label wraps within the example's width instead of widening it */
     .app-examples-list-fit .app-examples-label { inline-size:0; min-inline-size:100%; }
+    /* wide: columns of at least 280px, each example filling its column (KPIcard: cards of a dashboard row) */
+    .app-examples-list-wide { grid-template-columns:repeat(auto-fill,minmax(min(var(--size-md-2),100%),1fr)); }
+    .app-examples-list-wide .app-examples-item { align-items:stretch; }
+    .app-examples-list-wide .app-examples-cell { display:block; }
     /* min-inline-size 0: an example never widens its column; long text is cut by the component itself */
     .app-examples-item { display:flex; flex-direction:column; align-items:center; gap:var(--gap-inline-items); min-inline-size:0; text-align:center; }
     /* same height for every example (room for the LARGE size and a corner marker), so the labels line up */

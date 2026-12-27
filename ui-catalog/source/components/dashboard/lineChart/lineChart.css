@@ -1,0 +1,100 @@
+/* ==========================================================================
+   lineChart.css
+
+   Default generated DOM (several series, two emphasised, a target):
+
+   <div id="visits" class="ui-line-chart">
+     <div class="ui-line-chart-frame"> → AxesFrame (figure#visits-frame: title, range bar, axes, target) </div>
+     <div class="ui-line-chart-footer">
+       <div class="ui-line-chart-legend"> → ChartLegend (HIGHLIGHT, 1 to 4) </div>
+       <div class="ui-line-chart-view"> → Button "Show table" (aria-expanded, aria-controls="visits-values") </div>
+     </div>
+     <div id="visits-values" class="ui-line-chart-table" hidden> → Table (when shown) </div>
+   </div>
+
+   In the AxesFrame's marks layer, in this order:
+     <path class="ui-line-chart-target" d="…"/>                                          (a target that changes: a step)
+     <path class="ui-line-chart-line ui-line-chart-context" d="…"/>                       (each series not emphasised)
+     <path class="ui-line-chart-line ui-line-chart-emphasis ui-line-chart-slot-{1–4}" …/> (each emphasised series)
+     <circle|polygon|rect class="ui-line-chart-point ui-line-chart-slot-{1–4}" …/>        (its points)
+   The slot colours: --ui-line-chart-slot-1 … -4, set on the root from `colors` or ChartColors (its first four).
+   Slots: 1 the first chart colour and circles, 2 the second and triangles, 3 the third and squares, 4 the fourth and
+   diamonds. A missing value breaks the line. A series with a forecast has a second path from its last actual point,
+   with ui-line-chart-forecast (dashed); its forecast points add ui-line-chart-point-forecast (hollow).
+
+   Table view (tableView, the table shown): ui-line-chart-table-view on the root, which keeps the chart's height; the legend
+     hidden, the table in their place, scrolling inside, the footer (the Button "Show chart") under it.
+
+   Legend beside the chart:
+   - legend.orientation VERTICAL: ui-line-chart-legend-side on the root; the legend sits beside the drawing (at its end), the
+     footer's other parts and the table under them; when the chart is narrower than 36rem, or the drawing would get less
+     than 60% of the width, the legend goes under it.
+
+   STYLE GROUPS. The rules are in three parts; a class can appear in more than one part, each time with
+   different properties. Values are design tokens written directly in the rules (no component variables).
+     1. APPEARANCE  colours, borders, corners, type, motion. Change freely: only the look changes.
+     2. DIMENSIONS  sizes, spacing, widths. Change with care: the component keeps working, its size changes.
+     3. STRUCTURE   layout, behaviour, states, accessibility (focus ring, hidden text). Do not change.
+   Text uses the typography roles of design-system.css (--font-ui, --fw-ui, --fw-ui-strong, …), never --font-sans
+   or --fw-* directly, so a change of a role reaches every component.
+   To restyle, change a value in part 1 or 2, or write the same selector with the new value in a stylesheet that
+   loads later, in @layer overrides.
+   Borders use physical sides (top, right, bottom, left): a value set for one side only does not mirror in
+   right-to-left languages.
+   ========================================================================== */
+
+@layer components {
+
+    /* ======================================================================
+       1. APPEARANCE — change freely
+       ====================================================================== */
+    .ui-line-chart-context { stroke:var(--c-chart-context); stroke-width:var(--border-thin); }
+    .ui-line-chart-emphasis { stroke-width:var(--border-thick); }
+    .ui-line-chart-point { stroke:var(--c-surface); stroke-width:var(--border-thick); }
+    .ui-line-chart-slot-1 { stroke:var(--ui-line-chart-slot-1); }
+    .ui-line-chart-slot-2 { stroke:var(--ui-line-chart-slot-2); }
+    .ui-line-chart-slot-3 { stroke:var(--ui-line-chart-slot-3); }
+    .ui-line-chart-slot-4 { stroke:var(--ui-line-chart-slot-4); }
+    .ui-line-chart-point.ui-line-chart-slot-1 { fill:var(--ui-line-chart-slot-1); stroke:var(--c-surface); }
+    .ui-line-chart-point.ui-line-chart-slot-2 { fill:var(--ui-line-chart-slot-2); stroke:var(--c-surface); }
+    .ui-line-chart-point.ui-line-chart-slot-3 { fill:var(--ui-line-chart-slot-3); stroke:var(--c-surface); }
+    .ui-line-chart-point.ui-line-chart-slot-4 { fill:var(--ui-line-chart-slot-4); stroke:var(--c-surface); }
+    .ui-line-chart-forecast { stroke-dasharray:var(--space-sm-3) var(--space-sm-2); }
+    .ui-line-chart-point-forecast.ui-line-chart-slot-1 { fill:var(--c-surface); stroke:var(--ui-line-chart-slot-1); }
+    .ui-line-chart-point-forecast.ui-line-chart-slot-2 { fill:var(--c-surface); stroke:var(--ui-line-chart-slot-2); }
+    .ui-line-chart-point-forecast.ui-line-chart-slot-3 { fill:var(--c-surface); stroke:var(--ui-line-chart-slot-3); }
+    .ui-line-chart-point-forecast.ui-line-chart-slot-4 { fill:var(--c-surface); stroke:var(--ui-line-chart-slot-4); }
+    .ui-line-chart-target { fill:none; stroke:var(--c-text); stroke-width:var(--border-thick); stroke-dasharray:var(--space-sm-3) var(--space-sm-2); }
+
+    /* ======================================================================
+       2. DIMENSIONS — change with care
+       ====================================================================== */
+    .ui-line-chart { gap:var(--space-md-1); }
+    .ui-line-chart-footer { gap:var(--space-sm-2) var(--space-md-3); }
+
+    /* ======================================================================
+       3. STRUCTURE — do not change
+       ====================================================================== */
+    .ui-line-chart { display:flex; flex-direction:column; min-inline-size:0; }
+    .ui-line-chart-footer { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; }
+    .ui-line-chart-legend { flex:1 1 auto; min-inline-size:0; }
+    .ui-line-chart-view { margin-inline-start:auto; }
+    .ui-line-chart-table[hidden] { display:none; }
+    .ui-line-chart-line { fill:none; stroke-linejoin:round; stroke-linecap:round; forced-color-adjust:none; }
+    .ui-line-chart-point, .ui-line-chart-target { forced-color-adjust:none; }
+    /* table view (tableView): the table in the chart's place and height, scrolling inside; the footer under it */
+    .ui-line-chart-table-view { overflow:hidden; }
+    .ui-line-chart-table-view .ui-line-chart-legend { display:none; }
+    /* the table fills this box (Table fillHeight): its own area scrolls both ways, the sideways scrollbar always in view */
+    .ui-line-chart-table-view > .ui-line-chart-table { order:1; flex:1 1 0; min-block-size:0; overflow:hidden; }
+    .ui-line-chart-table-view > .ui-line-chart-footer { order:2; }
+    /* VERTICAL legend: beside the drawing; under it below 36rem, or when the drawing would get less than 60% of the width */
+    .ui-line-chart-legend-side { flex-direction:row; flex-wrap:wrap; align-items:center; container-type:inline-size; }
+    .ui-line-chart-legend-side > * { flex:0 0 100%; }
+    .ui-line-chart-legend-side > .ui-line-chart-frame { flex:999 1 0; min-inline-size:60%; }
+    .ui-line-chart-legend-side > .ui-line-chart-footer { display:contents; }
+    .ui-line-chart-legend-side .ui-line-chart-footer > * { flex:0 0 100%; }
+    .ui-line-chart-legend-side .ui-line-chart-footer > .ui-line-chart-legend { flex:1 1 auto; inline-size:auto; min-inline-size:0; }
+    .ui-line-chart-legend-side .ui-line-chart-footer > .ui-line-chart-view { display:flex; justify-content:flex-end; }
+    @container (max-width:36rem) { .ui-line-chart-legend-side > .ui-line-chart-footer > .ui-line-chart-legend { flex:0 0 100%; } }
+}

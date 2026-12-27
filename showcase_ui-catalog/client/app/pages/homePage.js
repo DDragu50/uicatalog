@@ -8,10 +8,10 @@
 //     (Markdown), a prompt for AI tools in a CopyArea when the FAQ has one (decision 215), and a secondary Button with the .md file name that opens the guide on the document page (#/framework,
 //     #/guidelines, #/design-system).
 
-import { renderButton } from '../../components/button/buttonIndex.js';
-import { renderMessage } from '../../components/message/messageIndex.js';
-import { renderAccordion } from '../../components/accordion/accordionIndex.js';
-import { renderCopyArea } from '../../components/copyArea/copyAreaIndex.js';
+import { renderButton } from '../../components/common/button/buttonIndex.js';
+import { renderMessage } from '../../components/common/message/messageIndex.js';
+import { renderAccordion } from '../../components/common/accordion/accordionIndex.js';
+import { renderCopyArea } from '../../components/common/copyArea/copyAreaIndex.js';
 import { APP_CONFIG, APP_TEXTS } from '../appConfig.js';
 import { getAppError } from '../appErrors.js';
 import { loadContent } from '../appContent.js';

@@ -17,7 +17,12 @@ const ROMANIA_SIBLINGS = [ { label:'Bulgaria', href:'#bulgaria' }, { label:'Hung
 
 export default
 {
-    // tooltipMode TOOLTIP loads the Tooltip module: its showcase styling is loaded too.
+    // panel help shortened to at most 4 lines (the README keeps the full text)
+    descriptions:
+    {
+        'tooltipMode':'How cut-off level names show in full: NONE, TITLE (the browser\'s tooltip, mouse only) or TOOLTIP (also on keyboard focus; needs tooltip.css).'
+    },
+    // tooltipMode TOOLTIP loads the Tooltip module: its stylesheet is loaded too.
     uses:[ 'tooltip' ],
     show:[ 'maxItems', 'separator', 'homeIcon', 'showCurrent', 'siblingsMenu', 'tooltipMode' ],
     // maxItems as a Select (sent as a number by prepare); 1 shows the back link (see above).
@@ -25,7 +30,7 @@ export default
     valueLabels:{ maxItems:{ 6:'6 — all levels', 1:'1 — back link only' }, siblingsMenu:{ ON:'Add a menu of sibling pages' } },
     fields:
     [
-        { path:'siblingsMenu', kind:'string', description:'Adds a small arrow button next to "Romania" that opens a menu of the pages at the same level (Bulgaria, Hungary, Moldova, Romania, Serbia), so the user can jump sideways; Romania is highlighted in it. It is visible while Romania is (maxItems 6). The "…" button of a shortened path (maxItems 5, 4 or 3) is also such a menu.', appliesText:'maxItems not 1' }
+        { path:'siblingsMenu', kind:'string', description:'An arrow next to "Romania" opens a menu of the pages at the same level, to jump sideways. Not with maxItems 1.', appliesText:'maxItems not 1' }
     ],
     checkboxes:{ siblingsMenu:'ON' },
     appliesWhen:{ siblingsMenu:values => String(values.maxItems) !== '1' },

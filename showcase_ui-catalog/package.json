@@ -8,12 +8,13 @@
     "node": ">=20.12"
   },
   "scripts": {
-    "setup": "node server/sync-components.js && node server/build-catalog.js",
-    "sync": "node server/sync-components.js",
-    "sync:showcase": "node server/sync-components.js --showcase",
+    "setup": "node server/build-catalog.js",
     "catalog": "node server/build-catalog.js",
     "check": "node server/check-adjustments.js",
     "start": "node server/server.js",
-    "public": "node server/build-public.js"
+    "build": "node server/build-site.js",
+    "public": "node server/build-public.js",
+    "baseline": "node baseline/compare.js --save",
+    "compare": "node baseline/compare.js"
   }
 }

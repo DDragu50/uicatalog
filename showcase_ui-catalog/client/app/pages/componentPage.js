@@ -2,7 +2,7 @@
 //
 // COMPONENT PAGE (template for every component).
 // Wide screens: title, keywords (bordered Chips, not clickable), a small list (no frame) with the components it uses and
-// the components it is used by (links), its definition (the README summary, after a book icon), the live example (showcase styling, in its own frame, no frame border, no heading) with its
+// the components it is used by (links), its definition (the README summary, after a book icon), the live example (the library's styling, in its own frame, no frame border, no heading) with its
 // output (CollapsiblePanel, collapsed at first), the examples when the adjustment file lists them (groups of fixed
 // configurations with their settings, a third frame), the states table when the adjustment file asks for it (one column per
 // value of an option, one row per state; a second frame, fixed configuration, no heading), then the README's "When to use",
@@ -10,16 +10,16 @@
 // page (#/component/{id}/readme, documentPage.js; secondary Button).
 // On the right the Variants column, two areas stacked: 1. a line ("For a cleaner view…" when open, "Expand to experiment…" when
 // collapsed) with a small tertiary icon Button at its end (double chevron up / down; the size of the menu's) and a bottom line; 2. the
-// Variants panel (the customization panel: it chooses which variant the live example shows; the look itself is set in showcase-styling),
+// Variants panel (the customization panel: it chooses which variant the live example shows; the look is the library's own),
 // open at first. The Button collapses or expands it, and the choice is remembered for every component page (localStorage). Area 1
 // and the panel's header (Variants, Render) stay at the top while the column scrolls.
 // Narrow screens (below 960px): the column is hidden; under the README line, a second line "For experimenting variants…"
 // with a secondary Button "Show variants" opens the Variants page instead.
 
-import { renderButton } from '../../components/button/buttonIndex.js';
-import { buildChips } from '../../components/chip/chipIndex.js';
-import { renderCollapsiblePanel } from '../../components/collapsiblePanel/collapsiblePanelIndex.js';
-import { renderMessage } from '../../components/message/messageIndex.js';
+import { renderButton } from '../../components/common/button/buttonIndex.js';
+import { buildChips } from '../../components/common/chip/chipIndex.js';
+import { renderCollapsiblePanel } from '../../components/common/collapsiblePanel/collapsiblePanelIndex.js';
+import { renderMessage } from '../../components/common/message/messageIndex.js';
 import { APP_CONFIG, APP_TEXTS } from '../appConfig.js';
 import { getAppError } from '../appErrors.js';
 import { componentHref } from '../appShell.js';
@@ -49,13 +49,17 @@ function buildComponentLinksHTML( ids, catalog, via = {} )
     return links.length ? links.join(', ') : escapeHTML(APP_TEXTS.component.none);
 }
 
-// Builds the facts list (uses, used by; "can use" and "can be used by" only when the component has optional
-// dependencies or is one), shown below the keywords, followed by the definition (README summary).
-function buildRelationsHTML( component, catalog )
+// Builds the facts list (services and uses, used by; "services" only when the component uses one, "can use" and
+// "can be used by" only when the component has optional dependencies or is one), shown below the keywords, followed by
+// the definition (README summary).
+export function buildRelationsHTML( component, catalog )
 {
+    const isService = id => catalog.components.find(entry => entry.id === id)?.kind === 'service';
+    const services = component.dependencies.filter(isService), others = component.dependencies.filter(id => !isService(id));
     const rows =
     [
-        [ APP_TEXTS.component.dependsOn, buildComponentLinksHTML(component.dependencies,catalog,component.dependencyVia ?? {}) ],
+        ...( services.length ? [ [ APP_TEXTS.component.services, buildComponentLinksHTML(services,catalog,component.dependencyVia ?? {}) ] ] : [] ),
+        [ APP_TEXTS.component.dependsOn, buildComponentLinksHTML(others,catalog,component.dependencyVia ?? {}) ],
         [ APP_TEXTS.component.usedBy, buildComponentLinksHTML(component.usedBy ?? [],catalog,component.usedByVia ?? {}) ],
         ...( component.optional?.length ? [ [ APP_TEXTS.component.canUse, buildComponentLinksHTML(component.optional,catalog,component.optionalVia ?? {}) ] ] : [] ),
         ...( component.optionalUsedBy?.length ? [ [ APP_TEXTS.component.canBeUsedBy, buildComponentLinksHTML(component.optionalUsedBy,catalog,component.optionalUsedByVia ?? {}) ] ] : [] )
@@ -88,7 +92,7 @@ function buildPageHTML( component, catalog, parts, states, examples )
     const id = component.id, texts = APP_TEXTS.component;
     const partsHTML = parts.map(part => `<div class="app-readme-part"><h2>${escapeHTML(markdownToText(part.heading))}</h2><div class="app-markdown">${markdownToHTML(part.body)}</div></div>`).join('');
     return '<div class="app-component"><div class="app-component-main">'
-        + `<h1>${escapeHTML(component.name)}</h1><div class="app-component-keywords" role="group" aria-label="${escapeHTML(texts.keywords)}"></div>`
+        + `<div class="app-page-title"><h1>${escapeHTML(component.name)}</h1></div><div class="app-component-keywords" role="group" aria-label="${escapeHTML(texts.keywords)}"></div>`
         + buildRelationsHTML(component,catalog)
         + `<section class="app-component-section" aria-label="${escapeHTML(texts.liveExample)}"><div class="app-preview app-live-preview"></div><div class="app-output-host"></div></section>`
         + buildStatesHTML(states)
@@ -146,7 +150,7 @@ export async function renderComponentPage( root, { catalog, params } )
     let output = null;
 
     // keyword Chips: static, bordered, in the muted colour (text and border), spaced by the app (.app-component-keywords)
-    root.querySelector('.app-component-keywords').innerHTML = buildChips(component.keywords.map(keyword => ( { label:keyword, bordered:true, colorToken:'--c-muted' } )));
+    root.querySelector('.app-component-keywords').innerHTML = buildChips(component.tags.map(keyword => ( { label:keyword, bordered:true, colorToken:'--c-muted' } )));
     const outputPanel = renderCollapsiblePanel(root.querySelector('.app-output-host'),{ id:`output-${component.id}`, title:APP_TEXTS.component.output, variant:'COMPACT', state:'COLLAPSED' },
         [ host => { output = renderPreviewOutput(host); return output; } ]);
     children.push(outputPanel);

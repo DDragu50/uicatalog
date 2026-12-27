@@ -1,0 +1,40 @@
+# AxesFrame — test plan
+
+This plan proves the AxesFrame README. Every Business analysis line (its hidden code, e.g. `BA-07`), every callback and every error label is covered by at least one case below; `npm run coverage` checks that nothing is missing. Cases marked **auto** run with `npm run test:components axesFrame` (code: `tests/components/axesFrame.test.mjs`). What a script cannot judge (the look in each theme and direction, real devices, screen readers) is not tested here: see TESTING.md, "Your own checks".
+
+The shared contract test (`npm test`) already proves, for every component, rendering and `destroy()`, that no callback fires without a user action, and the labels `CONTAINER_REQUIRED`, `ID_REQUIRED`, `UNSAFE_ID`, `DUPLICATE_ID` and `INVALID_OPTION`; they are not repeated here.
+
+The test data: "Sales", the 12 months Jan–Dec, values 0–86,000, in a 40rem space, unless a case says otherwise.
+
+## Test cases
+
+| ID | Covers | Kind | Steps | Expected result |
+| --- | --- | --- | --- | --- |
+| T-01 | BA-01 | auto | Render with "Last 12 months". | The title and the description; no legend. |
+| T-02 | BA-24, BA-25, BA-26, BA-27, BA-28, onRangeChange | auto | Render 24 months in 20rem; click earlier, earlier, later, reset; then earlier until it stops. | The range bar above the drawing: the periods, the arrows and the reset button (chevrons and "rotate-left", named "Reset view"); each arrow moves by a quarter of the range, the range text follows, the move is reported (`onRangeChange` with the instance); reset goes back to the latest; earlier stops at the oldest month and is disabled. |
+| T-03 | BA-07, BA-08 | auto | Render in 40rem; resize to 12rem. | All 12 months, "Jan – Dec"; then the latest months that fit and their range, one label per month shown, no scrolling. |
+| T-04 | BA-09 | auto | Render the short months in 40rem; long labels in 24rem; a very long label. | Horizontal; 45 degrees; the very long label shortened with "…", the full text in its title. |
+| T-05 | BA-10 | auto | Render `DIAGONAL` with short labels; `HORIZONTAL` with long labels in 24rem. | 45 degrees; horizontal with fewer months. |
+| T-06 | BA-11, BA-12, BA-13 | auto | Render 12,000–86,000; then 52–80 without zero. | Equal round steps from 0 to at least 86,000; steps that start above zero and cover 52–80. |
+| T-07 | BA-14 | auto | Render with the prefix "$" in German. | "$20.000" on the value axis. |
+| T-08 | BA-15, BA-16 | auto | Render the target 70,000; then 80 above the values 0–50; then `setTarget(null)`. | A dashed line at 70,000 with "Target 70,000"; the axis covers 80; the line is removed. |
+| T-09 | BA-17, BA-18 | auto | Render without the category axis; without the value axis; without the grid. | No x labels (y labels and grid stay); no y labels (12 x labels); no grid lines (axes stay). |
+| T-10 | BA-19 | auto | Render in 40rem; resize to 20rem. | Redrawn at the new width. |
+| T-11 | BA-20, BA-21 | auto | Observe the layout and draw a bar per month; change the target, the range, move earlier and later, replace the categories, change the width. | Called at once and after each of the six changes; the bars follow; `onRangeChange` does not fire for the methods. |
+| T-12 | BA-22 | auto | Render with "$" and a target. | A figure named "Sales", the range bar a group "Periods shown" announced when it changes, a hidden drawing and "Values from $0 to $100,000. Periods Jan to Dec. Target $70,000." |
+| T-13 | TITLE_REQUIRED, INVALID_CATEGORIES | auto | Render without a title; without categories; call `setCategories` with objects. | Nothing rendered and `[TITLE_REQUIRED]`; nothing rendered and `[INVALID_CATEGORIES]`; refused, the months stay. |
+| T-14 | INVALID_RANGE | auto | Render 100–10. | `[INVALID_RANGE]` and 0–1. |
+| T-15 | BA-23 | auto | Render the months Oct 2025 – Jan 2026 (one as a full date, "2026-01-15"); then March 2026 in German; then "March" as a month. | "Oct'25" … "Jan'26" and "Oct'25 – Jan'26", spoken "October 2025 to January 2026"; "Mär'26"; `[INVALID_CATEGORIES]`. |
+| T-16 | BA-29, BA-30 | auto | Render 12 months in 40rem; 24 months in 20rem; move earlier twice; resize to 24rem. | All three buttons disabled; only earlier enabled; all three enabled; the last month shown stays when the width changes. |
+| T-17 | BA-31, BA-32 | auto | Render with 80px periods; then `setSlotWidth(0)`. | Only the periods of 80px that fit; then all twelve; no scrolling. |
+| T-18 | BA-33, BA-34, BA-35, BA-55 | auto | Set details; hover over the third month; leave; focus the drawing; press Left twice, Home, Escape. | No focus stop before; the box of the third month and its grey column; hidden on leaving; the latest month on focus; month 10, announced "Month 10, Online $9 above target"; the first month; hidden; the drawing is a named group. The note of a row with `noteMark:'STAR'` starts with a star in the row's colour. |
+| T-19 | BA-36, BA-37, BA-38, BA-39 | auto | Render 65 names (texts: by pages from the first) in 30rem; click next; next until the end; reset; next, then resize to 40rem. | "1–n of 65" from the first name, previous and reset disabled; next moves by a whole page, reported with `atFirst:false`; the last page ends at 65 and stays a full page; the reset button (rotate-left, "Reset view", as for periods) goes back to "1–…"; the first name shown stays when the width changes; the group is named "Items shown". |
+| T-20 | BA-40, BA-41 | auto | Render with `xTitle:'Companies'` and `yTitle:'Score'`. | "Score" above the drawing, "Companies" under it. |
+| T-21 | BA-42, BA-43 | auto | Render 24 months in 30rem; call `setPlotHidden(true)`; click earlier; call `setPlotHidden(false)`. | The drawing hidden, the title and the range bar shown; earlier moves the range by the same count as before; the drawing back with the new range. |
+| T-22 | BA-44 | auto | Render with values 0 to 100; details with `anchor` 90 for the first month and 10 for the others; focus, Home, Right; then details without `anchor`, Right. | The box lower for 10 than for 90; without an anchor, at the top of the drawing. |
+| T-23 | BA-45 | auto | Details with rows: a circle on a solid line, an empty triangle on a dotted line, a cross; focus the drawing. | The three marks as in ChartLegend: a circle with a solid line, an empty triangle with a dotted line, a cross. |
+| T-24 | BA-46, BA-47 | auto | Render 12 months in 40rem with `xLabelAngle:'vertical'`; then 12 long names (40 letters) in 30rem. | Every label turned by -90 degrees (`layout.labelAngle` VERTICAL), ending at its tick; long names shortened with "…" and the band under the drawing at most 40% of the height. |
+| T-25 | BA-48, BA-49, INVALID_CATEGORIES | auto | Render (locale en-GB) DATE by DAY, WEEK ('2026-W11' and a day of week 12), MONTH (text and a Date), QUARTER (lower case; '2026-Q1' and '2026-05'), YEAR (2025 and '2026'); NUMBER 1000 and 2500 with `xFormat` kilogram; DATE QUARTER with 'Spring'; NUMBER with 'One'. | "15 Mar'26", "W11'26"/"W12'26", "Mar'26"/"Apr'26", "Q1'26"/"Q2'26", "2025"/"2026", "1,000 kg"/"2,500 kg"; INVALID_CATEGORIES for 'Spring' and for 'One'. |
+| T-26 | BA-36, BA-37, BA-50, INVALID_OPTION | auto | In 20rem: 30 texts; with `startAt:'last'`, `step:'quarter'`; 24 months as DATE; DATE with `startAt:'FIRST'`, `step:'PAGE'`, then later and reset; `startAt:'MIDDLE'`, `step:'HALF'`. | Texts from the first, "…of 30"; the last texts with "first – last"; months from the latest with "first – last"; months from the first, "…of 24", reset back to the first; two INVALID_OPTION warnings. |
+| T-27 | BA-53, BA-54 | auto | In 20rem: 40 names with `movable:false`; 24 months as DATE with `movable:false`, `maxVisible:12`. | All 40 drawn, no buttons in the range bar (its text "1–40 of 40"), fewer than 40 labels written; the latest 12 months (12 to 23). |
+| T-28 | BA-51, BA-52, INVALID_OPTION | auto | In 60rem: 24 months as DATE with `maxVisible:6`; click earlier; `maxVisible:-2`. | 6 shown, ending at the latest; still 6 after moving; INVALID_OPTION for maxVisible. |

@@ -7,10 +7,10 @@
 // The Form (TextInput and TextArea fields) that sends the message to the server
 // (POST api/contact: server/contactHandler.js locally, client/api/contact.php on the public site). Server checks are shown next to the fields; other outcomes are shown as Form messages.
 
-import { renderForm } from '../../components/form/formIndex.js';
-import { renderMessage } from '../../components/message/messageIndex.js';
-import { renderTextArea } from '../../components/textArea/textAreaIndex.js';
-import { renderTextInput } from '../../components/textInput/textInputIndex.js';
+import { renderForm } from '../../components/common/form/formIndex.js';
+import { renderMessage } from '../../components/common/message/messageIndex.js';
+import { renderTextArea } from '../../components/common/textArea/textAreaIndex.js';
+import { renderTextInput } from '../../components/common/textInput/textInputIndex.js';
 import { APP_CONFIG, APP_TEXTS } from '../appConfig.js';
 import { getAppError, reportAppIssue } from '../appErrors.js';
 import { loadContent } from '../appContent.js';

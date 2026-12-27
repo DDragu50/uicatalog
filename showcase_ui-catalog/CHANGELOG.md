@@ -1,5 +1,706 @@
 # Changelog
 
+## Delivery 220 — 2026-12-27: release 2.0.0-beta.2
+
+Your go-ahead of 2026-12-27 (DECISIONS 301).
+
+- Library: version 2.0.0-beta.2; its CHANGELOG section with everything since beta.1; release record `reports/release-2.0.0-beta.2.md` (PASSED, 48 components complete).
+- Public copy: `npm run public` (the `uicatalog/` folder and `client/assets/uicatalog.zip`), pushed to GitHub `DDragu50/uicatalog`.
+- Website: the footer shows 2.0.0-beta.2 after `npm run build` and the upload of `site/`.
+
+## Delivery 219 — 2026-12-26: BarChart details like LineChart, more target values in the demos
+
+Your request of 2026-12-26 (DECISIONS 300).
+
+- Library, BarChart: details "value, x% above/below target" and the target when it changes, in both variants (Action required: texts); tests T-05, T-13, T-20, T-21 updated.
+- Showcase, LineChart: a quarterly target (eight values in view); the examples below the demo are removed.
+- Showcase, BarChart: a target for every two months (three values in view).
+
+## Delivery 218 — 2026-12-26: LineChart without tinted sides, distance to target in percent
+
+Your request of 2026-12-26 (DECISIONS 299).
+
+- Library, LineChart: the green and red sides of the target and `goodWhen` removed (Action required); the details show "value, x% above/below target"; README BA-39, BA-40 (BA-09, BA-10 retired); tests T-05, T-06, T-08, T-11, T-14, T-15 updated.
+- Showcase, LineChart: 12 European countries instead of cities; a target that rises each half-year; the waiting-time example without `goodWhen`.
+- Showcase, BarChart: a quarterly target that changes inside the six months shown.
+
+## Delivery 217 — 2026-12-25: LineChart STATUS removed, BarChart target per period
+
+Your request and answers of 2026-12-25 (DECISIONS 298).
+
+- Library, LineChart: the STATUS variant removed (Action required); BA-22 to BA-31 and `INVALID_STATUS` kept as retired; tests T-13 removed, T-14 and T-15 rewritten.
+- Library, BarChart: target per period (number, one per category, ranges), dashed step, `INVALID_TARGET`; README BA-38, BA-39; test T-21.
+- Tools: the retired marker for codes and labels (check, coverage, contract; tool test `retired.test.mjs`); TESTING.md and the guidelines say how to retire.
+- Showcase: BarChart demo with a target of $50,000 in 2025 and $60,000 in 2026; LineChart's NPS example without statuses.
+
+## Delivery 216 — 2026-12-25: LineChart palette and realistic data, PercentBarChart examples removed
+
+Your request of 2026-12-25 (DECISIONS 297).
+
+- Library, LineChart: option `colors` (2–4 tokens; as many emphasised as colours); README BA-37, BA-38; test T-19.
+- Showcase, LineChart: realistic city visits in the demo, hand-set values in the examples, palette field in the Variants panel.
+- Showcase, PercentBarChart: the examples below the demo are removed.
+
+## Delivery 215 — 2026-12-25: PercentBarChart palette
+
+Your request of 2026-12-25 (DECISIONS 295, 296).
+
+- Library, PercentBarChart: option `colors` (one token per series), slot classes as in BarChart; README BA-21 to BA-23; tests T-01, T-08 (six series, `setSeries`) and T-13.
+- Showcase, PercentBarChart: palette field in the Variants panel.
+- Records: HeatMap keeps its reds (DECISIONS 295).
+
+## Delivery 214 — 2026-12-25: BarChart star over the bar, DEVIATION palette, new demo
+
+Your request of 2026-12-25 (DECISIONS 294).
+
+- Library, BarChart: the star sits just over its bar; on hover the row shows the star and "Above the target" (`texts.starNote`); new option `levelPalette` for DEVIATION. README BA-36, BA-37; test T-20.
+- Library, AxesFrame: details rows take `noteMark:'STAR'` (BA-55, test T-18).
+- Showcase, BarChart: the demo has 12 markets (4 shown, chosen in the legend); Variants has a DEFAULT/DEVIATION toggle, the palette (DEFAULT) and the level palette (DEVIATION, red as bad); the examples below the demo are removed.
+
+## Delivery 213 — 2026-12-25: BarChart stars, series and palette
+
+Your request and answers of 2026-12-25 (DECISIONS 293).
+
+- Library, BarChart: a star in the bar's colour over each bar above the target, at the top of the period's column (replaces the gold band; `--chart-cap-height` → `--chart-star-size`).
+- Library, BarChart: up to 12 series, at most 4 shown; the legend switches to highlight mode (new click replaces the oldest, one series can be pinned); options `colors`, `highlighted`, `pinned`, method `setHighlighted`, `mode` in `onSeriesToggle`. README BA-28 to BA-35, tests T-18 and T-19.
+- Showcase, BarChart: palette field in the Variants panel; examples with seven series and with twelve series (Europe pinned, three colours).
+
+## Delivery 212 — 2026-12-25: HeatMap examples
+
+Your request of 2026-12-25 (DECISIONS 292).
+
+- Showcase, HeatMap: only "Visits by hour" and "NPS by region" below the live example
+- Checked: the page in a browser (the live example and the two examples, no console messages), the showcase check.
+
+## Delivery 211 — 2026-12-25: colours every reader tells apart, HeatMap level palettes
+
+Your request of 2026-12-25 (DECISIONS 291).
+
+- Library, ChartColors: `chartSafeCount`, `chartLevelColors`, `CHART_PAIR_SAFE_COUNTS`, `CHART_LEVEL_SOURCES`, `INVALID_LEVEL_SOURCE`; the tool works them out (`--pairs`) and checks them (`--check`, tool tests); README (BA-14 to BA-17, API, errors, accessibility with the table of pairs), tests T-09 and T-10
+- Library, HeatMap: `levelPalette` (Primary, Support 1, Support 2, Blue with red); README (option, BA-39, BA-40, tokens), test T-20
+- Showcase: the ChartColors page notes each pair's limit (colours beyond it dashed) and shows the four status scales with red, naming the three refused; the palette fields of PieChart and RadarChart offer all 28 pairs (6 safe first, the others marked "first 3 apart"); HeatMap Variants: a "levelPalette" field
+- Checked: the tool check (4,160 lists) and tool tests, the tests of ChartColors, HeatMap, PieChart and RadarChart, `npm run check`, coverage, contract tests, the llms files, the showcase check, every page in a browser without console messages. No picture comparisons.
+
+## Delivery 210 — 2026-12-24: AxesFrame demo
+
+Your request of 2026-12-24 (DECISIONS 290).
+
+- Showcase, AxesFrame: the live example has 48 months with 12 shown (`maxVisible:12`), so the arrows are active; more quarters (20) for the same; the examples below the live example are removed
+- Checked: earlier, later and reset in the browser (months, quarters, years, texts), no console messages, the showcase check. No picture comparisons.
+
+## Delivery 209 — 2026-12-24: AxesFrame x settings
+
+Your request of 2026-12-24 (DECISIONS 289).
+
+- Library, AxesFrame: `xType`, `xUnit`, `xFormat`, `startAt`, `step`, `movable`, `maxVisible` (replacing `period` and `navigation`); labels for days, ISO weeks, months, quarters, years and formatted numbers; labels thinned with `movable:false`; README (options, BA-08, BA-24, BA-28 to BA-30, BA-36 to BA-39, BA-48 to BA-54, texts, errors), tests T-25 to T-28; BarChart, LineChart and PercentBarChart pass the new settings (READMEs, configs); library changelog: Action required
+- Showcase: AxesFrame Variants with the six new inputs (descriptions at most four lines) and data that follows the type and unit; four new examples (quarters, numbers by pages, a fixed year, 60 days at once); the chart demos use `xType:'DATE'`
+- Checked: the tests of AxesFrame (28), BarChart, LineChart, PercentBarChart and ParetoChart, `npm run check`, coverage, contract and tool tests, the llms files, the showcase check, every page in a browser without console messages, the Variants panel with each type. No picture comparisons.
+
+## Delivery 208 — 2026-12-24: AxesFrame vertical labels
+
+Your request of 2026-12-24 (DECISIONS 288).
+
+- Library, AxesFrame: `xLabelAngle` VERTICAL; README (option, visual options, BA-46, BA-47), test T-24; BarChart, LineChart and PercentBarChart READMEs list it
+- Checked: the tests of AxesFrame (24), BarChart, LineChart, PercentBarChart and ParetoChart, `npm run check`, coverage, contract tests, the llms files, BarChart with VERTICAL in the Variants panel without console messages. No picture comparisons.
+
+## Delivery 207 — 2026-12-24: AxesFrame reset button
+
+Your choice of 2026-12-24 (DECISIONS 287).
+
+- Library, AxesFrame: one reset button (↺ `fa-rotate-left`, "Reset view") for periods and pages; text `resetView` replaces `latest` and `firstPage`; button key and id `reset`; README (BA-24, BA-27, BA-28, BA-29, BA-37, BA-38, texts, states, structure), test plan T-02 and T-19, tests; library changelog: Action required
+- Checked: the tests of AxesFrame (23), BarChart, LineChart, PercentBarChart and ParetoChart, `npm run check`, coverage, contract tests, the llms files, the BarChart page in a browser (the button named "Reset view", disabled in the start view) without console messages. No picture comparisons.
+
+## Delivery 206 — 2026-12-24: faster pages with npm start
+
+Your approval of 2026-12-24 (DECISIONS 286).
+
+- Server: addresses under /v/<fingerprint>/ (new `server/fileVersion.js`), files kept by the browser, a new fingerprint on every change of a served file, HTML never kept; new warning `WATCH_FAILED`; the contact endpoint answers under the fingerprint too
+- App: each page's code loads when the page is first shown (`appRouter.js`)
+- README: the address, caching and reloading explained
+- Measured (HeatMap first, then LineChart, Table, HeatMap; times until the page and its live examples are drawn): on this computer 971 → 666 ms first, 309 → 114 ms back to HeatMap, 746 → 373 ms in a new tab; with a 40 ms network delay 3066 → 2406 ms first, 1211 → 194 ms back to HeatMap. Requests on the first load 370 → 322.
+- Checked: an edit to heatMap.css shows after a normal reload and goes away when undone; every page in a browser without console messages; the contact endpoint answers under the fingerprint; `npm run check`. No picture comparisons.
+
+## Delivery 205 — 2026-12-22: HeatMap hover closing, thinner line
+
+Your review of 2026-12-22 (DECISIONS 285).
+
+- Library, HeatMap: the hover box closes over a name, a heading or an open list's name; the joining line thin; README (BA-14, tokens), test T-19
+- Checked: the HeatMap tests (19), `npm run check`, coverage, the llms files, the showcase build, the page in a browser without console messages. No picture comparisons.
+
+## Delivery 204 — 2026-12-22: HeatMap, opening a group
+
+Your choice of 2026-12-22 (DECISIONS 284; plan item H done for the HORIZONTAL LIST).
+
+- Library, HeatMap: `openGroups` and `onGroupToggle`; group names as buttons, the open group's list with the joining line (rule 2); keyboard: Tab to the names, Enter or Space to open and close, Up and Down along the open list; README (BA-30 to BA-38, structure, states, tokens, accessibility), tests T-17 and T-18
+- Showcase, HeatMap: `openGroups` in Variants
+- Checked: the HeatMap tests (18), `npm run check`, coverage, contract tests, the llms files, the showcase check and build, the page in a browser (Engage, Release and Use opened) without console messages. No picture comparisons.
+
+## Delivery 203 — 2026-12-22: HeatMap box border, demo values
+
+Your request of 2026-12-22 (DECISIONS 283).
+
+- Library, HeatMap: the details box has the same border as the active cell's ring; README token list
+- Showcase, HeatMap: the GRID's feedback per channel set by hand, so Email, Phone and Store no longer repeat a pattern
+- Checked: the HeatMap tests, `npm run check` (library and showcase), the llms files, the showcase build, the page in a browser without console messages. No picture comparisons.
+
+## Delivery 202 — 2026-12-22: HeatMap hover box placement
+
+Your request of 2026-12-22 (DECISIONS 282).
+
+- Library, HeatMap: the details box above the hovered cell, 8px away, lined up with its start; under it when it would cover the heads; README (BA-14, states), test T-16
+- Checked: the HeatMap tests (16), `npm run check`, coverage, contract tests, the llms files, the showcase build, the page in a browser (LIST and GRID MARK) without console messages. No picture comparisons.
+
+## Delivery 201 — 2026-12-22: HeatMap spacing
+
+Your request of 2026-12-22 (DECISIONS 281).
+
+- Library, HeatMap: 32px (`--space-xl-1`) under the title and description; 16px (`--space-lg-1`) between the key and the map, with the key above or under; README token list
+- Checked: measured in the browser (32 and 16 pixels, key TOP and BOTTOM), `npm run check`, contract tests, the HeatMap tests, the llms files, the showcase build. No picture comparisons.
+
+## Delivery 200 — 2026-12-22: HeatMap circles and cell style
+
+Your answers of 2026-12-22 (DECISIONS 280; plan item H added for the LIST groups).
+
+- Library, HeatMap: circles in the key and in the hover box; new option `cellStyle` (GRID: FILL or MARK, a circle and the value or the level's name, cut with "…"); README (BA-12, BA-28, BA-29), test T-15
+- Showcase, HeatMap: `cellStyle` in Variants and an example "GRID of numbers, cellStyle MARK"
+- Checked: `npm run check`, coverage, contract tests, the HeatMap, PieChart, RadarChart and BarChart tests, the llms files, the showcase check and build, the HeatMap page in a browser without console messages. No picture comparisons.
+
+## Delivery 199 — 2026-12-22: SizeWatcher service
+
+Your request of 2026-12-22 (DECISIONS 279; plan item E done).
+
+- Library: new service SizeWatcher (`watchSize()`), with README, test plan and 5 tests. AppHeader, AxesFrame, BarChart, HeatMap, LineChart, PercentBarChart, PieChart, RadarChart, Select, Table, TextArea and TopNavigation use it instead of their own `ResizeObserver` code; their READMEs list it. HeatMap's README now lists ChartColors too (delivery 198). The service counts in README, AGENTS, TESTING and the guides say five.
+- Showcase: the SizeWatcher page (input, output, used by 12 components), keyword "layout".
+- Checked: `npm run check`, coverage, contract tests (376), every component test (48 components, 0 failed), tool tests, the llms files, the showcase check and build, every page in a browser without console messages. No picture comparisons. The library still differs from the 2.0.0-beta.1 record; the next release records it.
+
+## Delivery 198 — 2026-12-22: HeatMap palette
+
+Your request and choices of 2026-12-22 (DECISIONS 278).
+
+- Library, HeatMap: new option `palette` (a ChartColors source) for numbers with no good side; four steps instead of the five blues, the highest values in the step with the most contrast; README (BA-26, BA-27), test T-14
+- Showcase, HeatMap: a "palette" field in Variants (with NUMBERS; the scores then have no good side) and an example "GRID of numbers, palette SUPPORT_2"
+- Checked: `npm run check`, coverage, contract tests (376), HeatMap's 14 cases, the llms files, the showcase check and build, the HeatMap page in a browser without console messages. The library still differs from the 2.0.0-beta.1 record; the next release records it.
+
+## Delivery 197 — 2026-12-22: PieChart "Other" and colours by size
+
+Your rules and choice of 2026-12-22 (DECISIONS 277).
+
+- Library, PieChart: "Other" takes a colour like any slice (no grey, `ui-pie-chart-other` and `--c-chart-context` gone); every slice takes its colour by size; shades of one colour go from the lightest on the largest slice to the darkest on the smallest, measured in the current theme and ranked again when the theme changes; a mix keeps its checked order from the largest slice. README (overview, Key features, Structure, States, Styling contract, BA-03, new BA-25, `colors`, Choosing colours), test plan (T-01, T-15, new T-17), tests, library CHANGELOG.
+- Checked: `npm run check`, coverage, PieChart contract test and its 17 cases, ChartColors tests, every component page in a browser without console messages. The library now differs from the 2.0.0-beta.1 record; the next release records it.
+
+## Delivery 196 — 2026-12-22: dashboard demos coloured by ChartColors
+
+Your request of 2026-12-22 (DECISIONS 276).
+
+- PieChart and RadarChart: a new Variants field "Palette (showcase only)" (`client/app/customization/chartPaletteField.js`): Default, one source's four steps, or a checked mix; it calls `chartPalette()` with as many colours as slices or data sets (at most what the palette has) and sends them as `colors`.
+- ChartLegend demo: every colour comes from `chartPalette(3)` and `chartPalette(6)` instead of written token names (same colours).
+- Checked: `npm run check`; in a browser, four palettes on each chart draw exactly the tokens `chartPalette()` returns; every component page without console messages. No picture comparison, as decided.
+
+## Delivery 195 — 2026-12-22: release 2.0.0-beta.1
+
+Step 10 of `PLAN-2.0.md` (DECISIONS 275).
+
+- Website: the live example frame reports the height of its content instead of the page's `scrollHeight`, so it shrinks again after the example was briefly taller (tested: 203 → 803 → 203 pixels; before the fix it stayed at 803). The Contact page no longer has the line "This framework is …".
+- Library: `npm run release -- 2.0.0-beta.1` PASSED: static checks (47 components), coverage complete, contract tests 376 passed, component tests 755 passed, every component complete; fingerprints, published labels and codes stored; record in `ui-catalog/reports/release-2.0.0-beta.1.md` (dated 2026-12-21 in UTC). CHANGELOG heading dated the same.
+- For later (plan item G): a stronger swatch outline in the dark theme on the ChartColors page.
+- Not done: publishing to the public repository, which waits for your approval; no git tag (this session cannot push tags).
+
+## Delivery 194 — 2026-12-21: ChartColors chosen by perception
+
+Your decision of 2026-12-21 (DECISIONS 274).
+
+- Library: the gradient steps no longer need 3:1; they are spread over the widest range still visible (1.5:1), so light steps are back and neighbouring steps are about 0.17 apart in lightness (was 0.11). The mix orders are chosen by perception by the tool (`--find-orders`) and checked by a tools test; two-colour mixes give up to six colours. New export `CHART_SOURCE_TOKENS`. README, test plan, tests, TESTING.md and the design-system guide updated.
+- Website: the ChartColors page shows each source token (marked Source) before its four steps, and the 28 mixes of two colours as chartPalette returns them.
+- Checked: `npm run check`, coverage, tools tests (13), ChartColors tests, every component page in a browser without console messages. No picture comparison, as decided.
+
+## Delivery 193 — 2026-12-21: ChartColors gradients checked for impaired vision, European examples
+
+Your requests of 2026-12-21 (DECISIONS 272, 273).
+
+- Library: ChartColors offers the gradient of any source colour (Primary, Support 1–3, the Hues) and mixes of two to four, with 32 new tokens per theme in `design-system.css` written by the new `tools/chartColors.mjs` (`npm run chart-colors`). The README names the accessibility checks (3:1 contrast, grey-scale, colour-blindness) and says which hold for the default palettes. Five new test cases (T-04 to T-08), a tools test of all 4,160 gradients and mixes, TESTING.md and the design-system guide updated.
+- Library: service examples use Europe first (DateFormat: EU and ISO, the US one last; NumberFormat: `de`, `en-GB`, euro; ChartColors: European regions); ChartColors speaks of token names (Support 1, Support 3) instead of blue and gold.
+- Website: the ChartColors page shows every step of Primary, Support and the Hues as swatches with token name and value, read live from the design system and updated when the theme changes.
+- Checked: `npm run check`, coverage, contract tests (376), tools tests (12), the tests of ChartColors, the five charts, DateFormat and NumberFormat, `llms` files; every component page in a browser without console messages. No picture comparison, as decided.
+
+## Delivery 192 — 2026-12-21: input and output on the service pages
+
+Your choice of 2026-12-21 (DECISIONS 271).
+
+- Service pages: a flow strip under the definition (Input: who calls it and an example call → the service → Output: the result) and the Public API as one card per function (Input → Output and its examples), then the constants in a table. Input has a blue edge, Output a green one; on narrow screens the parts stack with the arrows pointing down.
+- Everything is read from the README's Public API table and the example block under it, so nothing is written twice. Texts in `APP_TEXTS.service`.
+- Checked: `npm run check`; the four service pages in a browser, wide and on a phone, without console messages and without sideways scrolling. No picture comparison, as decided.
+
+## Delivery 191 — 2026-12-21: service READMEs with every section but For designers
+
+Your decision of 2026-12-21 (DECISIONS 270).
+
+- Guidelines §15 and §19.5: a service has no "For designers" layer and keeps every other subsection, with one sentence where it has no content; Configuration lists the options objects of its functions.
+- DateFormat (`settings.format`, 8 `options` keys), NumberFormat (`options.locale`, `options.format`), ChartColors (`limits.min`, `limits.max`) and Announcer (no options object) gained Configuration and Callbacks. Library CHANGELOG: one line under Changed. `llms` files regenerated.
+- Checked: `npm run check`, coverage, the four services' tests.
+
+## Delivery 190 — 2026-12-21: Services row and shorter Variants help
+
+Your changes of 2026-12-21 (DECISIONS 269).
+
+- Component pages: a "Services" row above "Uses" lists the services the component uses (BarChart: ChartColors, NumberFormat); "Uses" lists the other components. Components that use no service have no Services row.
+- Variants panel: every option's help is at most 4 lines. The 48 that were longer (most of them tooltipMode and labelPosition) got a short text in their adjustment file; the README keeps the full description.
+- Fixed: the live example asked for a stylesheet of each service it uses, which services do not have (11 console messages on the chart, Table and Calendar pages since delivery 186). Services are now left out of the stylesheet list.
+- Checked: `npm run check`; in a browser, the help of every option on all 47 pages (none over 4 lines) and every component page without console messages. No picture comparison, as decided.
+
+## Delivery 189 — 2026-12-21: search page and footer adjustments
+
+Your changes of 2026-12-21 (DECISIONS 268).
+
+- Search: the Group chips read Common, Dashboard and Services (the group's name without "components"); Dependencies is a row of chips (several can be chosen), labelled "Dependencies"; the "All components" section under the results is removed (its code, texts and styles too); the message of the empty table ("No components to show…") starts at the left. The how-to-use page no longer mentions the removed section.
+- Footer: "© 2026 Dan Dragu · MIT License · UI Catalog 2.0.0-beta.1", the version last, with the same separator.
+- Checked: `npm run check`, and the page in a browser (no console messages). No picture comparison, as decided.
+
+## Delivery 188 — 2026-12-20: version in the footer and the new search
+
+Step 9b of `PLAN-2.0.md` (DECISIONS 264–267).
+
+- Footer: "UI Catalog 2.0.0-beta.1 · © 2026 Dan Dragu · MIT License". The version comes from the library's `package.json` (new field `version`, `2.0.0-beta.1`) through the catalog; with no version the footer is as before.
+- Search: three criteria under the search box: Group (chips, one choice), Keyword (chips, one choice) and Dependencies (checkboxes, any number ticked; one for each number that occurs). They combine with the text and with each other and are kept in the address (`?group=dashboard&keyword=data&deps=8,9`). The results table shows Component, Group, Keywords, Dependencies and Description, without row numbers.
+- Catalog (`npm run catalog`): `keywords` now holds only the hand-picked keywords; new fields `dependencyCount`, `dependencyLabel` and `tags` (group, keywords and dependencies, for the chips under a title), and at the top `version` and `dependencyCounts`. Size keywords removed (`catalog-rules.json`); keywords added for the dashboard components and the services as approved.
+- Component and service pages: the chips under the title are the group, the keywords and the number of dependencies (no size keyword).
+- Texts: the how-to-use page describes the three criteria; guidelines §19.7 describes them and no longer has size keywords.
+- Records: picture comparisons stopped until you ask (NEXT-CHAT rule, baseline README); later items: component history after the beta, sizeWatcher postponed.
+- Checked: `npm run check` (library and website), tools tests, `llms` files, the site build, and the search and footer in a browser (wide and narrow; no console messages). No picture comparison, as decided.
+
+## Delivery 187 — 2026-12-19: release 2.0.0, final documents
+
+Step 9 of `PLAN-2.0.md` (DECISIONS 263).
+
+- Guidelines: §19 (groups, layers, import paths, kinds, services, names, keywords, adding a group) is the rule; the draft mark and §19.9 are removed and its changes are written into §0–§16 (Independence allows services, file set per kind, services' public API, the one exception to module state, layers in composition, the Tooltip path in the helpers, unit tests for services, the README of a service, a design point for group and kind). The catalog's dependency count includes services (§19.7).
+- AGENTS.md: 43 components and 4 services in three groups, `group.json`, a table of the services for the application's own code, the startup step for page-wide settings, the layers when changing the library.
+- `how-to-use-the-framework.md`: the services folder, a new part "Startup: page-wide settings" (`setDateDefaults`, `<html lang>`), and the step in the checklist.
+- Library README, TESTING.md (contract test for visual components, service tests, every component has a plan), DEPENDENCIES.md (layers inside the library), CHANGELOG (one-step migration from 1.0.0: `components-js/` → `components/common/`; the intro names the new paths, services and the two defaults that now follow the page). `llms` files regenerated.
+- The safety net (`baseline/`) stays until release 2.0.0 is done; its README says so.
+- Checked: `npm run check` (library and website), coverage, tools tests, `llms --check`. Only documents changed, so no comparison was run.
+
+## Delivery 186 — 2026-12-19: release 2.0.0, components use the services
+
+Step 8 of `PLAN-2.0.md`, with your choices (DECISIONS 262).
+
+- Library: BarChart, PercentBarChart, PieChart, LineChart and RadarChart take their default colours and the check of `colors` from ChartColors (same colours as before). CopyArea and UploadFiles announce through Announcer. Calendar and `formatCalendarValue` use DateFormat: without `dateFormat`, the page-wide format (`EU` when none is set). The 16 components that write numbers take the language from NumberFormat (option, page language, browser) and the check of `format`; UploadFiles now writes sizes in the page language (was the browser's). Each README's Dependencies table lists the service; new cases Calendar T-27 (BA-44) and UploadFiles T-21 (BA-43). Library CHANGELOG: three lines under Changed in 2.0.0.
+- Checked: static check, coverage, contract tests (376), tools tests (9), all component tests, `llms` files regenerated. Comparison after each component, then a full one: 113 differences, all in the documentation (the Uses lists and dependency counts, the new Dependencies rows and Business analysis lines, Calendar's Variants default "page-wide format", the services' Used by lists, the Search page's dependency keywords); every example looks the same. One page, UploadFiles wide dark, also shows the known extra space under the live example (fix planned in step 10). With your approval all 113 are the new reference pictures, and the dependency count includes services.
+- Tools: `npm run baseline` no longer records the services' README examples (code fragments, not runnable pages), the same as `npm run compare`.
+
+## Delivery 185 — 2026-12-19: release 2.0.0, the services group
+
+Step 7 of `PLAN-2.0.md`, with your choices on plan decisions A–C (DECISIONS 261).
+
+- Library: new group `source/components/services/` with four services, each with README, test plan and tests (19 cases): Announcer, ChartColors, DateFormat (page-wide setting with `setDateDefaults()`, a component's own format wins; its texts equal Calendar's, tested), NumberFormat. No component uses them yet (step 8). `common` and `dashboard` now declare `services` in their `group.json`.
+- Tools: services are left out of the shared contract test (they render nothing); the check, coverage and component test runner accept them as they are. Library CHANGELOG: the services under Added in 2.0.0; guidelines §19 note updated.
+- Website: a page for services (README parts with the input and output examples; no live example, no Variants; their Variants address shows the same page), a third menu group "Services", no size keyword for services, and each service's definition says what it does.
+- Comparison tool: no stylesheet, live example or Variants panel is read for services.
+- Checked: static check, coverage, contract tests (376), tools tests (9), all component tests (47 with a test plan), `llms` files regenerated. Full comparison: all 43 component pages and every README example unchanged; the only differences were the new menu entry, the Search page and the four service pages, which you approved. The 40 approved pictures are stored as the baseline (the services compared again: no differences).
+- Plan: the live example frame fix (it can shrink as well as grow) is added to step 10, for release 2.0.0.
+
+## Delivery 184 — 2026-12-19: release 2.0.0, menu by groups
+
+Step 6 of `PLAN-2.0.md`.
+
+- Menu: "Common components" and "Dashboard components" instead of "Basic components" and "Complex components". The groups are the library's group folders; label and description come from each `group.json` (labels set to "Common components" and "Dashboard components"), order and icon from `catalog-rules.json` (`groupMenu`). A new group folder appears in the menu without a change of code.
+- Keywords: basic, complex and the new really big are computed (`sizeKeywords`) from the number of visual components a component uses, directly or through others; services and optional dependencies are not counted. Basic and complex are the same as before; AppHeader (11) is really big. Each component also shows its group as a keyword ("common").
+- Catalog: each component has its `kind` (visual or service, from the README's Contracts line) and `group`.
+- Website help page (`how-to-use.md`): the new menu groups and the three size keywords.
+- No page address changed. The full comparison showed only the intended differences (keyword row of the component pages, menu, Search page; no HTML differences), which you approved; the baseline is recorded again.
+- Checked: showcase check and catalog rebuilt. The new baseline was checked page by page: light and dark have the same height, and pages grew only by the new keyword row. Three pictures (Meter, TextArea and ChartLegend) had been taken while a live example frame was still changing height, in the comparison and once in the recording; those three components were recorded again, twice, with the same result.
+
+## Delivery 183 — 2026-12-19: Table test T-04 made reliable
+
+A separate small delivery before step 6 of `PLAN-2.0.md` (your request).
+
+- Table test T-04 sometimes failed: it looked for the Retry button at once, but the Message fills in its text and buttons one frame after it is shown, so screen readers announce it (documented behaviour). The test now waits up to 2 seconds for the Retry button, and for the second data request after the click.
+- Only the test code changed (`ui-catalog/tests/components/table.test.mjs`); the component, its README and its test plan are unchanged.
+- Checked: the Table tests passed eight times in a row; with the Retry button removed on purpose, T-04 failed as it should (the file was then restored). Static check, coverage and contract tests pass; `npm run compare -- table` (your choice): no differences.
+
+## Delivery 182 — 2026-12-19: release 2.0.0, components moved into their groups
+
+Step 5 of `PLAN-2.0.md`.
+
+- Library: the 33 `common` components are in `source/components/common/`, the 10 `dashboard` components in `source/components/dashboard/`, each group with its `group.json`; the three guides are in `source/guides/`; `source/components-js/` is gone. The dashboard components import common ones as `../../common/<name>/<name>Index.js`.
+- `npm run check` now also enforces the exact import paths and the layers (every component is in a group). No findings.
+- Website: its file addresses mirror the library's folders (`components/common/button/…`), so the charts' imports work on the site. The website reads each component's folder from `catalog.json` (new fields `path` and `libraryPath`); its own imports, `index.html`, the live example, the Customize page and the README pages use them. The static site build (`npm run build`) was opened with a plain web server: dashboard and common pages load without errors. The old file addresses `components/<name>/…` no longer answer; page addresses are unchanged (DECISIONS 259).
+- Comparison tool: reads the component folders from the catalog too.
+- Documents: AGENTS.md, README.md, TESTING.md, the guides, `cssREADME.md`, the stylesheet notice and the Home page help texts show the new paths; the library CHANGELOG lists the import-path change under Action required; `llms` files regenerated.
+- Checked after `common` moved and again after `dashboard` moved: static check, coverage, contract tests (376), tools tests (9), all component tests, and a full `npm run compare` with no differences; a last full comparison after the text changes.
+- Seen once: Table case T-04 failed in one full run and passed in the three runs after it. The test reads the table right after asking for the error state, sometimes before the message is drawn. Not changed; a fix of the test is proposed separately.
+
+## Delivery 181 — 2026-12-19: release 2.0.0, the tools understand groups
+
+Step 4 of `PLAN-2.0.md`. No component moved; nothing changes for applications.
+
+- Finding components: one helper (`findComponents`, `tools/lib.mjs`) reads both folder layouts, the old flat one and the new grouped one, also both at once while components are moved. Every library tool uses it: check, coverage, tests, integrity, llms, release.
+- New structure checks in `npm run check` (`tools/structure.mjs`): `group.json` of every group, group names, unique component names (capitals ignored) and CSS prefixes, the files of each kind (visual or service), imports only through `xIndex.js` with the allowed paths, layers, and no circles between groups or components. Today's library has no findings.
+- Tests: the 82 fixed folder paths are replaced by `componentUrl(name, file)`, which the test runner gives every test page.
+- New `npm run test:tools`: 9 tests of the discovery and of every structure check, on small libraries built for the test (TESTING.md).
+- Rehearsal: TextArea moved to `common` and ParetoChart to `dashboard` for a moment; the check, coverage, contract tests, their component tests and the integrity check all worked; both were put back.
+- Checked: static check, coverage, contract tests (376), all component tests (729 cases), tools tests (9), `llms` files unchanged, full `npm run compare`: no differences.
+- Your rule on comparisons recorded (NEXT-CHAT.md, DECISIONS 258). The showcase server still reads the flat folder; it follows in step 5.
+
+## Delivery 180 — 2026-12-19: three README examples fixed
+
+A separate small delivery before step 4 of `PLAN-2.0.md` (your request).
+
+- Loader README: the two examples that gave the Loader the id of its own container now use the containers `save-status-host` and `orders-busy-host`, so the Loader is shown.
+- Message README: the toast example with Undo now has `onAction`, so its Undo button works and closes the toast.
+- Library CHANGELOG: both under "Fixed" in 2.0.0.
+- Safety net: the examples of Loader and Message recorded again (they now give no console messages); the empty stand-in containers of the examples page were renamed to match, also in the stored HTML of the other examples.
+- Checked: static check, contract tests, coverage, the Loader (23) and Message (19) component tests, and a full `npm run compare`, which reports no differences.
+- Still known: the AppHeader example's logo `/logo.svg` does not exist on the website, so the example page shows a 404 in the console. The README path is only illustrative; not changed.
+
+## Delivery 179 — 2026-12-17: release 2.0.0, rules approved and safety net
+
+Step 3 of `PLAN-2.0.md`, and your decisions on step 2.
+
+- Rules approved (guidelines §19, DECISIONS 257): Meter, Sparkline and TrendIndicator are `common` (33 components in `common`, 10 in `dashboard`). The tag `v1-final` is dropped; the branch `before-2.0` is the safety copy.
+- New folder `baseline/`: pictures of every component page and Variants page (light and dark, wide and narrow) and of the Home, Search and Contact pages; the HTML of every live example, Variants panel and README example, with its console messages.
+- New commands: `npm run compare` lists every difference from the baseline; `npm run compare -- --against before-2.0` compares with a fresh recording of that branch; `npm run baseline` records again.
+- Checked: two full comparisons on the unchanged code report no differences. A small colour change, a lost screen-reader role and a broken import path, made on purpose, were all reported; the files were then restored.
+- Existing tests on the unchanged code: static check, contract tests (376), coverage and all component tests (729 cases) pass.
+- Found and not changed: two Loader README examples give the Loader the id of its own container, so it is not shown (`DUPLICATE_ID`); one Message README example has an Undo action without `onAction`, so its Button is disabled.
+- The `baseline/` folder is left out of the public copy (`server/build-public.js`).
+
+## Delivery 178 — 2026-12-17: release 2.0.0, safety copy and draft of the new rules
+
+Steps 1 and 2 of `PLAN-2.0.md`.
+
+- Safety copy: branch `before-2.0` at delivery 177 (`a8326bd`). The tag `v1-final` is not created yet: the chat's GitHub connection refused it (403).
+- Development guidelines: new section 19, marked "2.0 draft, not in force yet": groups, layers, import paths, kinds, services, names, keywords, how to add a group, and the current rules that will change. Sections 0–18 are unchanged.
+- The draft adds details the plan did not settle, for your review: the `group.json` file, the `Kind: service` mark, late settings ignored, services not counted in the keywords, and the group of each of the 43 components.
+- `llms-full.txt` regenerated; Status table in `PLAN-2.0.md` updated. No component code, test code or tool changed.
+- BarChart test plan: case T-14 now names the behaviour it proves (BA-05) instead of two option names. `npm run coverage` already failed on this before the delivery; it passes now.
+
+## Delivery 177 — 2026-12-17: plan for release 2.0.0 and instructions for new chats
+
+Your request: write down the plan for the 2.0.0 restructuring and the instructions a new chat needs.
+
+- `PLAN-2.0.md`: goal, the twelve decisions, the ten steps with what "done" means, the open decisions and a Status table.
+- `NEXT-CHAT.md`: what a new chat reads first, the project, commands, how to deliver, the rules and how to write to you.
+- Both are working documents, left out of the public copy (`server/build-public.js`). DECISIONS 256.
+
+## Delivery 176 — 2026-12-17: HeatMap key position; Variants layout, scale and key; real touchpoint names
+
+Your request: layout and scale switches and a key position in the Variants section, a `keyPosition` option, and meaningful touchpoint names in the demo, the examples, the Output and the README.
+
+- HeatMap: `keyPosition` (`TOP`, `BOTTOM`; `HEAT_MAP_KEY_POSITIONS`), `ui-heat-map-key-{top|bottom}`, the key moved after the plot in the document for BOTTOM; BA-24, BA-25; case T-13; README example with its full input (a LIST of named touchpoints; a GRID of channels with a key under it).
+- Showcase HeatMap: Variants title, description, layout, scale, direction, keyPosition, tableView; `prepare` builds the groups for the layout and scale chosen (the Output shows them); touchpoint names for every stage ("Website", "Product demo", "Help centre" …) in the demo and the examples.
+- Library CHANGELOG, `llms` files; DECISIONS (255, with one point open for your decision).
+
+## Delivery 175 — 2026-12-15: PieChart colours, legend hover and Variants like RadarChart
+
+Your choice: the RadarChart features listed for PieChart, without the "Items" count.
+
+- PieChart: `colors` (`PIE_CHART_MAX_COLORS`), slot colours `--ui-pie-chart-slot-1…6` on the root (default palette unchanged), README "Choosing colours"; hover or focus on a legend name highlights the slice with its details; BA-03, BA-04, BA-09 changed, BA-24 new; cases T-01 (colours checked by value), T-15, T-16; BA-12 typo fixed.
+- Showcase PieChart: Variants title, description, legend.position, legend.selectionStyle, view, showTotal, tableView, height, prefix, suffix, with two-line descriptions; examples removed.
+- Table README: `fillHeight` "Applies when" `narrowLayout: SCROLL` (the showcase check reported SCROLL as ambiguous).
+- Library CHANGELOG, `llms` files; DECISIONS (254).
+
+## Delivery 174 — 2026-12-15: Table column width AUTO; chart tables fitted to their content
+
+Your choice: option 2, a column width fitted to its content, measured once per data change; all components using Table tested.
+
+- Table: `width:'AUTO'` (`TABLE_COLUMN_WIDTHS`), measured in a hidden `.ui-table-measure` table when the data arrives or changes (first 200 rows / the loaded page), between `--table-column-counter` and `XL`; layout decisions use the measured widths; every visible column AUTO → the table as wide as its content. BA-50, BA-51; case T-32.
+- BarChart, LineChart, PercentBarChart, PieChart, RadarChart, HeatMap: every table column `AUTO` (the name column and the values).
+- Tests run: Table (32 cases) and every consumer — BarChart, LineChart, PercentBarChart, PieChart, RadarChart, HeatMap — all pass; contract tests, static check, coverage (0 uncovered). The showcase's own tables (README tables, search) use token widths and are unchanged.
+- Library CHANGELOG, `llms` files; DECISIONS (253).
+
+## Delivery 173 — 2026-12-15: chart tables keep the sideways scrollbar in view
+
+Your remark: in a chart's table view the horizontal scrollbar should be visible whatever the vertical position. Cause: the chart's table box scrolled vertically around the whole table, and the table's sideways scrollbar sat at the bottom of its content.
+
+- Table: `fillHeight` (SCROLL only): `.ui-table-fill`; the area under the bar scrolls both ways; the column header fixed at the top of the area (`--z-sticky`), the corner cells above it; BA-48, BA-49; case T-31.
+- BarChart, LineChart, PercentBarChart, PieChart, RadarChart, HeatMap: `fillHeight:true`; the table box `overflow:hidden`; README lines (the header is now fixed at the top of the area); the T-xx "same space" cases check the table's own area. RadarChart T-23 reproduced the bug first (the box scrolled, the area ran past its bottom) and passes now.
+- Test fix: the HeatMap tests did not load the Table stylesheets, so its table was tested unstyled; they do now.
+- Library CHANGELOG, `llms` files; DECISIONS (252).
+
+## Delivery 172 — 2026-12-15: RadarChart six colours, `colors`, light grey sets, black median; Variants reordered
+
+Your decisions: six visible sets in the PieChart colours (their weaker contrast accepted), any ChartLegend shape; a colour list in the configuration with README instructions; the Variants order with descriptions of two lines; MARK/CHIP and a number of branches (3 to 9) in the Variants; the sets not selected in the light grey of the rings; a black median; `pinned` by name with "None" first, as many as the data sets; no examples under the demo.
+
+- RadarChart: `colors` (2 to 6 tokens, default `--c-chart-1…6`), `DEFAULT_RADAR_CHART_COLORS`; slots 5 and 6 (empty circle, cross); as many coloured sets as colours (`texts.legendHighlight` with `{count}`); grey sets `--c-chart-grid`; median `--c-text`; README "Choosing colours". BA-06 to BA-10 changed, BA-32 new; cases T-03, T-04, T-07, T-09, T-10, T-14, T-20 updated (eight sets for the selection rule).
+- Showcase: customization `descriptions` (short help) and `notSetLabels` (the name of the "not set" choice); RadarChart Variants in the new order, "Branches (showcase only)", `legend.selectionStyle`, `pinned` by team name with "None", examples removed.
+- Library CHANGELOG, `llms` files; DECISIONS (251).
+
+## Delivery 171 — 2026-12-14: RadarChart four colours, replace-oldest selection, height; PieChart height; aligned legend marks
+
+Your decisions: the four colours from the support tokens; at four selected a new pick replaces the oldest; four sets or fewer all selected and pinned; `pinned` kept, its Variants positions below "Data sets"; a height from the size tokens (the current size by default), only for RadarChart and PieChart; charts aligned at the start; the legend's names lined up and its marks ending at one line (in ChartLegend).
+
+- ChartLegend: `whenFull` (`BLOCK`, `REPLACE_OLDEST`); `ui-chart-legend-has-lines` (marks as wide as a line mark, drawn at the end); BA-24, BA-25; cases T-13, T-14; T-11 updated.
+- RadarChart: slot colours `--ui-radar-chart-slot-1…4` per theme, the diamond; STATIC legend up to four sets, HIGHLIGHT (max 4, replace the oldest, pinned locked) above; `height` and `RADAR_CHART_HEIGHTS`; start alignment. BA-06 to BA-10, BA-25 changed, BA-30, BA-31 new; cases T-03, T-04, T-14 rewritten, T-09, T-10 updated, T-20 to T-22 new. Bug found in the showcase and fixed after a failing case (T-21): with a chosen height the width swung between two values (names shortened differently at each width); now at most three adjustments.
+- PieChart: `height` and `PIE_CHART_HEIGHTS`; start alignment; BA-22, BA-23; case T-14; T-12 with two items (a legend narrower than the pie).
+- Showcase: `choicesWhen` (a Select narrowed by other fields) in the customization model and panel; RadarChart `pinned` limited to the data sets, `height`; PieChart `height`.
+- Tests run: ChartLegend and every consumer (Bar, Line, PercentBar, Pie, Radar, HeatMap, AxesFrame) pass; contract tests, static check, coverage (0 uncovered).
+- Library CHANGELOG, `llms` files; DECISIONS (250).
+
+## Delivery 170 — 2026-12-14: Table narrowLayout and rowNumbers; chart tables as scrolling grids
+
+Your decision: the Table changes of the business case, with the fixed first column, the keyboard-reachable named region and no sticky header with SCROLL; the charts use them; all tests of Table and its consumers run and fixed.
+
+- Table: `narrowLayout` (`CARDS` default, `SCROLL`), `rowNumbers` (`true` default); `.ui-table-scroll`, `.ui-table-scroll-area` (region, tabindex while it scrolls), `.ui-table-lead` (first column), fixed offsets `--ui-table-counter-start` and `--ui-table-lead-start`; BA-43 to BA-47; cases T-28 to T-30.
+- BarChart, LineChart, PercentBarChart, PieChart, RadarChart, HeatMap: table views with `narrowLayout:'SCROLL'`, `rowNumbers:false`, number columns width S; one README line each; a new case each (a 24rem table stays a grid). Four earlier cases expected the "#" column and were updated (BarChart T-06, LineChart T-07, PieChart T-05, RadarChart T-06).
+- Tests run: Table and the six charts (all component cases pass), contract tests, static check, coverage (0 uncovered).
+- Showcase: the Table Variants section offers `narrowLayout` and `rowNumbers` (from the README).
+- Library CHANGELOG, `llms` files; DECISIONS (249).
+
+## Delivery 169 — 2026-12-14: RadarChart median key in the legend row, drawing without empty bands; Variants: data sets
+
+Your remarks: the "Median" key was not in the horizontal legend's row; a legend at LEFT_TOP was not level with the chart, because the drawing kept a square box with empty bands above and under the web; the Variants section should offer the number of sets (up to ten) and not the scale.
+
+- RadarChart: the legend and the "Median" key in one wrapper (`ui-radar-chart-keys`): one row above or under the chart, one column beside it. The drawing's height is set to what it draws (the viewBox starts at the top name); the details box and the hover follow. BA-05 and BA-29 changed; case T-18 (it failed before the fix: 39px empty under the drawing; the key on its own line).
+- Showcase RadarChart: "Data sets (showcase only)" 1 to 10 (Team A and Team B keep their scores, Teams C to J fixed scores), `pinned` offers the ten teams (ignored when that team is not shown); `minValue` and `maxValue` no longer in the Variants section.
+- Library CHANGELOG, `llms` files; DECISIONS (248).
+
+## Delivery 168 — 2026-12-14: RadarChart pinned set, markers, median, name hover; legend position for RadarChart and PieChart
+
+Your decisions: hovering a name like hovering its branch; option A, a locked set; `markers: true | false`; the median over all sets, none below two sets, no warning, visible permanently, on hover and in the table, its name configurable; one `legend.position` option with 12 values, `RIGHT_TOP` by default; PieChart too.
+
+- ChartLegend: `locked` (always selected, buttons disabled, counted in `maxSelected`); BA-22, BA-23, case T-12.
+- RadarChart: hit areas on the branch names (hover and touch; a touch keeps the details until the next touch); `pinned`; `markers`; `showMedian` with `texts.median` (dotted grey outline, a STATIC ChartLegend key, details line, table column; README section "Median"); `legend.position` (12 values) replaces `legend.orientation`; BA-11, BA-18, BA-19 changed, BA-24 to BA-29 new; cases T-10, T-12 changed, T-13 to T-17 new.
+- PieChart: `legend.position` (12 values) replaces `legend.orientation`; BA-16, BA-17 changed; case T-12 new. Test fix: two cases were named T-10, so the table-view case never ran; the second is now T-11 (both pass).
+- Showcase: RadarChart Variants panel `legend.position`, `pinned` (Team A / Team B), `markers`, `showMedian`; PieChart `legend.position`; the legend examples use `legend.position`.
+- Library CHANGELOG, `llms` files; DECISIONS (247).
+
+## Delivery 167 — 2026-12-14: ParetoChart without examples
+
+Showcase only; the library is unchanged. Your decision: the Variants panel covers the cases, so the examples under the interactive demo are removed.
+
+- ParetoChart page: the three example groups ("Limit and threshold", "Previous values, trend, layout and colours", "Bar colours") removed; the demo and its Variants panel stay.
+
+## Delivery 166 — 2026-12-14: ParetoChart adjustments (value first, slim arrows, bar colour, showPrevious)
+
+Your decisions: in `VALUES_FIRST` only the value before the bar; slimmer arrows; the bar colour chosen from the primary and support colours, the component providing the dark and light shades; a `showPrevious` toggle; every value in normal weight.
+
+- ParetoChart: `VALUES_FIRST` columns rank, name, value, trend, bar, previous, share, running total; trend arrows as slim inline SVG (1.25 stroke, the icon size; no Font Awesome); values of the vital few no longer bold; `showPrevious` (BA-17, case T-11); `barColor` `PRIMARY` / `SUPPORT_1` (default) / `SUPPORT_2` / `SUPPORT_3` replaces `barColors` `DARK` / `LIGHT` (light theme: the colour and its `-light-60`; dark theme: `-light-60` and `-light-20`); BA-12, BA-14, BA-15, BA-16 and cases T-08 to T-10 updated.
+- Static check: `--c-support-<n>` is a colour role (it was reported as a primitive).
+- Showcase: Variants panel `barColor` and `showPrevious`; example group "Bar colours: two shades of the chosen colour" (PRIMARY without the previous column; SUPPORT_3); the second trend example in SUPPORT_2.
+- Library CHANGELOG, `llms` files; DECISIONS (246).
+
+## Delivery 165 — 2026-12-14: ParetoChart previous values, trend, variant and bar colours
+
+Your decisions: an optional tolerance for "unchanged" (default 0), the trend in neutral grey; the name `VALUES_FIRST`; two colour presets chosen from the tokens by the component; on narrow screens the additional values hidden.
+
+- ParetoChart: item `previous`; the Previous and trend columns (↑ ↓ "–", grey, hidden text for screen readers) only when an item has a previous value; "Other" adds up the known previous values; `trendTolerance` (0–100, percent of the previous value); `variant` `DEFAULT` / `VALUES_FIRST`; `barColors` `DARK` / `LIGHT`; numbers aligned right (a CSS specificity bug kept the value cells left-aligned; fixed); more space between the last vital row and the threshold line; below 30rem the previous, share and running-total columns hidden visually only (the rank stays). BA-11 to BA-16, BA-07 changed; cases T-04 changed, T-08 to T-10 new.
+- Showcase: the start values have last quarter's values; Variants panel: `variant`, `barColors`, `trendTolerance`; group "Previous values, trend, layout and colours" (VALUES_FIRST; LIGHT with tolerance 5% and no share); the top-5 example without previous values (no trend column).
+- Library CHANGELOG, `llms` files; DECISIONS (245).
+
+## Delivery 164 — 2026-12-05: ChartLegend shapes and line types
+
+Your decisions: `SOLID`, `DOTTED`, `DASHED`; the cross named `CROSS`; the strategy shown in the examples (not imposed); the same marks in the AxesFrame details. LineChart is not changed.
+
+- ChartLegend: shapes `EMPTY_SQUARE`, `EMPTY_CIRCLE`, `EMPTY_TRIANGLE`, `EMPTY_DIAMOND`, `CROSS` (one state), with `SQUARE`, `CIRCLE`, `TRIANGLE`, `DIAMOND`, `LINE`; item `line`: `SOLID`, `DOTTED`, `DASHED` (the mark twice as wide, the shape in its middle; `LINE` alone stays a solid line); marks drawn as SVG in `currentColor` (empty shapes: the surface inside); BA-20, BA-21, case T-11; a strategy paragraph in the Instructions.
+- AxesFrame: details rows take `shape` (all of the above) and `line`; the same SVG marks; BA-45, case T-23.
+- Showcase: ChartLegend group "Differentiators: a suggested strategy (not a rule)" with eight examples (six and twelve series; colour per region, filled and empty by year; one colour per state; actual, forecast and target by line; one colour only; the cross; TOGGLE with line types); the "Items (showcase only)" generator follows order A (7 to 12: the same colours with empty shapes).
+- Library CHANGELOG, `llms` files; DECISIONS (244).
+
+## Delivery 163 — 2026-12-05: showcase adjustments (examples, ChartLegend Variants, sticky page titles)
+
+Showcase only; the library is unchanged. Your decisions: a larger gap in every example list; the HIGHLIGHT legend example VERTICAL; distinct shapes in the CHIP example; a showcase-only number of items with `maxSelected` up to 6; the page H1 sticky on wide screens, without the keyword chips; on README and guide pages the H1 (the component name, or the guide's title) and only the Return Button in the sticky bar.
+
+- Examples: a larger gap between examples side by side, in every list (`--gap-section`); TrendIndicator's groups are sized to their content (`fit`), so the status examples no longer touch.
+- ChartLegend examples: "HIGHLIGHT, VERTICAL: two of five" (one item per line); in the CHIP example every city has its own colour and shape (the fifth a coloured line).
+- ChartLegend Variants: "Items (showcase only)", 1 to 12 (default 4), generates the items (up to 6 in the chart colours with their own shapes, then grey context lines); `maxSelected` is a Select from 1 to 6, never above the number of items. Adjustment files can now name an option in the panel (`labels`).
+- Component pages: the H1 stays under the app header while the page scrolls (from 961px).
+- README and guide pages: a title bar with the visible H1 (the component name; a guide's own title, moved out of its text) and "Return to the component" / "Return to the home page", sticky from 961px; the path and the Download Buttons stay under it and scroll away. Headings reached from Contents stop below the bar; the PDF prints the H1 without the Button.
+- DECISIONS (243).
+
+## Delivery 162 — 2026-12-05: details boxes next to the item; compact PieChart and RadarChart
+
+Your decisions: the round charts have the vertical legend by default (still a configuration option); one compact block at the start, the free space at the end; the box of the time charts at the height of the highest emphasised value; only the components marked "yes" changed.
+
+- PieChart, RadarChart: `legend` defaults to `{ orientation:'VERTICAL' }`; the drawing at the start, the legend beside it, the Button under the legend; under the drawing below 36rem. The details box next to the hovered slice (just outside the middle of its outer edge) or branch (at its outer end), facing outwards, to the right when there is no room on the left. PieChart BA-21, case T-10; RadarChart BA-23, case T-12.
+- AxesFrame: the details content takes `anchor` (a value): the box is centred on its height, inside the drawing; without it, at the top. BA-44, case T-22. BarChart (the tallest bar shown) and LineChart (the highest emphasised value) pass it; PercentBarChart keeps the top (its bars are all full).
+- Showcase: the PieChart and RadarChart "Legend" examples (VERTICAL by default with CHIP; HORIZONTAL with cut names).
+- Library CHANGELOG, `llms` files; DECISIONS (242).
+
+## Delivery 161 — 2026-12-03: square marks with sharp corners
+
+Your request: the square shape must not be rounded, so it is not mistaken for the circle.
+
+- ChartLegend: the square mark has sharp corners, as a structure rule (part 3), not a restyle option; `--radius-xs` now styles the item only. Case T-01 extended.
+- AxesFrame: the square mark of the details has sharp corners, also in part 3. BarChart case T-13 extended.
+- Checked, already sharp: the LineChart and RadarChart square points, the TrendIndicator and Meter "at risk" marks, the LineChart status key. HeatMap cells and swatches keep their small rounding (they are not a shape next to circles).
+- Library CHANGELOG, `llms` files; DECISIONS (241).
+
+## Delivery 160 — 2026-12-03: table view in the same space as the chart
+
+Approved look change: the charts no longer show "Show table" unless `tableView` is set. Your decisions: the chart is primary; the table view is off by default and basic; the height measured from the chart; a vertical scroll, no fixed header; the range bar kept, with the periods shown; one button whose label flips; HeatMap gets the table for consistency; the Table component kept for the design system's look.
+
+- BarChart, PercentBarChart, LineChart, PieChart, RadarChart: `tableView` (default `false`); "Show table" / "Show chart"; the table in the chart's place and height, scrolling inside; the legend and the drawing hidden; Table with `stickyHeader:false`, no sorting, every column `ALWAYS`; rows: the periods shown (time charts, following the range bar), the series or slices shown; `showTable()` warns without `tableView`; `texts.showChart` replaces `texts.hideTable`; BA lines and one new case each.
+- HeatMap: the same table view (GRID: groups × categories; LIST: one row per cell), with Button and Table; BA-21 to BA-23, case T-11.
+- AxesFrame: `setPlotHidden()` (the title and the range bar stay; the range keeps its count); BA-42, BA-43, case T-21.
+- Showcase: a "Table view" example per chart, `tableView` in the Variants; the HeatMap table example.
+- Library CHANGELOG, `llms` files; DECISIONS (240).
+
+## Delivery 159 — 2026-12-01: ChartLegend orientation, selection styles, long names; legend beside the charts
+
+Approved look change (decision 109): the legends of the five charts no longer fade unselected series. Your decisions: `selectionStyle` MARK or CHIP; a thin grey line for an unselected series; the chip border only on selected series (I kept the check's space on every item, so nothing moves; you may change this later); the new legend in all five charts; consistency across the charts.
+
+- ChartLegend: `orientation` HORIZONTAL (rows that wrap, from the start) or VERTICAL (one item per line, mark then name; two columns when taller than the chart, `setMaxHeight()`); `selectionStyle` MARK (selected: its mark in its colour; unselected: a thin grey line) or CHIP (also a border and a check); `mode:'STATIC'` (a list that only names the colours); `maxLabelLength` (24 by default; longer names cut with "…", the full name in a Tooltip and for screen readers); BA-08 changed, BA-12 to BA-19; 4 new cases (10).
+- BarChart, PercentBarChart, LineChart, PieChart, RadarChart: `legend:{ orientation, selectionStyle, maxLabelLength }`; VERTICAL puts the legend beside the drawing (under it below 36rem, or when it does not fit); one new case each. PieChart keeps the legend class when the view changes.
+- Showcase: ChartLegend examples (CHIP, VERTICAL with a cut name, STATIC) and the new Variants (orientation, selection style, longest name); a "Legend" example group on each chart page.
+- Library CHANGELOG, `llms` files; DECISIONS (239).
+
+## Delivery 158 — 2026-11-23: BarChart DEVIATION variant; AxesFrame pages of names and axis titles
+
+Showcase look of the existing examples unchanged; new examples on the BarChart and AxesFrame pages. Your decisions: the blue/red good/bad colours of HeatMap; the app sorts the names; AxesFrame gets a mode for names and axis titles; names under the axis (turned when long); details on hover, with the horizontal grid lines.
+
+- BarChart: `variant:'DEVIATION'` (one series, bars from the target or zero up or down, `goodWhen`, `--c-chart-good-2` / `--c-chart-bad-2`, details "5 above target"); `navigation`, `xTitle`, `yTitle` passed to AxesFrame; BA-18 to BA-22; 3 new cases (14).
+- AxesFrame: `navigation:'PAGES'` (first names first, whole pages, the last page kept full, "1–18 of 65", a "first" button, `showFirst()`, `atFirst`); `xTitle`, `yTitle`; BA-36 to BA-41; 2 new cases (20).
+- Showcase: BarChart examples "Deviation from a target" (65 companies by pages; delivery days against 5); AxesFrame example "names by pages, axis titles".
+- Library CHANGELOG, `llms` files; DECISIONS (238).
+
+## Delivery 157 — 2026-11-23: HeatMap
+
+Showcase look of the existing pages unchanged; one new component page (HeatMap in Basic; keyword "dashboard"). Your decisions: both layouts (lists per group and a full grid); both colour sources (levels from the app and numbers placed on a scale by the component); a diverging palette that colour-blind readers can tell apart (blues for good, reds for bad, a grey middle) instead of green and red; details on hover and with the keyboard, and a click reported to the app.
+
+- HeatMap: LIST and GRID, VERTICAL and HORIZONTAL; levels (2–5, five by default) or numbers on five steps (one blue, or diverging with `goodWhen` and `midValue`); a key with the ranges and "No data"; outlined cells without data; details and announcements by pointer and arrow keys (Home, End, Control); `onCellClick` on click, Enter or Space; columns that widen to fit the words of their heads, and heads turned upwards when the map would overflow; 10 cases.
+- `design-system.css`: `--c-chart-good-2` … `--c-chart-bad-2`, `--c-chart-seq-1` … `-5` (light and dark, validated), `--chart-heat-cell-size`, `--chart-heat-gap`.
+- Contract case, AGENTS, `llms` files, library CHANGELOG, top README (43 components); showcase adjustment file with examples.
+- DECISIONS (237).
+
+## Delivery 156 — 2026-11-23: LineChart STATUS variant, targets that change, forecasts
+
+Showcase look of the existing examples unchanged; one new example group on the LineChart page. Your decisions: the status shown by shapes and colours; values on every point where they fit; a target for the whole set, by ranges or per point; forecasts, and several sets with only one shown in status (the others neutral).
+
+- LineChart: `variant:'STATUS'` (one emphasised series in dark grey, status points from the app's `statuses`, value labels that fit — first, last, lowest and highest first — a status key, details with the status and the target, a status column in the table); `target` as a number, one per category or ranges, a changing target drawn as a dashed step with per-period zones; `forecastFrom` per series (dashed line, hollow points, "forecast" in the details and the table); warnings `INVALID_TARGET` and `INVALID_STATUS`; BA-18 to BA-31; 5 new cases (15).
+- ChartLegend: with `maxSelected:1`, a click moves the selection (BA-07 extended; case T-03 extended).
+- Showcase: LineChart examples "Status, targets that change and forecast" (an NPS chart and an orders chart).
+- Library CHANGELOG, `llms` files; DECISIONS (236).
+
+## Delivery 155 — 2026-11-23: PieChart, ParetoChart and RadarChart
+
+Showcase look of the existing pages unchanged; three new component pages (ParetoChart in Basic, PieChart and RadarChart in Complex; keyword "dashboard"). Your decisions: ParetoChart as a ranked list with running totals and an 80% mark; PieChart with at most six slices (the five largest and "Other"); RadarChart with one shared scale and, with more than three sets, three in colour and the others in one neutral grey.
+
+- PieChart: pie and donut views, total in the centre, legend with shares (TOGGLE), details by pointer and keyboard (the items of "Other" listed), table of every item; 8 cases.
+- ParetoChart: a real table with bars, value, share and running total, the vital few marked and a threshold line, `maxItems` with "Other", narrow layout; 7 cases.
+- RadarChart: 3–9 branches, rings with the scale, up to ten sets (three coloured with point shapes, the others grey), measured in pixels with names kept inside, details by pointer and keyboard, table; 9 cases.
+- `design-system.css`: `--chart-pie-size`, `--chart-radar-size`.
+- Contract cases, AGENTS, `llms` files, library CHANGELOG, top README (42 components); showcase adjustment files with examples.
+- DECISIONS (235).
+
+## Delivery 154 — 2026-11-23: BarChart, PercentBarChart, LineChart and ChartLegend
+
+Showcase look of the existing pages unchanged; four new component pages (ChartLegend in Basic, the three charts in Complex; keyword "dashboard"). Your decisions: one delivery; a gold band on bars above the target, the series colour kept (one series: gold bars); emphasised lines told apart by colour and shape; tinted zones for the target in LineChart; a shared ChartLegend; the table view with the library's Table.
+
+- ChartLegend (Basic): toggle buttons with colour and mark; `TOGGLE` and `HIGHLIGHT` modes; at least one selected, at most `maxSelected`.
+- BarChart, PercentBarChart, LineChart (Complex): built on AxesFrame, ChartLegend, Table and Button; each with README, test plan and tests (11, 9 and 10 cases).
+- AxesFrame: `slotWidth` / `setSlotWidth()`, `setDetails()` (hover and keyboard values, announced), `labels` in the layout (2 new cases).
+- `design-system.css`: chart sizes (bar thickness, gaps, gold band, point size) and chart colours (gold above target, grey context lines, good and bad zones; dark-theme gold).
+- Contract cases, AGENTS "Choosing a component", `llms` files, library CHANGELOG, top README (39 components).
+- Showcase: adjustment files with examples (one to five series, slim and large bars, four emphasised lines, "less is better").
+- DECISIONS (234).
+
+## Delivery 153 — 2026-11-23: AxesFrame, your adjustments
+
+Showcase look of the existing pages unchanged. Your decisions: the legend leaves AxesFrame (it comes with the charts that also give the table of values); months are given as dates and written "Mar'26"; a range bar where the legend was, with the periods shown, the Pagination arrows (a quarter of the range per click, within the data given) and a "forward-step" icon button back to the latest; when everything fits, the buttons stay and are disabled.
+
+- AxesFrame: `series`, the legend, `showLegend`, `onSeriesToggle`, `setSeriesVisible()` and `TOO_MANY_SERIES` removed (never released); new `period` (`NONE`, `MONTH`), `tooltipMode` (`TOOLTIP` by default, so the icon buttons say what they do), `onRangeChange`, `showEarlier()`, `showLater()`, `showLatest()`; the range keeps its end when the width changes; the range text replaces the "(6 of 12)" line under the drawing. AxesFrame now uses Button (still Basic).
+- Test plan: 16 cases (months, the range bar, disabled buttons, the end kept on resize).
+- Showcase: adjustment file with 24 months; library CHANGELOG; AGENTS; DECISIONS (233).
+
+## Delivery 152 — 2026-11-23: AxesFrame
+
+Showcase look of the existing pages unchanged; one new component page (Basic components, keyword "dashboard"). Your decisions: AxesFrame is a frame only (charts draw into it); x labels at 45 degrees automatically when they do not fit; a clickable legend; hiding an axis removes its line, ticks and labels, the grid has its own option. The width principle applies: the latest periods that fit, no scrolling.
+
+- Library: `axesFrame/` with Index, Config, HTML, Component, Errors, stylesheet, README and test plan (14 cases). One SVG measured in pixels and redrawn on resize, layers for the grid, the marks (drawn by charts), the axes and the target; `observeLayout()` gives charts the categories shown with their positions, `y(value)`, the zero line, the series colours and the marks layer.
+- `design-system.css`: `--chart-plot-height` (240px), `--chart-swatch-size`.
+- `tools/check.mjs`: the chart slots `--c-chart-<n>` count as colour roles, not primitive colours.
+- Contract case, AGENTS "Choosing a component", `llms` files, library CHANGELOG (2.0.0, Added), top README (35 components).
+- Showcase: adjustment file (the frame without data; adjustments after your review).
+- DECISIONS (232).
+
+## Delivery 151 — 2026-11-23: dashboard components, your feedback
+
+Showcase look of the existing pages unchanged. Your decisions: decision 229 stays (the app decides the status; the interval rules are a recipe in the guide); KPIcard has one status and shows it once; the TrendIndicator status comes first (left); the library Tooltip replaces the browser tooltip; `prefix` / `suffix` everywhere; part toggles in KPIcard; the Meter keeps the status colour when the TrendIndicator shows the status.
+
+- TrendIndicator: the status before the arrow and the number; without its text the shape is a named, focusable image with a Tooltip (the sentence then leaves the status out); spoken "Revenue, On target, increased by 4.2%"; the value is given as read (`4.2` → "+4.2%"), `prefix` and `suffix` (`'%'` by default) replace the percent format.
+- Meter: `showStatus` (false: only the colour on the bar), `prefix`, `suffix`.
+- Sparkline: `prefix`, `suffix` in the spoken summary.
+- KPIcard: card-level `status` (passed to the TrendIndicator, else shown by the Meter; `trend.status` and `meter.status` are ignored with a warning), `showTrend` / `showSparkline` / `showMeter` and `setPartVisible()`, `setStatus()`, `prefix` / `suffix` instead of `unit`; on a linked card the status text is always shown.
+- `how-to-use-the-framework.md`: "Dashboards: the target status", the recommended recipe for interval rules (target, at risk, off target, exceptional; off target wins on overlap).
+- Tests: 13 new and updated component cases; showcase adjustment files (Variants: `showStatusText`, `prefix`, `suffix`, `showStatus`, the KPIcard toggles and `status`); library CHANGELOG; DECISIONS (231).
+
+## Delivery 150 — 2026-11-22: KPIcard
+
+Showcase look of the existing pages unchanged; one new component page (Complex components: KPIcard uses TrendIndicator, Sparkline and Meter). The name is exactly "KPIcard" (your decision): folder `KPIcard/`, files `KPIcard….js`, `renderKPIcard`, CSS classes `ui-kpicard-…`.
+
+- Library: `KPIcard/` with Index, Config, HTML, Component, Errors, stylesheet, README and test plan (12 cases). The card composes the three dashboard components and sets their ids (`{id}-trend`, `-sparkline`, `-meter`), names and language; the Meter follows the card's value. Optional link over the whole card (one link, focus ring on the card), loading placeholder (`aria-busy`), `COMPACT` variant.
+- `design-system.css`: a metric text role (`--font-metric`, `--fs-metric`, `--fw-metric`, `--lh-metric`, `--fs-metric-compact`).
+- Contract case, AGENTS "Choosing a component", `llms` files, library CHANGELOG (2.0.0, Added), top README (34 components).
+- Showcase: adjustment file with a row of cards and the looks; new example option `wide` (columns of at least 280px, used only by KPIcard, so no existing page changes); keyword "dashboard".
+- DECISIONS (230).
+
+## Delivery 149 — 2026-11-22: TrendIndicator, Sparkline and Meter
+
+Showcase look of the existing pages unchanged; three new component pages (Basic components, keyword "dashboard"). Your decisions: TrendIndicator stays a standalone component; the app states the target status (`ON_TARGET`, `AT_RISK`, `OFF_TARGET`, `EXCEPTIONAL`); the arrow is grey when a status is shown; Meter uses the same four statuses and shapes; colours are the status tokens (success green, warning amber, danger red, info blue).
+
+- Library: `trendIndicator/`, `sparkline/`, `meter/`, each with Index, Config, HTML, Component, Errors, stylesheet, README and test plan; no dependencies, so all three are Basic. The status shapes are drawn in each stylesheet (circle, square, triangle with clip-path, diamond as a rotated square) and keep their colours in forced-colours mode.
+- `design-system.css`: `--sparkline-width`, `--sparkline-height`, `--meter-track-height`, `--status-mark-size`.
+- Tests: 30 new component cases (`tests/components/trendIndicator`, `sparkline`, `meter`), three contract cases; AGENTS "Choosing a component", `llms` files, library CHANGELOG (2.0.0, Added).
+- Showcase: adjustment files with examples of every status and type; `catalog-rules.json` keyword "dashboard" (and "state" for TrendIndicator and Meter).
+- DECISIONS (229).
+
+## Delivery 148 — 2026-11-22: Support 3 and chart colours
+
+Showcase look unchanged (no component uses the new tokens yet).
+
+- `design-system.css`: `--c-support-3` deep gold #916a04, the complement of Support 1 (OKLCH hue 263° → 83°), with variants and gradient. New section DATA VISUALISATION: `--c-chart-mono-1…3` (1–3 series, steps of Support 1) and `--c-chart-1…6` (4–6 series, Support 1 and Support 3 alternating), grid and axis colours, light and dark values. Steps made in OKLCH; each set checked (lightness band, chroma, colour-blind and normal-vision separation, contrast) against the light and the dark surface.
+- Findings: Support 2 (teal) cannot make chart steps (too little colour: its steps read as grey); in the dark theme three blues cannot stay apart, so the third of the 1–3 set is gold there.
+- Design-system guide, library CHANGELOG, DECISIONS (228).
+
+## Delivery 147 — 2026-11-22: One base unit per group, roles instead of raw values
+
+Showcase look: Button PRIMARY is one step lighter (it now follows the accent), on the website (Contact "Send") and in the live examples of Button, Form, SearchBox and Stepper; everything else is unchanged in the screenshots (popovers and narrow layouts change as listed in the library CHANGELOG). Your decisions: values may snap to the scales; base unit 2px; roles where the meaning is shared, scale steps for values of one component, never raw numbers; all property groups.
+
+- `design-system.css`: base units `--space-unit`, `--size-unit`, `--radius-unit`, `--border-unit`, `--duration-unit`; the scales calculated from them; new roles for elevation, layering, popovers and overlays, tooltip, motion and text proportions; the breakpoint list.
+- 30 component stylesheets: every raw value replaced (z-index, viewport caps, em proportions, 1px hidden text, 4ch, 768px and the 22rem / 26rem container queries, three primitive colours); popovers use the popover roles. Comments follow.
+- `selectComponent.js`: measures the list height limit instead of reading it as a number.
+- `npm run check`, new "values" rule: no raw lengths, z-index numbers, durations, colour literals or primitive colours in component stylesheets; only the three breakpoints.
+- READMEs: Styling contracts list the new roles; ContentGroup and CollapsiblePanel narrow widths. Guides: design-system guide (Steps 4 and 5), guidelines §12, cssREADME. `llms` files rewritten.
+- Checks: static checks, coverage, contract test (265) and every component test pass.
+
+## Delivery 146 — 2026-11-22: Old system stylesheets removed
+
+Showcase look unchanged.
+
+- Library: `source/_basic-components.css` and `source/_components.css` deleted (your decision): nothing loaded them; their unprefixed classes duplicated components of `components-js`. Library CHANGELOG (2.0.0, Removed) and the working note `UI-CATALOG-SYSTEM-CSS-NOTICE.md` updated.
+
+## Delivery 145 — 2026-11-22: One copy of every component file
+
+Showcase look unchanged (checked against the screenshots of Delivery 142; only the guidelines page differs, by the text removed in Delivery 143).
+
+- Step 1. The website reads the library in place: new `server/libraryFiles.js` answers `components/…`, `assets/fonts/…`, the three guides and `content/LICENSE.txt` from `../ui-catalog`. `client/components/`, `client/assets/fonts/`, the guides and `LICENSE.txt` are deleted from `client/` and ignored by Git; `server/sync-components.js` and `npm run sync` are removed; `npm run setup` only builds the catalog, which now reads the library's READMEs directly.
+- New `npm run build` (`server/build-site.js`): writes `site/` (ignored by Git), the folder to upload to the hosting: `client/` plus the 300 library files it uses. Checked as a static site, like the hosting: every page loads without errors.
+- Step 2. The integrity snapshot is one file, `ui-catalog/integrity/snapshot.json` (the 291 stored 1.0.0 originals, converted and checked against their fingerprints); `integrity:restore` reads it (tested on a copy).
+- Step 3. `llms-full.txt` stays.
+- README (both), `TESTING.md`, library CHANGELOG, DECISIONS (226).
+
+## Delivery 144 — 2026-11-20: Library CHANGELOG as 2.0.0; your to-do list
+
+- Library `CHANGELOG.md`: the open changes are now "2.0.0 — Unreleased" (a major version: tokens removed, the primary colour changed, starter and gallery removed), shortened and ordered by importance; the internal note about CSS comments is left out. The release step is not run yet.
+- DECISIONS: new "To do (yours)" list, item 1: review what the CHANGELOG files publish. The "App look" section is reduced to a note (decision 221); inconsistency 8 is done (decision 223).
+
+## Delivery 143 — 2026-11-20: Starter and gallery removed; manual testing left to the users
+
+Showcase look unchanged.
+
+- Library: `starter/`, `gallery/`, `tools/gallery.mjs` and `tools/gallery-check.mjs` deleted; the commands `starter`, `gallery` and `gallery:check` removed; `check.mjs` no longer asks for a gallery entry; `server.mjs` without the starter paths; the release has no gallery step.
+- Library: the 86 manual cases are removed from the 30 test plans. Codes that only they covered (18 codes in 16 plans) are listed after each table in one line, "Not tested automatically"; `npm run coverage` counts them as covered and accepts only `auto` cases. The release record has no checklist for a person; the completion rule asks only for the automatic steps.
+- Library documents: README (new quick start without the starter), AGENTS, TESTING (new section "Your own checks"), DEPENDENCIES, LICENSE, the three guides.
+- `llms.txt` and `llms-full.txt` rewritten; website copies synced.
+
+## Delivery 142 — 2026-11-20: One set of component files; the website follows the library
+
+Showcase look: **live examples** now show the library's own look (your decision: one single set of component files). The website's own pages are unchanged (checked pixel by pixel: Home, a component page, a README page, Search, Contact, a guide).
+
+- Library: the website's values moved into the library (`design-system.css`: primary grey, accent hover, selected colours, the "hand" font role; `table.css`: grey row hover). New support colours: dark blue #1c4397 and deep teal #0f7285 (yellow, mint and olive removed).
+- Library: the comments about `[APP]` values, the original values and the three copies are removed from every stylesheet and from `cssREADME.md` (the comments on how to use and organise the CSS stay); decision numbers removed from CSS comments. Table README: the hover token.
+- `client/local-styling/` and `client/showcase-styling/` deleted. `npm run sync` now copies every component file (CSS too) into `client/components/<name>/`, and `design-system.css` and `app-shell.css` into `client/components/`; `npm run sync:showcase` removed. `index.html`, `preview.html` and the live example load these copies.
+- README, comments in the app and the adjustment files updated.
+
 ## Delivery 141 — 2026-11-13: UI Catalog 1.0.0 released
 
 The library is released as **version 1.0.0** (2026-11-13). The showcase look is unchanged.

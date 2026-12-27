@@ -1,6 +1,6 @@
 // form.test.mjs
 //
-// The "auto" cases of source/components-js/form/formTESTS.md, by ID. Each case receives t (see
+// The "auto" cases of formTESTS.md (in the component's folder), by ID. Each case receives t (see
 // tools/component-tests.mjs). A Form's children are functions that render real fields, so the cases render it with
 // mount(): configuration and children are JavaScript source evaluated in the page, with renderTextInput, renderSelect,
 // renderToggle and record(name) (a callback recorded like the harness does) in scope. The instance is harness.instance.
@@ -17,9 +17,9 @@ async function mount( t, configSource, childrenSource = FIELDS, setup = '' )
 {
     return t.page.evaluate(async ( [ config, children, prepare, id, sheets ] ) =>
     {
-        sheets.forEach(sheet => { const href = `/source/components-js/${sheet}/${sheet}.css`; if ( !document.querySelector(`link[href="${href}"]`) ) { document.head.appendChild(Object.assign(document.createElement('link'),{ rel:'stylesheet', href })); } });
+        sheets.forEach(sheet => { const href = componentUrl(sheet,`${sheet}.css`); if ( !document.querySelector(`link[href="${href}"]`) ) { document.head.appendChild(Object.assign(document.createElement('link'),{ rel:'stylesheet', href })); } });
         await Promise.all([ ...document.querySelectorAll('link[rel="stylesheet"]') ].map(link => ( link.sheet ? null : new Promise(resolve => { link.onload = resolve; link.onerror = resolve; }) )));
-        const modules = await Promise.all([ 'form', 'textInput', 'select', 'toggle' ].map(name => import(`/source/components-js/${name}/${name}Index.js`)));
+        const modules = await Promise.all([ 'form', 'textInput', 'select', 'toggle' ].map(name => import(componentUrl(name,`${name}Index.js`))));
         const [ { renderForm }, { renderTextInput }, { renderSelect }, { renderToggle } ] = modules;
         const plain = value => JSON.parse(JSON.stringify(value ?? null));
         const record = name => ( ...args ) => { window.harness.calls.push({ name, args:args.map(arg => ( arg && typeof arg.destroy === 'function' ? `instance(${arg.id})` : plain(arg) )) }); return window.answers?.[name]?.(...args); };

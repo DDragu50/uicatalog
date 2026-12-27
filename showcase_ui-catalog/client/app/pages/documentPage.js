@@ -2,17 +2,19 @@
 //
 // DOCUMENT PAGE (#/component/{id}/readme: a component's README; #/framework, #/guidelines, #/design-system: the guides).
 // Shows one .md file whole, in the two columns of the component page:
-//   main column: a header with its path in the library (source/components/…) on the left (the file name is the page's
-//   h1 for screen readers and the tab title, not shown), and on the right two tertiary Buttons — "Download .md" (saves the file) and "Download .pdf" (the browser's
+//   main column: a title bar with the page's h1 (the component name, or the guide's title: the file's first heading,
+//   moved out of the content) and the secondary Button "Return to the component" (a guide: "Return to the home page");
+//   on wide screens it stays visible under the app header while the page scrolls; then a header with the file's path in
+//   the library (source/components/…) on the left, and on the right two tertiary Buttons — "Download .md" (saves the file) and "Download .pdf" (the browser's
 //   print dialog with only the file's content, where the user chooses "Save as PDF"; the PDF is named after the file) —
-//   then a secondary Button "Return to the component" (a guide: "Return to the home page"); then the content;
+//   then the content;
 //   right column (where Variants is on the component page): Contents, every heading of the file as a link, nested as
 //   in the file. Narrow screens: Contents above the file, first two levels only.
 // README pages (decision 189): every code block is a CopyArea (Copy button; same name as before, e.g. "Code example (js)"),
 //   except diagrams (blocks drawn with ├ └ │, e.g. Structure), which keep the plain block.
-import { renderButton } from '../../components/button/buttonIndex.js';
-import { renderMessage } from '../../components/message/messageIndex.js';
-import { renderCopyArea } from '../../components/copyArea/copyAreaIndex.js';
+import { renderButton } from '../../components/common/button/buttonIndex.js';
+import { renderMessage } from '../../components/common/message/messageIndex.js';
+import { renderCopyArea } from '../../components/common/copyArea/copyAreaIndex.js';
 import { APP_CONFIG, APP_TEXTS } from '../appConfig.js';
 import { componentHref } from '../appShell.js';
 import { loadContent } from '../appContent.js';
@@ -88,10 +90,10 @@ function describeDocument( component, guide )
     if ( !component )
     {
         const fileName = guide.content.split('/').pop();
-        return { key:guide.key, fileName, contentUrl:guide.content, libraryPath:`source/components/${fileName}`, returnHref:'#/', returnLabel:texts.returnToHome, returnDescription:texts.returnHomeDescription };
+        return { key:guide.key, fileName, contentUrl:guide.content, libraryPath:`source/guides/${fileName}`, returnHref:'#/', returnLabel:texts.returnToHome, returnDescription:texts.returnHomeDescription };
     }
     const fileName = `${component.id}README.md`;
-    return { key:component.id, fileName, contentUrl:`components/${component.id}/${fileName}`, libraryPath:`source/components/${component.id}/${fileName}`,
+    return { key:component.id, fileName, contentUrl:`${component.path}/${fileName}`, libraryPath:`${component.libraryPath}/${fileName}`,
         returnHref:componentHref(component.id), returnLabel:texts.returnToComponent, returnDescription:texts.returnDescription.replace('{name}',component.name) };
 }
 
@@ -101,16 +103,21 @@ export async function renderDocumentPage( root, { params } )
     const texts = APP_TEXTS.document;
     const { key, fileName, contentUrl, libraryPath, returnHref, returnLabel, returnDescription } = describeDocument(params.component,params.guide);
     const markdown = await loadContent(contentUrl);
+    // The page's h1: the component name, or the guide's first heading (removed from the content below, so it is not shown twice).
+    const firstHeading = markdown?.match(/^#\s+(.+)$/m)?.[1]?.trim();
+    const title = params.component ? params.component.name : firstHeading || fileName;
     root.innerHTML = '<div class="app-columns app-document"><div class="app-columns-main">'
-        + `<header class="app-document-header"><div class="app-document-title"><h1 class="app-visually-hidden">${escapeHTML(fileName)}</h1>`
+        + `<div class="app-page-title app-document-titlebar"><h1>${escapeHTML(title)}</h1><span data-action="return"></span></div>`
+        + `<header class="app-document-header"><div class="app-document-title">`
         + `<p class="app-md-source"><span class="app-md-source-path"><span class="app-md-source-label">${escapeHTML(texts.pathLabel)}:</span> <code>${escapeHTML(libraryPath)}</code></span></p></div>`
-        + '<div class="app-document-actions"><span data-action="md"></span><span data-action="pdf"></span><span data-action="return"></span></div></header>'
+        + '<div class="app-document-actions"><span data-action="md"></span><span data-action="pdf"></span></div></header>'
         + `<div class="app-page-message"></div>${markdown === null ? '' : `<div class="app-markdown app-document-content${params.component ? ' app-readme-content' : ''}">${markdownToHTML(markdown)}</div>`}</div>`
         + `<aside class="app-columns-side app-document-contents" aria-label="${escapeHTML(APP_TEXTS.description.contents)}"></aside></div>`;
     const children = [];
     children.push(renderButton(root.querySelector('[data-action="return"]'),{ id:`document-${key}-return`, label:returnLabel, hierarchy:'SECONDARY', size:'SMALL',
         iconBefore:'fa-solid fa-arrow-left', description:returnDescription },() => { window.location.hash = returnHref; }));
     const content = root.querySelector('.app-document-content'), contents = root.querySelector('.app-document-contents');
+    if ( content?.firstElementChild?.localName === 'h1' ) { content.firstElementChild.remove(); }
     if ( content ) { contents.innerHTML = buildContentsHTML(content); }
     if ( content && params.component ) { children.push(...renderCodeCopies(content,key)); }
     // Contents link: scrolls to its heading and moves the focus there.

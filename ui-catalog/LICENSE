@@ -26,6 +26,6 @@ Third-party files included in this repository keep their own licences:
 - Inter font (assets/fonts/Inter-4.1/web/): SIL Open Font License 1.1, see LICENSE.txt in that folder.
 
 Used but not included:
-- Font Awesome Free (every icon; the starter and the gallery link it from a CDN): icons CC BY 4.0,
+- Font Awesome Free (every icon; not included, link it from a CDN or copy it): icons CC BY 4.0,
   fonts SIL Open Font License 1.1, code MIT. If you copy it into your project, keep its LICENSE.txt
   with it (the showcase does: client/vendor/fontawesome-free-7.3.1-web/LICENSE.txt).

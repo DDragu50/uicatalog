@@ -1,6 +1,6 @@
 // notificationsPanel.test.mjs
 //
-// The "auto" cases of source/components-js/notificationsPanel/notificationsPanelTESTS.md, by ID. Each case receives t
+// The "auto" cases of notificationsPanelTESTS.md (in the component's folder), by ID. Each case receives t
 // (see tools/component-tests.mjs). 'onOpen:preventDefault' (in callbacks) also stops the link.
 
 const ID = 'inbox';

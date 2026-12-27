@@ -37,11 +37,11 @@ async function load( name )
 {
     if ( !document.querySelector(`link[data-component="${name}"]`) )
     {
-        const link = Object.assign(document.createElement('link'),{ rel:'stylesheet', href:`/source/components-js/${name}/${name}.css` });
+        const link = Object.assign(document.createElement('link'),{ rel:'stylesheet', href:componentUrl(name,`${name}.css`) });
         link.dataset.component = name;
         document.head.appendChild(link);
     }
-    return import(`/source/components-js/${name}/${name}Index.js`);
+    return import(componentUrl(name,`${name}Index.js`));
 }
 
 // Runs every check for one component; returns [{ check, status, detail }] (status: pass | fail | n/a).

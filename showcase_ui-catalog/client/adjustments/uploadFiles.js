@@ -48,6 +48,11 @@ const SCENARIOS =
 
 export default
 {
+    // panel help shortened to at most 4 lines (the README keeps the full text)
+    descriptions:
+    {
+        'tooltipMode':'How cut-off file names and icon buttons show: NONE, TITLE (the browser\'s tooltip, mouse only) or TOOLTIP (also on keyboard focus; needs tooltip.css).'
+    },
     show:[ 'scenario', 'uploadMode', 'accept', 'maxFiles', 'maxFileSize', 'maxTotalSize', 'maxParallel', 'showLimits', 'showPreviews', 'allowPaste', 'camera',
         'mandatory', 'mandatoryIndicator', 'labelPosition', 'tooltipMode', 'disabled' ],
     fields:

@@ -5,25 +5,82 @@
 // Used by check.mjs, coverage.mjs, contract.mjs, integrity.mjs and release.mjs. Node 18+, no dependencies.
 
 import { readFileSync, readdirSync, existsSync, statSync } from 'node:fs';
-import { join, dirname } from 'node:path';
+import { join, dirname, relative, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 export const ROOT = join(dirname(fileURLToPath(import.meta.url)),'..');
 export const SOURCE = join(ROOT,'source');
-export const COMPONENTS = join(SOURCE,'components-js');
 export const TESTS = join(ROOT,'tests');
 
-// Returns the component names (folders of components-js), sorted.
-export function listComponents()
+// The two layouts of the component folders (guidelines §19). Both may exist while components are being moved:
+//   flat      source/components-js/<component>/           (until release 2.0.0; no group)
+//   grouped   source/components/<group>/<component>/     (each group folder has a group.json)
+export const FLAT = 'components-js';
+export const GROUPED = 'components';
+
+// Returns the sub-folders of a folder, sorted ([] when it does not exist).
+function folders( path )
 {
-    return readdirSync(COMPONENTS).filter(name => statSync(join(COMPONENTS,name)).isDirectory()).sort();
+    return existsSync(path) ? readdirSync(path).filter(name => statSync(join(path,name)).isDirectory()).sort() : [];
+}
+
+// Returns the components of a source folder in both layouts: [{ name, group, dir, path, kind }], sorted by name
+// (character code order).
+//   group  the group folder, or '' in the flat layout
+//   dir    the absolute folder; path the folder relative to the library root, with '/' (for web addresses)
+//   kind   'service' when the Contracts line of the README starts with "Kind: service", else 'visual'
+// The same name twice is kept: the static check reports it (findStructureIssues).
+export function findComponents( source = SOURCE )
+{
+    const root = dirname(source), found = [];
+    const add = ( group, dir ) =>
+    {
+        const name = dir.split(/[\/]/).pop(), readmePath = join(dir,`${name}README.md`);
+        const readme = existsSync(readmePath) ? readFileSync(readmePath,'utf8') : '';
+        const kind = /\*\*Contracts:\*\*\s*Kind:\s*service\b/.test(readme) ? 'service' : 'visual';
+        found.push({ name, group, dir, path:relative(root,dir).split(sep).join('/'), kind });
+    };
+    folders(join(source,FLAT)).forEach(name => add('',join(source,FLAT,name)));
+    folders(join(source,GROUPED)).forEach(group => folders(join(source,GROUPED,group)).forEach(name => add(group,join(source,GROUPED,group,name))));
+    const order = ( a, b ) => ( a < b ? -1 : a > b ? 1 : 0 );   // by character code, as before (KPIcard before accordion)
+    return found.sort(( a, b ) => order(a.name,b.name) || order(a.group,b.group));
+}
+
+let known = null;
+// Returns the component of the library with this name (null when there is none).
+export function findComponent( name )
+{
+    known ??= new Map(findComponents().map(component => [ component.name, component ]));
+    return known.get(name) ?? null;
+}
+
+// Returns the absolute folder of a component of the library.
+export function componentDir( name )
+{
+    const component = findComponent(name);
+    if ( !component ) { throw new Error(`No component named "${name}" in ${SOURCE}.`); }
+    return component.dir;
+}
+
+// Returns the web address of every component folder, from the library root: { button:'/source/components/common/button' }.
+// The test pages receive it (componentUrl in harness.js and contract.js), so no test names a folder.
+export function componentUrls()
+{
+    return Object.fromEntries(findComponents().map(component => [ component.name, `/${component.path}` ]));
+}
+
+// Returns the component names, sorted; with a kind ('visual' or 'service') only those of that kind.
+export function listComponents( kind = '' )
+{
+    return [ ...new Set(findComponents().filter(component => !kind || component.kind === kind).map(component => component.name)) ];
 }
 
 // Returns a component file's text ('' when the file does not exist).
 export function readComponentFile( name, suffix )
 {
-    const path = join(COMPONENTS,name,`${name}${suffix}`);
-    return existsSync(path) ? readFileSync(path,'utf8') : '';
+    const component = findComponent(name);
+    const path = component ? join(component.dir,`${name}${suffix}`) : '';
+    return path && existsSync(path) ? readFileSync(path,'utf8') : '';
 }
 
 // Returns the text of a README section from its "### Title" heading to the next heading of level 2 or 3 ('' if absent).
@@ -63,7 +120,9 @@ export function readCatalog( name )
     return text.split('\n').filter(line => /errorLabel\s*:\s*'[A-Z]/.test(line)).map(line => ( {
         label:/errorLabel\s*:\s*'([A-Z][A-Z0-9_]*)'/.exec(line)[1],
         severity:/severity\s*:\s*'(\w+)'/.exec(line)?.[1] ?? '',
-        source:/source\s*:\s*'(\w+)'/.exec(line)?.[1] ?? ''
+        source:/source\s*:\s*'(\w+)'/.exec(line)?.[1] ?? '',
+        // retired:true: an obsolete label kept in the catalog (labels are never removed), no longer reported
+        retired:/retired\s*:\s*true/.test(line)
     } ));
 }
 
@@ -83,7 +142,7 @@ export function readReadmeErrors( readme )
     [ ...prose.matchAll(/`([A-Z][A-Z0-9_]{2,})`/g) ].filter(match => !inTables.has(match[1])).forEach(match => { inTables.add(match[1]); result.push({ label:match[1], severity:'', prose:true }); });
     return result;
 }
-
+// Returns the Business analysis lines: [{ code, retired, actor, verb, text, line }] (code '' when missing).
 // Returns the Business analysis lines: [{ code, actor, verb, text, line }] (code '' when missing).
 export function readBusinessAnalysis( readme )
 {
@@ -91,7 +150,8 @@ export function readBusinessAnalysis( readme )
     return section.split('\n').map(( text, line ) => ( { text, line } )).filter(entry => /^\s*- /.test(entry.text)).map(entry =>
     {
         const words = /^\s*- (\w+) (\w+)/.exec(entry.text);
-        return { code:/<!--\s*(BA-\d+)\s*-->/.exec(entry.text)?.[1] ?? '', actor:words?.[1] ?? '', verb:words?.[2] ?? '', text:entry.text.replace(/\s*<!--.*?-->/g,'').replace(/^\s*- /,'').trim(), line:entry.line };
+        // <!-- BA-n retired -->: a behaviour that no longer exists; its code stays (codes are permanent) and needs no test.
+        return { code:/<!--\s*(BA-\d+)(?:\s+retired)?\s*-->/.exec(entry.text)?.[1] ?? '', retired:/<!--\s*BA-\d+\s+retired\s*-->/.test(entry.text), actor:words?.[1] ?? '', verb:words?.[2] ?? '', text:entry.text.replace(/\s*<!--.*?-->/g,'').replace(/^\s*- /,'').trim(), line:entry.line };
     });
 }
 
@@ -139,7 +199,7 @@ export function printFindings( title, findings )
 export function readTestPlan( name )
 {
     const text = readComponentFile(name,'TESTS.md');
-    if ( !text ) { return { exists:false, cases:[] }; }
+    if ( !text ) { return { exists:false, cases:[], notAutomatic:[] }; }
     const cases = [];
     for ( const table of readTables(text) )
     {
@@ -154,7 +214,10 @@ export function readTestPlan( name )
             expected:row[column('expected result')] ?? ''
         }));
     }
-    return { exists:true, cases };
+    // Codes listed after "**Not tested automatically:**": checks left to the people who use the library (TESTING.md).
+    const line = text.match(/\*\*Not tested automatically:\*\*([^\n]*)/);
+    const notAutomatic = line ? [ ...line[1].matchAll(/BA-\d+/g) ].map(match => match[0]) : [];
+    return { exists:true, cases, notAutomatic };
 }
 
 // Labels the shared contract test proves for every component (they need no case in a test plan).

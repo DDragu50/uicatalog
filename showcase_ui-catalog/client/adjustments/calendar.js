@@ -45,7 +45,15 @@ function sampleValue( config )
 
 export default
 {
-    // tooltipMode TOOLTIP loads the Tooltip module: its showcase styling is loaded too.
+    // panel help shortened to at most 4 lines (the README keeps the full text)
+    descriptions:
+    {
+        'dateFormat':'EU, US or ISO: the order of day and month and the time style. Without it: the page-wide format (EU when none is set).',
+        'locale':'Language of the month and weekday names ("3 Mar 26" in en-GB, "3 mar. 26" in ro). Empty: the page language.',
+        'labelPosition':'TOP: label above. LEFT: on the left, if the container is at least 36rem wide. INHERIT: as the surrounding Form or ContentGroup sets.',
+        'tooltipMode':'How exact dates and day names show: NONE, TITLE (the browser\'s tooltip, mouse only) or TOOLTIP (also on keyboard focus; needs tooltip.css).'
+    },
+    // tooltipMode TOOLTIP loads the Tooltip module: its stylesheet is loaded too.
     uses:[ 'tooltip' ],
     show:[ 'presentation', 'type', 'range', 'displayFormat', 'dateFormat', 'locale', 'minValue', 'maxValue', 'minRangeDays', 'maxRangeDays',
            'showWeekNumbers', 'showToday', 'showClear', 'state', 'width', 'labelPosition', 'tooltipMode' ],

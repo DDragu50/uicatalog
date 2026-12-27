@@ -1,6 +1,6 @@
 // textArea.test.mjs
 //
-// The "auto" cases of source/components-js/textArea/textAreaTESTS.md, by ID. Each case receives t (see
+// The "auto" cases of textAreaTESTS.md (in the component's folder), by ID. Each case receives t (see
 // tools/component-tests.mjs): t.render(config, { callbacks, args, stylesheets }), t.call(member, …), t.calls(name),
 // t.messages(), t.page (Playwright), t.assert, t.equal. onValueChange and onValidation are render arguments, so they
 // are passed as { $callback } values in args.
@@ -196,8 +196,8 @@ export const cases =
         // Internal fallback: no public way leads to an unknown label, so the error function itself is asked.
         const error = await t.page.evaluate(async () =>
         {
-            const { getTextAreaError } = await import('/source/components-js/textArea/textAreaErrors.js');
-            const { mergeTextAreaConfig } = await import('/source/components-js/textArea/textAreaConfig.js');
+            const { getTextAreaError } = await import(componentUrl('textArea','textAreaErrors.js'));
+            const { mergeTextAreaConfig } = await import(componentUrl('textArea','textAreaConfig.js'));
             return getTextAreaError('NOT_A_LABEL',mergeTextAreaConfig({ id:'x' }));
         });
         t.equal([ error.errorLabel, error.message, error.visibility ],[ 'UNIDENTIFIED', 'An unidentified error occurred.', 'dismissible' ],'fallback');

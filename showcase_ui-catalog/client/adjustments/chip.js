@@ -5,7 +5,7 @@
 // Start values come from the Configuration section of tests/chip.html. Chips are rendered as a list:
 // renderChips(container, configs, onRemove), so the configuration is passed as a list of one Chip.
 // Variants panel: iconBefore and iconAfter are checkboxes with fixed icons; the CUSTOM colours are chosen from three
-// tokens each, every background / text pair at least 5:1 contrast in the showcase look (checked 2026-10-20);
+// tokens each, every background / text pair at least 5:1 contrast with the library colours;
 // removeLabel and texts.remove (accessible names of the remove action) are hidden.
 
 export default

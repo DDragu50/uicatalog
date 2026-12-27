@@ -1,6 +1,6 @@
 // table.test.mjs
 //
-// The "auto" cases of source/components-js/table/tableTESTS.md, by ID. Each case receives t (see
+// The "auto" cases of tableTESTS.md (in the component's folder), by ID. Each case receives t (see
 // tools/component-tests.mjs). Table's configuration holds functions (format, render, callbacks), so the cases render
 // it with mount(): the configuration is written as JavaScript source and evaluated in the page, with
 //   rows(n, extra)  n rows { id:'o1'…, order:'ORD-1'…, customer, city, date, amount, note } (extra(row, i) adds fields),
@@ -22,9 +22,9 @@ async function mount( t, source )
 {
     return t.page.evaluate(async ( [ code, id, sheets ] ) =>
     {
-        sheets.forEach(sheet => { const href = `/source/components-js/${sheet}/${sheet}.css`; if ( !document.querySelector(`link[href="${href}"]`) ) { document.head.appendChild(Object.assign(document.createElement('link'),{ rel:'stylesheet', href })); } });
+        sheets.forEach(sheet => { const href = componentUrl(sheet,`${sheet}.css`); if ( !document.querySelector(`link[href="${href}"]`) ) { document.head.appendChild(Object.assign(document.createElement('link'),{ rel:'stylesheet', href })); } });
         await Promise.all([ ...document.querySelectorAll('link[rel="stylesheet"]') ].map(link => ( link.sheet ? null : new Promise(resolve => { link.onload = resolve; link.onerror = resolve; }) )));
-        const { renderTable } = await import('/source/components-js/table/tableIndex.js');
+        const { renderTable } = await import(componentUrl('table','tableIndex.js'));
         const plain = value => JSON.parse(JSON.stringify(value,( key, item ) => ( item instanceof Set ? [ ...item ] : item )));
         const record = name => ( ...args ) => { window.harness.calls.push({ name, args:args.map(arg => ( arg && typeof arg === 'object' && typeof arg.destroy === 'function' ? `instance(${id})` : plain(arg) )) }); };
         const cities = [ 'Iasi', 'Wien', 'Lyon', 'Porto', 'Gent', 'Turku', 'Split' ];
@@ -88,9 +88,12 @@ export const cases =
     {
         await mount(t,`{ columns:${COLUMNS}, dataMode:'SERVER', itemsPerPage:10, onDataRequest:record('onDataRequest') }`);
         await t.call('setError');
-        const message = await t.page.$eval(`${ROOT} tbody`,element => ( { text:element.querySelector('.ui-message')?.textContent ?? '', retry:Boolean(element.querySelector('button')) } ));
-        t.assert(message.retry,`a Retry button (${message.text})`);
-        await t.page.click(`${ROOT} tbody button`);
+        // The Message fills in its text and actions one frame after it is shown (so screen readers announce it): wait for them.
+        const retry = await t.page.waitForSelector(`${ROOT} tbody .ui-message button`,{ timeout:2000 }).catch(() => null);
+        const message = await t.page.$eval(`${ROOT} tbody`,element => element.querySelector('.ui-message')?.textContent ?? '');
+        t.assert(retry,`a Retry button (${message})`);
+        await retry.click();
+        await t.page.waitForFunction(() => window.harness.calls.filter(call => call.name === 'onDataRequest').length >= 2,null,{ timeout:2000 }).catch(() => null);
         t.equal(( await t.calls('onDataRequest') ).length,2,'Retry requests the page again');
     },
     'T-05':async t =>
@@ -375,5 +378,88 @@ export const cases =
             t.equal(message.same,true,`at ${width} the error message stays (not announced again)`);
             t.equal(message.span,message.columns,`at ${width} it spans the visible columns`);
         }
+    },
+    'T-28':async t =>
+    {
+        await hostWidth(t,'1200px');
+        await mount(t,`{ columns:${COLUMNS}, rows:rows(3), rowNumbers:false, selectable:true }`);
+        t.equal(await t.page.$$eval(`${ROOT} .ui-table-counter`,cells => cells.length),0,'no "#" column');
+        t.equal(await t.page.$eval(`${ROOT} thead tr`,row => [ ...row.children ].map(cell => cell.dataset.field ?? cell.className)),[ 'ui-table-select-cell', 'order', 'customer', 'date', 'city', 'note' ],'the checkbox, then the data columns');
+        t.equal(await t.page.$eval(`${ROOT} .ui-table-progress-cell`,cell => cell.colSpan),6,'the progress row spans the columns shown');
+    },
+    'T-29':async t =>
+    {
+        const WIDE = `[ ${[ 'order', 'customer', 'date', 'city', 'note', 'amount' ].map(( field, index ) => `{ field:'${field}', label:'${field}', priority:'ALWAYS', width:'L'${index === 5 ? ", type:'NUMBER'" : ''} }`).join(', ')} ]`;
+        await hostWidth(t,'700px');
+        await mount(t,`{ columns:${WIDE}, rows:rows(4), label:'Orders', narrowLayout:'SCROLL', selectable:true, displayMode:'SCROLL' }`);
+        await settle(t);
+        const area = () => t.page.$eval(`${ROOT} .ui-table-scroll-area`,element => ( { role:element.getAttribute('role'), label:element.getAttribute('aria-label'), tab:element.getAttribute('tabindex'), scrolls:element.scrollWidth > element.clientWidth } ));
+        t.equal(await t.page.$eval(ROOT,root => root.classList.contains('ui-table-cards')),false,'no cards although the columns do not fit');
+        t.equal(await t.page.$$eval(`${ROOT} thead th[data-field]`,cells => cells.length),6,'every column kept');
+        t.equal(await area(),{ role:'region', label:'Orders', tab:'0', scrolls:true },'a named region that scrolls sideways and takes the focus');
+        const fixed = () => t.page.$eval(`${ROOT} tbody tr`,row => [ '.ui-table-select-cell', '.ui-table-counter', '.ui-table-lead' ].map(selector => Math.round(row.querySelector(selector).getBoundingClientRect().left)));
+        const before = await fixed();
+        const firstOther = await t.page.$eval(`${ROOT} tbody tr td[data-field="date"]`,cell => Math.round(cell.getBoundingClientRect().left));
+        await t.page.focus(`${ROOT} .ui-table-scroll-area`);
+        await t.page.$eval(`${ROOT} .ui-table-scroll-area`,element => { element.scrollLeft = 300; });
+        await settle(t);
+        t.equal(await fixed(),before,'the checkbox, the row number and the first column stay in place');
+        t.assert(await t.page.$eval(`${ROOT} tbody tr td[data-field="date"]`,cell => Math.round(cell.getBoundingClientRect().left)) < firstOther,'the other columns scroll');
+        t.equal(await t.page.$eval(`${ROOT} tbody tr .ui-table-lead`,cell => getComputedStyle(cell).backgroundColor !== 'rgba(0, 0, 0, 0)'),true,'the fixed cells cover what scrolls under them');
+        await hostWidth(t,'1600px');
+        await settle(t);
+        t.equal(await area(),{ role:'region', label:'Orders', tab:null, scrolls:false },'wide enough: no scrolling and no focus stop');
+        await hostWidth(t,'500px');
+        await settle(t);
+        t.equal([ await t.page.$eval(ROOT,root => root.classList.contains('ui-table-cards')), ( await area() ).tab ],[ false, '0' ],'below 40rem: still a grid, not cards');
+    },
+    'T-30':async t =>
+    {
+        await hostWidth(t,'1200px');
+        await mount(t,`{ columns:${COLUMNS}, rows:rows(3), narrowLayout:'SCROLL', stickyHeader:true }`);
+        t.equal(( await warnings(t,'OPTION_IGNORED') ).length,1,'stickyHeader:true with SCROLL: OPTION_IGNORED');
+        t.equal(await t.page.$eval(ROOT,root => [ root.classList.contains('ui-table-sticky'), getComputedStyle(root.querySelector('thead th[data-field]:not(.ui-table-lead)')).position ]),[ false, 'static' ],'the column header is not sticky (the first column is only fixed sideways)');
+        await t.call('destroy');
+        await mount(t,`{ columns:${COLUMNS}, rows:rows(3), narrowLayout:'SCROLL' }`);
+        t.equal(( await warnings(t,'OPTION_IGNORED') ).length,1,'SCROLL alone (the sticky default): no new warning');
+    },
+    'T-31':async t =>
+    {
+        const WIDE = `[ ${[ 'order', 'customer', 'date', 'city', 'note', 'amount' ].map(field => `{ field:'${field}', label:'${field}', priority:'ALWAYS', width:'L' }`).join(', ')} ]`;
+        await hostWidth(t,'600px');
+        await t.page.evaluate(() => { document.querySelector('#host').style.blockSize = '220px'; });
+        await mount(t,`{ columns:${WIDE}, rows:rows(20), label:'Orders', narrowLayout:'SCROLL', fillHeight:true, displayMode:'SCROLL' }`);
+        await settle(t);
+        const state = () => t.page.$eval(ROOT,root => { const host = document.querySelector('#host').getBoundingClientRect(), area = root.querySelector('.ui-table-scroll-area'), box = area.getBoundingClientRect(); return { fill:root.classList.contains('ui-table-fill'), inside:box.bottom <= host.bottom + 1, both:area.scrollHeight > area.clientHeight && area.scrollWidth > area.clientWidth }; });
+        t.equal(await state(),{ fill:true, inside:true, both:true },'the area fits the container and scrolls both ways (the sideways scrollbar in view)');
+        await t.page.$eval(`${ROOT} .ui-table-scroll-area`,area => { area.scrollTop = 300; area.scrollLeft = 200; });
+        t.equal(await t.page.$eval(ROOT,root => { const area = root.querySelector('.ui-table-scroll-area').getBoundingClientRect(), head = root.querySelector('thead th:not(.ui-table-lead)').getBoundingClientRect(), corner = root.querySelector('thead th.ui-table-lead'); return [ Math.abs(head.top - area.top) <= 1, Number(getComputedStyle(corner).zIndex) > Number(getComputedStyle(root.querySelector('thead th[data-field]:not(.ui-table-lead)')).zIndex) ]; }),[ true, true ],'scrolled: the header stays at the top, the corner above the other header cells');
+        await t.call('destroy');
+        await t.page.evaluate(() => { document.querySelector('#host').style.blockSize = ''; });
+        await mount(t,`{ columns:${COLUMNS}, rows:rows(3), fillHeight:true }`);
+        t.equal([ ( await warnings(t,'OPTION_IGNORED') ).length, await t.page.$eval(ROOT,root => root.classList.contains('ui-table-fill')) ],[ 1, false ],'fillHeight with CARDS: OPTION_IGNORED');
+    },
+    'T-32':async t =>
+    {
+        await hostWidth(t,'1200px');
+        const COLS = `[ { field:'code', label:'Code', width:'AUTO', priority:'ALWAYS' }, { field:'name', label:'Name', width:'AUTO', priority:'ALWAYS' }, { field:'city', label:'City', width:'M', priority:'ALWAYS' } ]`;
+        await mount(t,`{ columns:${COLS}, rows:[ { id:1, code:'A1', name:'${'Long name '.repeat(12)}', city:'Oslo' }, { id:2, code:'B2', name:'Short', city:'Rome' } ] }`);
+        // The width each column asks for (its <col>): measured px for AUTO, the token otherwise.
+        const asked = () => t.page.$$eval(`${ROOT} col`,cols => cols.map(col => col.style.getPropertyValue('--ui-table-col').trim()));
+        const px = value => Number.parseFloat(value);
+        const tokens = await t.page.evaluate(() => { const probe = value => { const element = document.createElement('div'); element.style.cssText = `position:absolute;inline-size:${value}`; document.body.appendChild(element); const size = element.offsetWidth; element.remove(); return size; }; return { counter:probe('var(--table-column-counter)'), m:probe('var(--table-column-m)'), xl:probe('var(--table-column-xl)') }; });
+        const first = await asked();
+        t.assert(px(first[1]) >= tokens.counter && px(first[1]) < tokens.m / 1.5,`a short column fits its content (${first[1]}, at least the "#" width ${tokens.counter}px)`);
+        t.equal([ px(first[2]), first[3] ],[ tokens.xl, 'var(--table-column-m)' ],'a long column stops at XL; a token column keeps its token');
+        t.equal(await t.page.$$eval(`${ROOT} .ui-table-measure-host`,hosts => hosts.length),0,'the measuring table is removed');
+        await t.call('setRows',[ { id:1, code:'ABCDEFGHIJKLMNOP-1234', name:'Short', city:'Oslo' } ]);
+        const second = await asked();
+        t.assert(px(second[1]) > px(first[1]) && px(second[2]) < px(first[2]),`new data: measured again (code ${first[1]}→${second[1]}, name ${first[2]}→${second[2]})`);
+        await t.page.click(`${ROOT} .ui-table-sort[data-sort="city"]`);
+        t.equal(await asked(),second,'sorting does not change the widths');
+        t.equal(await t.page.$eval(`${ROOT} .ui-table-grid`,grid => grid.style.inlineSize),'','a token column: the table fills the container');
+        await t.call('destroy');
+        await mount(t,`{ columns:[ { field:'code', label:'Code', width:'AUTO', priority:'ALWAYS' }, { field:'qty', label:'Qty', type:'NUMBER', width:'AUTO', priority:'ALWAYS' } ], rows:[ { id:1, code:'A1', qty:3 } ], rowNumbers:false }`);
+        t.equal(await t.page.evaluate(id => { const grid = document.querySelector(`#${id} .ui-table-grid`).getBoundingClientRect(), host = document.querySelector('#host').getBoundingClientRect(); return [ grid.width < host.width / 2, Math.round(grid.left - host.left) ]; },'orders'),[ true, 0 ],'every column AUTO: as wide as its content, at the start');
     }
 };

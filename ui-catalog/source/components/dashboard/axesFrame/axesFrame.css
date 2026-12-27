@@ -1,0 +1,139 @@
+/* ==========================================================================
+   axesFrame.css
+
+   Default generated DOM (months, a target):
+
+   <figure id="sales-chart" class="ui-axes-frame" aria-labelledby="sales-chart-title">
+     <div class="ui-axes-frame-header">
+       <h3 id="sales-chart-title" class="ui-axes-frame-title">Sales</h3>
+       <p class="ui-axes-frame-description">Last 12 months</p>                             (description)
+     </div>
+     <div class="ui-axes-frame-navigation" role="group" aria-label="Periods shown">
+       <p class="ui-axes-frame-range" aria-live="polite">Oct'25 – Jan'26</p>
+       <span class="ui-axes-frame-button" data-button="earlier"> → Button (icon, tertiary) </span>
+       <span class="ui-axes-frame-button" data-button="later"> → Button </span>
+       <span class="ui-axes-frame-button" data-button="reset"> → Button (↺ "Reset view") </span>
+     </div>
+     <p class="ui-axes-frame-y-title">Score</p>                                           (yTitle)
+     <div class="ui-axes-frame-plot">
+       <svg class="ui-axes-frame-svg" aria-hidden="true" viewBox="0 0 {width} {height}">
+         <g class="ui-axes-frame-grid"> line.ui-axes-frame-grid-line … </g>
+         <g class="ui-axes-frame-marks"> (drawn by charts) </g>
+         <g class="ui-axes-frame-axes"> line.ui-axes-frame-axis-line, line.ui-axes-frame-tick,
+                                        text.ui-axes-frame-label.ui-axes-frame-y-label / .ui-axes-frame-x-label … </g>
+         <g class="ui-axes-frame-target"> line.ui-axes-frame-target-line, text.ui-axes-frame-target-label </g>
+         <g class="ui-axes-frame-measure"> (a hidden text used to measure labels) </g>
+       </svg>
+     </div>
+     <p class="ui-axes-frame-x-title">Companies</p>                                       (xTitle)
+     <p class="ui-axes-frame-visually-hidden ui-axes-frame-summary">Values from 0 to 100. …</p>
+   </figure>
+
+   Conditional structures:
+   - the Buttons are disabled when there is nothing to move: earlier at the oldest category, later and reset in the
+     start view (latest periods; PAGES: the first items; all three when every category fits).
+   - setPlotHidden(true): ui-axes-frame-plot-hidden; the drawing is laid out but invisible and out of the flow (so the
+     range keeps its count), the axis titles hidden; the title and the range bar stay.
+   - navigation PAGES: the range reads "1–18 of 65", the group is named "Items shown", and the third Button
+     (fa-backward-step, "Show first items") goes back to the first page; earlier and later move by a page.
+   - x labels at 45 degrees: text with transform="rotate(-45 …)"; VERTICAL: rotate(-90 …), reading upwards; a shortened
+     label has a <title> with the full text.
+   - showXAxis / showYAxis false: no axis line, ticks or labels in that direction; showGrid false: no grid lines.
+   - details (setDetails, used by charts): the plot gets tabindex="0", role="group" and a name; the category under the
+     pointer or chosen with the arrow keys gets <rect class="ui-axes-frame-focus-band"> in g.ui-axes-frame-focus and
+     the box <div class="ui-axes-frame-details"> (p.ui-axes-frame-details-title, ul.ui-axes-frame-details-list →
+     li.ui-axes-frame-detail: span.ui-axes-frame-detail-mark.ui-axes-frame-detail-mark-{square|circle|triangle|diamond|
+       empty-square|empty-circle|empty-triangle|empty-diamond|cross|line} (an SVG inside, as in ChartLegend; with a line
+       type also ui-axes-frame-detail-with-line ui-axes-frame-detail-line-type-{solid|dotted|dashed}, twice as wide)
+     (colour set by the chart), -name, -value, -note (with noteMark STAR: svg.ui-axes-frame-detail-note-mark first, in
+     the row's colour)), announced by p.ui-axes-frame-announcer (aria-live).
+   The drawing is measured in pixels (viewBox = its size), so texts keep their size; it is redrawn when it resizes.
+   The drawing and the range bar stay left to right in right-to-left pages (time runs left to right in every chart).
+
+   STYLE GROUPS. The rules are in three parts; a class can appear in more than one part, each time with
+   different properties. Values are design tokens written directly in the rules (no component variables).
+     1. APPEARANCE  colours, borders, corners, type, motion. Change freely: only the look changes.
+     2. DIMENSIONS  sizes, spacing, widths. Change with care: the component keeps working, its size changes.
+     3. STRUCTURE   layout, behaviour, states, accessibility (focus ring, hidden text). Do not change.
+   Text uses the typography roles of design-system.css (--font-ui, --fw-ui, --fw-ui-strong, …), never --font-sans
+   or --fw-* directly, so a change of a role reaches every component.
+   To restyle, change a value in part 1 or 2, or write the same selector with the new value in a stylesheet that
+   loads later, in @layer overrides.
+   Borders use physical sides (top, right, bottom, left): a value set for one side only does not mirror in
+   right-to-left languages.
+   ========================================================================== */
+
+@layer components {
+
+    /* ======================================================================
+       1. APPEARANCE — change freely
+       ====================================================================== */
+    /* figure, title, description, range bar */
+    .ui-axes-frame { color:var(--c-text); font-family:var(--font-ui); font-weight:var(--fw-ui); }
+    .ui-axes-frame-title { font-family:var(--font-ui); font-size:var(--fs-block-title); font-weight:var(--fw-ui-strong); line-height:var(--lh-compact); }
+    .ui-axes-frame-description { color:var(--c-muted); font-size:var(--fs-caption); line-height:var(--lh-compact); }
+    .ui-axes-frame-x-title, .ui-axes-frame-y-title { color:var(--c-muted); font-size:var(--fs-caption); font-weight:var(--fw-ui-medium); line-height:var(--lh-compact); }
+    .ui-axes-frame-range { color:var(--c-text); font-size:var(--fs-label); font-weight:var(--fw-ui-medium); line-height:var(--lh-compact); font-variant-numeric:tabular-nums; }
+    /* details: the highlighted column and the box with the values */
+    .ui-axes-frame-focus-band { fill:var(--c-surface-hover); }
+    .ui-axes-frame-details { border-top:var(--border-thin) solid var(--c-border); border-right:var(--border-thin) solid var(--c-border); border-bottom:var(--border-thin) solid var(--c-border); border-left:var(--border-thin) solid var(--c-border); border-top-left-radius:var(--radius-popover); border-top-right-radius:var(--radius-popover); border-bottom-right-radius:var(--radius-popover); border-bottom-left-radius:var(--radius-popover); background-color:var(--c-surface); box-shadow:var(--shadow-popover); color:var(--c-text); font-size:var(--fs-caption); line-height:var(--lh-compact); }
+    .ui-axes-frame-details-title { font-weight:var(--fw-ui-strong); }
+    .ui-axes-frame-detail-value { font-weight:var(--fw-ui-strong); font-variant-numeric:tabular-nums; }
+    .ui-axes-frame-detail-note, .ui-axes-frame-details-more { color:var(--c-muted); }
+    /* the marks (SVG), as in ChartLegend: filled shapes in the row's colour, empty shapes outlined, the cross and lines stroked */
+    .ui-axes-frame-detail-mark svg { fill:currentColor; stroke:none; }
+    .ui-axes-frame-detail-note-mark { fill:currentColor; stroke:none; }
+    .ui-axes-frame-detail-shape-empty { fill:var(--c-surface); stroke:currentColor; stroke-width:1.5; }
+    .ui-axes-frame-detail-shape-cross { fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; }
+    .ui-axes-frame-detail-line { fill:none; stroke:currentColor; stroke-width:2; }
+    .ui-axes-frame-detail-line-dotted { stroke-dasharray:0.1 3.4; stroke-linecap:round; }
+    .ui-axes-frame-detail-line-dashed { stroke-dasharray:6 3; }
+    /* drawing: labels, axes, grid, target */
+    .ui-axes-frame-label { fill:var(--c-muted); font-family:var(--font-ui); font-size:var(--fs-caption); font-weight:var(--fw-ui); }
+    .ui-axes-frame-axis-line, .ui-axes-frame-tick { stroke:var(--c-chart-axis); stroke-width:var(--border-thin); }
+    .ui-axes-frame-grid-line { stroke:var(--c-chart-grid); stroke-width:var(--border-thin); }
+    .ui-axes-frame-target-line { stroke:var(--c-text); stroke-width:var(--border-thick); stroke-dasharray:var(--space-sm-3) var(--space-sm-2); }
+    .ui-axes-frame-target-label { fill:var(--c-text); font-weight:var(--fw-ui-strong); stroke:var(--c-surface); stroke-width:calc(2 * var(--border-thick)); }
+
+    /* ======================================================================
+       2. DIMENSIONS — change with care
+       ====================================================================== */
+    .ui-axes-frame { gap:var(--space-md-1); }
+    .ui-axes-frame-header { gap:var(--space-sm-1); }
+    .ui-axes-frame-navigation { gap:var(--space-sm-1); }
+    .ui-axes-frame-range { margin-inline-end:var(--space-sm-2); }
+    .ui-axes-frame-plot { block-size:var(--chart-plot-height); }
+    .ui-axes-frame-details { max-inline-size:var(--size-md-2); padding:var(--padding-tooltip); }
+    .ui-axes-frame-details-list { gap:var(--space-sm-1); margin-block-start:var(--space-sm-2); }
+    .ui-axes-frame-detail { gap:var(--space-sm-2); }
+    .ui-axes-frame-detail-mark { inline-size:var(--chart-swatch-size); block-size:var(--chart-swatch-size); }
+    .ui-axes-frame-detail-with-line { inline-size:calc(2 * var(--chart-swatch-size)); }
+
+    /* ======================================================================
+       3. STRUCTURE — do not change
+       ====================================================================== */
+    .ui-axes-frame { display:flex; flex-direction:column; min-inline-size:0; margin:0; text-align:start; }
+    .ui-axes-frame-header { display:flex; flex-direction:column; }
+    .ui-axes-frame-title, .ui-axes-frame-description, .ui-axes-frame-range, .ui-axes-frame-x-title, .ui-axes-frame-y-title { margin:0; }
+    .ui-axes-frame-x-title { text-align:center; }
+    .ui-axes-frame-plot-hidden { position:relative; }
+    .ui-axes-frame-plot-hidden .ui-axes-frame-plot { position:absolute; inset-inline:0; inset-block-start:0; visibility:hidden; pointer-events:none; }
+    .ui-axes-frame-plot-hidden .ui-axes-frame-x-title, .ui-axes-frame-plot-hidden .ui-axes-frame-y-title { display:none; }
+    .ui-axes-frame-navigation { display:flex; flex-wrap:wrap; align-items:center; direction:ltr; }
+    .ui-axes-frame-button { display:inline-flex; }
+    .ui-axes-frame-plot { position:relative; min-inline-size:0; direction:ltr; }
+    .ui-axes-frame-plot:focus-visible { outline:var(--focus-outline); outline-offset:var(--focus-offset); }
+    .ui-axes-frame-details { position:absolute; z-index:var(--z-raised); inline-size:max-content; pointer-events:none; }
+    .ui-axes-frame-details[hidden] { display:none; }
+    .ui-axes-frame-details-title, .ui-axes-frame-details-more { margin:0; }
+    .ui-axes-frame-details-list { display:flex; flex-direction:column; margin-inline:0; margin-block-end:0; padding:0; list-style:none; }
+    .ui-axes-frame-detail { display:flex; align-items:center; }
+    .ui-axes-frame-detail-value { margin-inline-start:auto; }
+    .ui-axes-frame-detail-mark { display:inline-block; flex:0 0 auto; forced-color-adjust:none; }
+    .ui-axes-frame-detail-note-mark { display:inline-block; inline-size:var(--chart-star-size); block-size:var(--chart-star-size); margin-inline-end:var(--space-sm-2); vertical-align:middle; forced-color-adjust:none; }
+    .ui-axes-frame-detail-mark svg { display:block; inline-size:100%; block-size:100%; overflow:visible; }   /* the square is a sharp rect: never rounded */
+    .ui-axes-frame-svg { position:absolute; inset:0; display:block; inline-size:100%; block-size:100%; overflow:visible; }
+    .ui-axes-frame-target-label { paint-order:stroke; stroke-linejoin:round; }
+    .ui-axes-frame-measure { visibility:hidden; }
+    .ui-axes-frame-visually-hidden { position:absolute; inline-size:var(--sr-only-size); block-size:var(--sr-only-size); margin:calc(-1 * var(--sr-only-size)); padding:0; overflow:hidden; clip-path:inset(50%); white-space:nowrap; border:0; }
+}

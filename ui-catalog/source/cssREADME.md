@@ -5,8 +5,8 @@ Two system files and one stylesheet per component, loaded in this order:
 ```html
 <link rel="stylesheet" href="design-system.css">                     <!-- 1. tokens and the layer list -->
 <link rel="stylesheet" href="app-shell.css">                         <!-- 2. reset and bare HTML elements -->
-<link rel="stylesheet" href="components-js/button/button.css">       <!-- 3. one file per component used -->
-<link rel="stylesheet" href="components-js/textInput/textInput.css">
+<link rel="stylesheet" href="components/common/button/button.css">  <!-- 3. one file per component used -->
+<link rel="stylesheet" href="components/common/textInput/textInput.css">
 …
 <link rel="stylesheet" href="app/app.css">                           <!-- 4. the project's page layout -->
 ```
@@ -25,7 +25,7 @@ Components never hold literal colours or sizes (that is the token layer's decisi
 |---|---|---|
 | `design-system.css` | Tokens only: every visual value, the typography roles, the tag tokens, the cascade-layer list | **Replaced or re-valued** (this is how a project is re-skinned) |
 | `app-shell.css` | Reset (box sizing, body margin, media as blocks) and the bare HTML elements: `body`, `h1`–`h6`, `p`, `code`, links, focus. No classes. | Copied unchanged |
-| `components-js/<name>/<name>.css` | One component, in three parts (below) | Copied; values changed in parts 1 and 2 only, marked |
+| `components/<group>/<name>/<name>.css` | One component, in three parts (below) | Copied; values changed in parts 1 and 2 only, marked |
 | the project's layout file (e.g. `client/app/app.css`) | Page layout: columns, header area, working width, the few element rules particular to the project | Written per project |
 
 The cascade layers are declared once, at the top of `design-system.css`:
@@ -47,8 +47,10 @@ The cascade layers are declared once, at the top of `design-system.css`:
 ## The token tiers (inside design-system.css)
 
 ```
-1. PRIMITIVES   grey ramp, status hue ramps, brand sources, spacing/sizing scales, font weights
-                → referenced only inside design-system.css
+1. PRIMITIVES   base units (--space-unit, --size-unit, --radius-unit, --border-unit, --duration-unit),
+                the scales calculated from them, grey ramp, status hue ramps, brand sources, font weights
+                → colours and font primitives only inside design-system.css; a scale step may be used
+                  by a component for a value specific to it
 2. VARIANTS     light/dark steps DERIVED from each brand colour with color-mix()
                 → change a source colour, its whole ramp regenerates
 3. SEMANTIC     roles: --c-surface, --c-danger-text, --padding-panel, --fs-label, --control-height,
@@ -56,7 +58,7 @@ The cascade layers are declared once, at the top of `design-system.css`:
                 → the ONLY tier the other files reference
 ```
 
-Components ask for a **role**, never a value. `padding: var(--padding-panel)` can be re-pointed by a denser design system; `padding: var(--space-lg-2)` cannot, because every unrelated use of `lg-2` would move with it.
+Components ask for a **role** when the meaning is shared, and may use a **scale step** for a value of their own; never a raw number. `padding: var(--padding-popover)` can be re-pointed for every popover at once; `padding: var(--space-lg-2)` follows `--space-unit` but moves only with the whole scale. One base unit per group makes the whole interface denser, rounder, heavier or slower with one change.
 
 Naming: kebab-case, category prefix, **no literal value in a name**. `--space-lg-2` means "large family, second step"; what it is worth is the token file's private business.
 
@@ -85,7 +87,7 @@ Chips (also the chip presentation of CheckboxRadio), notification counts and sim
 
 Every component stylesheet has the same shape:
 
-- **Header:** the default generated DOM (the contract the generating JS must produce), its conditional structures, deliberate literals, the variables that remain (below), then the shared **STYLE GROUPS** text.
+- **Header:** the default generated DOM (the contract the generating JS must produce), its conditional structures, the variables that remain (below), then the shared **STYLE GROUPS** text.
 - **`@layer components { … }`** with three parts, each opened by a banner:
 
 | Part | Holds | Change |
@@ -122,17 +124,9 @@ The label and the "*" of a disabled field use the secondary text colour; the dis
 
 `:has(…:disabled)` covers both `state: INACTIVE` and a field inside a disabled `<fieldset>` (ContentGroup `disabled: true`).
 
-## Three copies of the same file
+## One copy of each file
 
-An application that shows the library and also uses it (the showcase app) keeps the same stylesheets in three places:
-
-| Copy | Values |
-|---|---|
-| `ui-catalog/source` | the library's |
-| `client/showcase-styling` (live examples) | identical to the source |
-| `client/local-styling` (the app itself) | the same file, with the app's values; every changed value carries a comment `[APP] … (library: …)` |
-
-Same selectors, same properties, same order in all three; only values differ, and only where marked. Comparing a local file with the source therefore shows exactly the app's decisions.
+A project uses these stylesheets exactly as the library ships them. Its own look goes into `design-system.css` (token values) or into a stylesheet that loads later, in `@layer overrides`; the component stylesheets themselves are not edited, so the integrity check can tell the library and the project apart.
 
 ## Ownership of the cross-cutting concerns
 
@@ -160,7 +154,7 @@ A theme is a **re-pointing of the semantic tier**. Primitives and brand ramps ne
 | The viewport is small | the page layout; navigation chrome | `@media (max-width)`: the navigation components and AppHeader collapse at 48rem; headings compact at 680px (`app-shell.css`) |
 | There is too much data to show | the component's configuration | e.g. per-column priority in Table |
 
-Custom properties do not work inside `@media` or `@container` conditions, so breakpoints are documented literals.
+Custom properties do not work inside `@media` or `@container` conditions, so breakpoints are documented literals; components use only `30rem`, `36rem` and `48rem` (listed in `design-system.css`).
 
 ### Accessibility → decomposed, one home per piece
 
@@ -182,20 +176,19 @@ Custom properties do not work inside `@media` or `@container` conditions, so bre
 
 - **kebab-case** for every class and token; component classes and variables start with `ui-` plus the component name.
 - **Logical properties** for layout and spacing (`margin-inline-start`, `padding-block`, `inset-inline-end`, `text-align: start`); **physical sides** for borders and corners (see above).
-- Allowed literals: `0`, `1`, `100%`, `50%` for circles, `em` proportions of the component's own font size, breakpoints, z-index values, geometric `rotate()`/`scale()`.
+- Allowed literals: `0`, `1`, percentages (`100%`, `50%` for circles), `100vh` / `100vw`, geometric `rotate()`/`scale()`, and the breakpoints `30rem`, `36rem`, `48rem` in `@media` / `@container` conditions. Everything else is a token: lengths, z-index (`--z-*`), durations, colours, `em` proportions (`--fs-relative-*`, `--size-line-number`). `npm run check` enforces it.
 - Comments describe content and contracts: what a rule group styles, the markup expected, the variables that remain.
 
 ## How to…
 
 **Re-skin a project:** change tokens in `design-system.css` (brand sources regenerate their ramps; typography roles choose family and weight per kind of text).
 
-**Change one component in one project:** edit the value in part 1 or 2 of the project's copy and mark it `[APP] … (library: …)`; or write the same selector with the new value in `@layer overrides`.
+**Change one component in one project:** write the same selector with the new value in `@layer overrides`; or, for a look shared by every component, change a token in `design-system.css`.
 
 **Add a component:** follow the shape above: header with the generated DOM, three parts, tokens and roles in the rules, a `DISABLED LABEL —` block for an input, per-type blocks for types.
 
 **Verify:**
-- every `var(--…)` resolves to a token in `design-system.css` or to a variable listed in the component header;
+- every `var(--…)` resolves to a token in `design-system.css` or to a variable listed in the component header, and no raw value is left (`npm run check`, "values");
 - no component file uses `--font-sans`, `--font-mono` or a `--fw-*` weight directly (only the roles);
 - every `font: inherit`, `border: 0` or `background: transparent` that shares a selector with a value in part 1 is in part 1, before that value;
-- the source copy and `client/showcase-styling` are byte-identical; `client/local-styling` differs only on lines marked `[APP]`;
 - the keyboard walk passes: every interactive part is reachable and operable with Enter or Space.

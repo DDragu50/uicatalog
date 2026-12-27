@@ -26,7 +26,7 @@ const STATUS =
     BUSY:{ kind:'DOT', shape:'SQUARE', type:'DANGER', corner:'BOTTOM_RIGHT', description:'Busy' },
     UNREAD:{ kind:'COUNT', value:3, corner:'TOP_RIGHT' }
 };
-// Text colours on the brand background (contrast 6.6:1 in the showcase look).
+// Text colours on the brand background (contrast 13.8:1 with the library colours).
 const ON_BRAND = { colorToken:'--c-on-accent', descriptionColorToken:'--c-on-accent' };
 
 // Returns up to two initials of a name ("Ana Pop" → "AP").
@@ -37,7 +37,12 @@ function initials( name )
 
 export default
 {
-    // tooltipMode TOOLTIP loads the Tooltip module: its showcase styling is loaded too.
+    // panel help shortened to at most 4 lines (the README keeps the full text)
+    descriptions:
+    {
+        'tooltipMode':'How a cut-off name and description show in full: NONE, TITLE (the browser\'s tooltip, mouse only) or TOOLTIP (also on keyboard focus; needs tooltip.css).'
+    },
+    // tooltipMode TOOLTIP loads the Tooltip module: its stylesheet is loaded too.
     uses:[ 'tooltip' ],
     show:[ 'name', 'description', 'picture', 'status', 'size', 'layout', 'interaction', 'background', 'tooltipMode' ],
     fields:

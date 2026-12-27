@@ -7,7 +7,7 @@
 // and its name as written in console messages. Exit code 1 when a check fails.
 
 import { listComponents, readComponentFile, readCatalog, readCallbacks, readTables, readmeSection } from './lib.mjs';
-import { startServer, openBrowser } from './server.mjs';
+import { startServer, openBrowser, addComponentUrls } from './server.mjs';
 import { pathToFileURL } from 'node:url';
 
 // Returns the first top-level option whose allowed values are UPPER_CASE words (used to trigger INVALID_OPTION).
@@ -31,7 +31,7 @@ export function contractMeta( names )
     {
         const readme = readComponentFile(name,'README.md');
         return [ name, {
-            labels:readCatalog(name).map(entry => entry.label),
+            labels:readCatalog(name).filter(entry => !entry.retired).map(entry => entry.label),
             callbacks:readCallbacks(readme).filter(callback => /^on[A-Z]/.test(callback)),
             invalidOption:enumeratedOption(readme),
             displayName:/const text = `([A-Za-z]+)/.exec(readComponentFile(name,'Errors.js'))?.[1] ?? name
@@ -40,13 +40,14 @@ export function contractMeta( names )
 }
 
 // Runs the contract test; returns { failed, report }.
-export async function runContract( names = listComponents() )
+export async function runContract( names = listComponents('visual') )
 {
     const server = await startServer();
     const browser = await openBrowser();
     try
     {
         const page = await browser.newPage();
+        await addComponentUrls(page);
         const pageErrors = [];
         page.on('pageerror',error => pageErrors.push(String(error)));
         await page.goto(`${server.url}/tests/contract/contract.html`);
@@ -70,6 +71,8 @@ export async function runContract( names = listComponents() )
 
 if ( import.meta.url === pathToFileURL(process.argv[1]).href )
 {
-    const { failed } = await runContract(process.argv.slice(2).length ? process.argv.slice(2) : undefined);
+    // Services render nothing (guidelines §19.4): the shared contract applies to visual components only.
+    const named = process.argv.slice(2), visual = listComponents('visual');
+    const { failed } = await runContract(named.length ? named.filter(name => visual.includes(name)) : undefined);
     process.exitCode = failed ? 1 : 0;
 }

@@ -1,6 +1,6 @@
 // tooltip.test.mjs
 //
-// The "auto" cases of source/components-js/tooltip/tooltipTESTS.md, by ID. Each case receives t (see
+// The "auto" cases of tooltipTESTS.md (in the component's folder), by ID. Each case receives t (see
 // tools/component-tests.mjs). Tooltip needs elements as targets, so the cases render it with mount(): the page gets a
 // small set of controls before #host (#save, #copy, #icon without a name, #long with cut-off text, a #list of items),
 // and the configuration is evaluated in the page; the instance is harness.instance. mount(t, source, id) renders a
@@ -19,7 +19,7 @@ async function mount( t, source, id = ID )
     {
         if ( !document.querySelector('#controls') )
         {
-            const href = '/source/components-js/tooltip/tooltip.css';
+            const href = componentUrl('tooltip','tooltip.css');
             document.head.appendChild(Object.assign(document.createElement('link'),{ rel:'stylesheet', href }));
             await new Promise(resolve => { document.querySelector(`link[href="${href}"]`).onload = resolve; });
             const controls = Object.assign(document.createElement('div'),{ id:'controls' });
@@ -32,7 +32,7 @@ async function mount( t, source, id = ID )
         }
         let host = document.getElementById(`${tipId}-host`);
         if ( !host ) { host = tipId === 'tip' ? document.querySelector('#host') : Object.assign(document.createElement('div'),{ id:`${tipId}-host` }); if ( !host.isConnected ) { document.body.appendChild(host); } }
-        const { renderTooltip } = await import('/source/components-js/tooltip/tooltipIndex.js');
+        const { renderTooltip } = await import(componentUrl('tooltip','tooltipIndex.js'));
         const instance = renderTooltip(host,{ id:tipId, ...new Function(`return (${code});`)() });
         if ( tipId === 'tip' ) { window.harness.instance = instance; } else { window[tipId] = instance; }
         return instance ? tipId : null;
@@ -189,7 +189,7 @@ export const cases =
     {
         t.equal(await mount(t,`{ text:'Nothing' }`),null,'no target');
         await t.page.evaluate(() => { document.querySelector('#save').appendChild(Object.assign(document.createElement('span'),{ id:'inside-host' })); });
-        t.equal(await t.page.evaluate(async () => { const { renderTooltip } = await import('/source/components-js/tooltip/tooltipIndex.js'); return renderTooltip(document.querySelector('#inside-host'),{ id:'tip3', target:document.querySelector('#save'), text:'Inside' }); }),null,'container inside the target');
+        t.equal(await t.page.evaluate(async () => { const { renderTooltip } = await import(componentUrl('tooltip','tooltipIndex.js')); return renderTooltip(document.querySelector('#inside-host'),{ id:'tip3', target:document.querySelector('#save'), text:'Inside' }); }),null,'container inside the target');
         t.equal(await errors(t),[ 'TARGET_REQUIRED', 'CONTAINER_IN_TARGET' ],'labels');
     },
     'T-15':async t =>

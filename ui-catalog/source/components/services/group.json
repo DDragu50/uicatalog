@@ -1,0 +1,5 @@
+{
+  "label": "Services",
+  "description": "Modules that calculate, format or coordinate for other components; they display nothing.",
+  "uses": []
+}

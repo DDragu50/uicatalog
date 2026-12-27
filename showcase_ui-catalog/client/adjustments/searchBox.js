@@ -13,13 +13,19 @@ const SCOPES = [ { value:'all', label:'Everything' }, { value:'orders', label:'O
 
 export default
 {
-    // tooltipMode TOOLTIP loads the Tooltip module: its showcase styling is loaded too.
+    // panel help shortened to at most 4 lines (the README keeps the full text)
+    descriptions:
+    {
+        'labelPosition':'TOP: label above. LEFT: on the left, if the container is at least 36rem wide. INHERIT: as the surrounding Form or ContentGroup sets.',
+        'tooltipMode':'How the clear and search buttons show their names: NONE, TITLE (the browser\'s tooltip, mouse only) or TOOLTIP (also on keyboard focus; needs tooltip.css).'
+    },
+    // tooltipMode TOOLTIP loads the Tooltip module: its stylesheet is loaded too.
     uses:[ 'tooltip' ],
     show:[ 'labelVisible', 'searchMode', 'debounceMs', 'showSearchButton', 'searchButtonVariant', 'searchButtonHierarchy', 'searchButtonIcon',
            'labelPosition', 'autocomplete', 'landmark', 'width', 'showScopes', 'tooltipMode' ],
     fields:
     [
-        { path:'showScopes', kind:'string', description:'Adds the scope chips "Everything", "Orders", "Customers" under the field: the user picks where to search, and the application receives the choice with the query (onSearch: { query, scopes }). Changing the chip re-runs the current search; "Orders" also shows its own hint.' }
+        { path:'showScopes', kind:'string', description:'Adds scope chips (Everything, Orders, Customers) under the field; the choice is sent with the query and re-runs the search.' }
     ],
     checkboxes:{ showScopes:'ON' },
     // labelPosition START is shown as LEFT in the Variants panel (the value sent stays START).

@@ -7,42 +7,60 @@ Read AGENTS.md first: its rules win over everything else. Import only from each 
 ## Read first
 
 - [AGENTS.md](AGENTS.md): rules, quick reference, a table for choosing components
-- [How to use the framework](source/components-js/how-to-use-the-framework.md): loading, rendering, callbacks, forms, React/Vue/Svelte
-- [How to build a design system](source/components-js/how-to-build-a-design-system.md): adapting the tokens to a brand
-- [Component development guidelines](source/components-js/framework-component-development-guidelines.md): creating or changing a component
+- [How to use the framework](source/guides/how-to-use-the-framework.md): loading, rendering, callbacks, forms, React/Vue/Svelte
+- [How to build a design system](source/guides/how-to-build-a-design-system.md): adapting the tokens to a brand
+- [Component development guidelines](source/guides/framework-component-development-guidelines.md): creating or changing a component
 
 ## Components
 
-- [Accordion](source/components-js/accordion/accordionREADME.md): Accordion stacks several sections of which only the titles are visible; the user opens a section to read or edit its content, such as frequently asked questions, the parts of a settings page or the steps of a long form.
-- [ActionMenu](source/components-js/actionMenu/actionMenuREADME.md): ActionMenu is the small "more" button (three dots) that opens a short list of actions, such as Edit, Duplicate, Download or Delete.
-- [AppHeader](source/components-js/appHeader/appHeaderREADME.md): AppHeader is the top area of every application page.
-- [Badge](source/components-js/badge/badgeREADME.md): Badge shows who someone is (or what something is) at a glance: a picture, initials or icon — with an optional marker such as an "online" dot or a count — next to a name and an optional role or description.
-- [Breadcrumbs](source/components-js/breadcrumbs/breadcrumbsREADME.md): Breadcrumbs show where the user is in the application, as a path from the top level to the current page (e.g. Home › Customers › Northwind › Contracts).
-- [Button](source/components-js/button/buttonREADME.md): Button lets a user start an action, such as saving, submitting a form or opening a dialog.
-- [Calendar](source/components-js/calendar/calendarREADME.md): Calendar is the field for dates and times: a date, a time, a date with time, a month, a week, or a period from one date (or date and time) to another.
-- [CheckboxRadio](source/components-js/checkboxRadio/checkboxRadioREADME.md): CheckboxRadio shows a fixed list of options from which the user picks exactly one (radio buttons) or any number (checkboxes).
-- [Chip](source/components-js/chip/chipREADME.md): Chip is a compact label for short information such as a status, a category, a count or an applied filter.
-- [CollapsiblePanel](source/components-js/collapsiblePanel/collapsiblePanelREADME.md): CollapsiblePanel groups related content under a titled header that the user can open and close.
-- [ContentGroup](source/components-js/contentGroup/contentGroupREADME.md): ContentGroup is a framed block that groups related content the user perceives as one unit: "Personal data", "Address", "Usage settings" or "Important information".
-- [CopyArea](source/components-js/copyArea/copyAreaREADME.md): CopyArea shows content with a Copy button that puts it on the clipboard in one click: code, a value such as an IBAN or an API key, or formatted content such as a standard reply or a table.
-- [Form](source/components-js/form/formREADME.md): Form turns a set of input fields into one unit the user can submit, or into a filter panel that updates results.
-- [Loader](source/components-js/loader/loaderREADME.md): Loader shows that a long action is running (an upload, an export, a report, a server check) and, when the application knows it, how far it has got.
-- [Message](source/components-js/message/messageREADME.md): Message tells users something about the system or their work: that something succeeded, needs attention, failed, or is simply useful to know.
-- [Notification](source/components-js/notification/notificationREADME.md): Notification is a small round element — an icon, a picture or a short text — with an optional marker in one corner that draws attention: a number ("3 new messages"), a coloured dot ("online", "something new") or a short word ("NEW").
-- [NotificationsPanel](source/components-js/notificationsPanel/notificationsPanelREADME.md): NotificationsPanel is the bell that tells users something new happened — and, when they click it, shows the latest notifications in a small panel: "Order ORD-1042 was paid", "Ana approved your invoice".
-- [Pagination](source/components-js/pagination/paginationREADME.md): Pagination lets the user move through long lists (orders, customers, search results) page by page.
-- [SearchBox](source/components-js/searchBox/searchBoxREADME.md): SearchBox is the field where a user types what to look for.
-- [Select](source/components-js/select/selectREADME.md): Select lets a user choose one option, or several, from a predefined list: a country, a role, product colours.
-- [SideNavigation](source/components-js/sideNavigation/sideNavigationREADME.md): SideNavigation is the application's main menu at the side of the screen.
-- [Stepper](source/components-js/stepper/stepperREADME.md): Stepper shows a task split into ordered steps: where the user is, what is done and what is left.
-- [Table](source/components-js/table/tableREADME.md): Table shows lists of records (orders, customers, invoices) in rows and columns.
-- [TextArea](source/components-js/textArea/textAreaREADME.md): TextArea is a multi-line field for free text such as comments, descriptions, notes or reasons.
-- [TextInput](source/components-js/textInput/textInputREADME.md): TextInput is a single-line field where the user types a value: text, e-mail address, password, web address, phone number or number.
-- [Toggle](source/components-js/toggle/toggleREADME.md): Toggle captures one yes/no decision.
-- [Tooltip](source/components-js/tooltip/tooltipREADME.md): Tooltip shows a short text next to an element when the user points at it or reaches it with the keyboard: the name of an icon-only button ("Delete"), the full text of a cut-off name, or a short explanation ("Fill in the required fields first").
-- [TopNavigation](source/components-js/topNavigation/topNavigationREADME.md): TopNavigation is the application's main navigation as a horizontal bar, usually inside the page header.
-- [TreeView](source/components-js/treeView/treeViewREADME.md): TreeView shows information that has parents and children — folders and files, departments and people, categories and products — as a list the user opens level by level.
-- [UploadFiles](source/components-js/uploadFiles/uploadFilesREADME.md): UploadFiles lets the user add files to a form: an invoice, a contract, photos of a damage, a profile picture.
+- [KPIcard](source/components/dashboard/KPIcard/KPIcardREADME.md): KPIcard shows one key figure on a dashboard: its name, the value in large type and, when useful, how it changed, whether it meets its target, how it moved recently and how much of a goal it reaches.
+- [Accordion](source/components/common/accordion/accordionREADME.md): Accordion stacks several sections of which only the titles are visible; the user opens a section to read or edit its content, such as frequently asked questions, the parts of a settings page or the steps of a long form.
+- [ActionMenu](source/components/common/actionMenu/actionMenuREADME.md): ActionMenu is the small "more" button (three dots) that opens a short list of actions, such as Edit, Duplicate, Download or Delete.
+- [Announcer](source/components/services/announcer/announcerREADME.md): Announcer writes a short message into a live region of a component, so screen readers read it out: "Copied", "File uploaded", "3 results".
+- [AppHeader](source/components/common/appHeader/appHeaderREADME.md): AppHeader is the top area of every application page.
+- [AxesFrame](source/components/dashboard/axesFrame/axesFrameREADME.md): AxesFrame is the frame of a chart: the title, the periods shown with buttons to move them, the value axis with round steps, the category axis (e.g. the months, written "Mar'26"), the grid lines and an optional target line.
+- [Badge](source/components/common/badge/badgeREADME.md): Badge shows who someone is (or what something is) at a glance: a picture, initials or icon — with an optional marker such as an "online" dot or a count — next to a name and an optional role or description.
+- [BarChart](source/components/dashboard/barChart/barChartREADME.md): BarChart compares values per period with vertical bars, e.g. the monthly sales of up to four channels side by side, chosen from up to twelve.
+- [Breadcrumbs](source/components/common/breadcrumbs/breadcrumbsREADME.md): Breadcrumbs show where the user is in the application, as a path from the top level to the current page (e.g. Home › Customers › Northwind › Contracts).
+- [Button](source/components/common/button/buttonREADME.md): Button lets a user start an action, such as saving, submitting a form or opening a dialog.
+- [Calendar](source/components/common/calendar/calendarREADME.md): Calendar is the field for dates and times: a date, a time, a date with time, a month, a week, or a period from one date (or date and time) to another.
+- [ChartColors](source/components/services/chartColors/chartColorsREADME.md): ChartColors chooses the colours of the series of a chart, so every chart in an application uses the same palettes in the same order.
+- [ChartLegend](source/components/dashboard/chartLegend/chartLegendREADME.md): ChartLegend is the legend of a chart: one button per series, with its mark (colour, point shape and line type) and its name.
+- [CheckboxRadio](source/components/common/checkboxRadio/checkboxRadioREADME.md): CheckboxRadio shows a fixed list of options from which the user picks exactly one (radio buttons) or any number (checkboxes).
+- [Chip](source/components/common/chip/chipREADME.md): Chip is a compact label for short information such as a status, a category, a count or an applied filter.
+- [CollapsiblePanel](source/components/common/collapsiblePanel/collapsiblePanelREADME.md): CollapsiblePanel groups related content under a titled header that the user can open and close.
+- [ContentGroup](source/components/common/contentGroup/contentGroupREADME.md): ContentGroup is a framed block that groups related content the user perceives as one unit: "Personal data", "Address", "Usage settings" or "Important information".
+- [CopyArea](source/components/common/copyArea/copyAreaREADME.md): CopyArea shows content with a Copy button that puts it on the clipboard in one click: code, a value such as an IBAN or an API key, or formatted content such as a standard reply or a table.
+- [DateFormat](source/components/services/dateFormat/dateFormatREADME.md): DateFormat writes dates, times, months, weeks and periods as text, so every component of a page shows them the same way.
+- [Form](source/components/common/form/formREADME.md): Form turns a set of input fields into one unit the user can submit, or into a filter panel that updates results.
+- [HeatMap](source/components/dashboard/heatMap/heatMapREADME.md): HeatMap shows many small results at once as coloured cells, grouped, e.g. the feedback on every touchpoint of each stage of a customer journey, or the visits per weekday and hour.
+- [LineChart](source/components/dashboard/lineChart/lineChartREADME.md): LineChart follows values over time as lines, for up to 20 series, e.g. the visits of 12 cities per month.
+- [Loader](source/components/common/loader/loaderREADME.md): Loader shows that a long action is running (an upload, an export, a report, a server check) and, when the application knows it, how far it has got.
+- [Message](source/components/common/message/messageREADME.md): Message tells users something about the system or their work: that something succeeded, needs attention, failed, or is simply useful to know.
+- [Meter](source/components/common/meter/meterREADME.md): Meter shows how much of a range is used, as a filled bar with its value, e.g. "Storage 72 GB / 100 GB".
+- [Notification](source/components/common/notification/notificationREADME.md): Notification is a small round element — an icon, a picture or a short text — with an optional marker in one corner that draws attention: a number ("3 new messages"), a coloured dot ("online", "something new") or a short word ("NEW").
+- [NotificationsPanel](source/components/common/notificationsPanel/notificationsPanelREADME.md): NotificationsPanel is the bell that tells users something new happened — and, when they click it, shows the latest notifications in a small panel: "Order ORD-1042 was paid", "Ana approved your invoice".
+- [NumberFormat](source/components/services/numberFormat/numberFormatREADME.md): NumberFormat writes numbers as text in the page language, with the browser's own number formatting: thousands separators, decimals, percentages, currencies and units.
+- [Pagination](source/components/common/pagination/paginationREADME.md): Pagination lets the user move through long lists (orders, customers, search results) page by page.
+- [ParetoChart](source/components/dashboard/paretoChart/paretoChartREADME.md): ParetoChart ranks items from the largest and shows how quickly they add up, e.g. the reasons for returns: each row has a bar, its value, its share and the running total.
+- [PercentBarChart](source/components/dashboard/percentBarChart/percentBarChartREADME.md): PercentBarChart shows how a whole splits into parts, period by period: every bar is 100% of its period, divided into the shares of two to five series, e.g. the share of each sales channel per month.
+- [PieChart](source/components/dashboard/pieChart/pieChartREADME.md): PieChart shows how a whole splits into a few parts, as a pie or as a donut with the total in its centre, e.g. the sales of each channel this month.
+- [RadarChart](source/components/dashboard/radarChart/radarChartREADME.md): RadarChart compares several measures at once, on 3 to 9 branches that share one scale, e.g. the skills of two teams from 0 to 10.
+- [SearchBox](source/components/common/searchBox/searchBoxREADME.md): SearchBox is the field where a user types what to look for.
+- [Select](source/components/common/select/selectREADME.md): Select lets a user choose one option, or several, from a predefined list: a country, a role, product colours.
+- [SideNavigation](source/components/common/sideNavigation/sideNavigationREADME.md): SideNavigation is the application's main menu at the side of the screen.
+- [SizeWatcher](source/components/services/sizeWatcher/sizeWatcherREADME.md): SizeWatcher tells a component when the space it has changed: a window made narrower, a phone turned, a side panel opened.
+- [Sparkline](source/components/common/sparkline/sparklineREADME.md): Sparkline is a small chart of a series without axes or numbers, e.g. the visits of the last 12 weeks next to the visits of this week.
+- [Stepper](source/components/common/stepper/stepperREADME.md): Stepper shows a task split into ordered steps: where the user is, what is done and what is left.
+- [Table](source/components/common/table/tableREADME.md): Table shows lists of records (orders, customers, invoices) in rows and columns.
+- [TextArea](source/components/common/textArea/textAreaREADME.md): TextArea is a multi-line field for free text such as comments, descriptions, notes or reasons.
+- [TextInput](source/components/common/textInput/textInputREADME.md): TextInput is a single-line field where the user types a value: text, e-mail address, password, web address, phone number or number.
+- [Toggle](source/components/common/toggle/toggleREADME.md): Toggle captures one yes/no decision.
+- [Tooltip](source/components/common/tooltip/tooltipREADME.md): Tooltip shows a short text next to an element when the user points at it or reaches it with the keyboard: the name of an icon-only button ("Delete"), the full text of a cut-off name, or a short explanation ("Fill in the required fields first").
+- [TopNavigation](source/components/common/topNavigation/topNavigationREADME.md): TopNavigation is the application's main navigation as a horizontal bar, usually inside the page header.
+- [TreeView](source/components/common/treeView/treeViewREADME.md): TreeView shows information that has parents and children — folders and files, departments and people, categories and products — as a list the user opens level by level.
+- [TrendIndicator](source/components/common/trendIndicator/trendIndicatorREADME.md): TrendIndicator shows how a value changed, at a glance: an arrow and the signed change, e.g. "↑ +4.2%", in green when the change is good and in red when it is bad.
+- [UploadFiles](source/components/common/uploadFiles/uploadFilesREADME.md): UploadFiles lets the user add files to a form: an invoice, a contract, photos of a damage, a profile picture.
 
 ## Optional
 

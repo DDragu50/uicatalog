@@ -17,7 +17,12 @@ const removeIcons = items => items.map(( { icon, ...item } ) => ( item.children 
 
 export default
 {
-    // tooltipMode TOOLTIP loads the Tooltip module: its showcase styling is loaded too.
+    // panel help shortened to at most 4 lines (the README keeps the full text)
+    descriptions:
+    {
+        'tooltipMode':'How the rail\'s entry names and buttons show their names: NONE, TITLE (the browser\'s tooltip, mouse only) or TOOLTIP (also on keyboard focus; needs tooltip.css).'
+    },
+    // tooltipMode TOOLTIP loads the Tooltip module: its stylesheet is loaded too.
     uses:[ 'tooltip' ],
     show:[ 'levelStyle', 'expandIndicator', 'cornerRadius', 'showIcons', 'allowRail', 'railCollapsed', 'search', 'searchThreshold', 'tooltipMode' ],
     fields:[ { path:'showIcons', kind:'string', description:'Shows the icons of the entries (the item\'s icon option). Without icons the rail is not offered.' } ],

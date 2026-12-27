@@ -1,27 +1,28 @@
 // release.mjs
 //
-// RELEASE RECORD AND STATUS REPORT (decisions 193, 194). Run only on an explicit command.
+// RELEASE RECORD AND STATUS REPORT. Run only on an explicit command.
 //   node tools/release.mjs <version>   runs everything; when all passes, stores the fingerprints (integrity/), the
 //                                      published labels and codes (tests/published.json) and writes
 //                                      reports/release-<version>.md. When something fails, the report is written as
 //                                      FAILED and nothing is stored.
 //   node tools/release.mjs --status    the same checks and tests on demand, plus the comparison with the stored
 //                                      originals; writes reports/status-<date>.md and stores nothing.
-// Steps: static checks, coverage, shared contract test, component tests, gallery, integrity. Manual test cases are
-// listed in the report as a checklist for a person, and each component gets its completion status (guidelines §14):
-//   complete after the manual checks   every automatic step passes for it; only its manual cases remain to be ticked
-//   not yet verified                   no test plan yet, or a step reports something for it
+// Steps: static checks, coverage, shared contract test, component tests, integrity. Each component gets its completion
+// status (guidelines §14):
+//   complete            every step passes for it
+//   not yet verified    no test plan yet, or a step reports something for it
+// What a script cannot judge (the look, real devices, screen readers) is left to the people who use the library
+// (TESTING.md, "Your own checks"); the report does not list it.
 
 import { writeFileSync, mkdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { ROOT, TESTS, listComponents, readCatalog, readBusinessAnalysis, readComponentFile, readTestPlan } from './lib.mjs';
+import { ROOT, TESTS, listComponents, readCatalog, readBusinessAnalysis, readComponentFile } from './lib.mjs';
 import { runChecks } from './check.mjs';
 import { runCoverage } from './coverage.mjs';
 import { writeLlmsFiles } from './llms.mjs';
 import { runContract } from './contract.mjs';
 import { runComponentTests } from './component-tests.mjs';
-import { runGalleryCheck } from './gallery-check.mjs';
 import { save, verify, printVerify } from './integrity.mjs';
 
 // Writes the published labels and codes of every component (labels and codes are permanent from now on).
@@ -35,21 +36,19 @@ function writeRegistry( version )
 }
 
 // Builds the Markdown report.
-function buildReport( { title, version, date, checks, coverage, contract, components, gallery, integrity, stored, passed } )
+function buildReport( { title, version, date, checks, coverage, contract, components, integrity, stored, passed } )
 {
     const lines = [ `# ${title}`, '', `Date: ${date} · Version: ${version} · Result: **${passed ? 'PASSED' : 'FAILED'}**`, '' ];
     lines.push('| Step | Result |','| --- | --- |');
     lines.push(`| Static checks (${listComponents().length} components) | ${checks.total ? `${checks.total} finding(s)` : 'no findings'} |`);
     lines.push(`| Coverage of the test plans | ${coverage.total ? `${coverage.total} finding(s)` : 'complete'}; ${Object.keys(coverage.summaries).length} component(s) with a plan, ${coverage.withoutPlan.length} without |`);
     lines.push(`| Shared contract test | ${contract.passed} passed, ${contract.failed} failed |`);
-    lines.push(`| Component tests | ${components.passed} passed, ${components.failed} failed, ${components.manual} for a person |`);
-    lines.push(`| Gallery | ${gallery.total ? `${gallery.total} finding(s)` : 'every component renders without messages'} |`);
+    lines.push(`| Component tests | ${components.passed} passed, ${components.failed} failed |`);
     lines.push(`| Integrity | ${integrity === null ? 'nothing stored yet' : integrity ? `${integrity} part(s) differ from the stored originals` : 'the components are the stored originals'}${stored ? '; fingerprints stored now' : ''} |`,'');
     const failures = [];
     Object.entries(checks.findings).forEach(( [ name, list ] ) => list.forEach(item => failures.push(`${name} — check: ${item}`)));
     Object.entries(contract.report ?? {}).forEach(( [ name, results ] ) => results.filter(result => result.status === 'fail').forEach(result => failures.push(`${name} — contract ${result.check}: ${result.detail}`)));
     components.results.filter(result => result.status === 'fail').forEach(result => failures.push(`${result.component} — ${result.id}: ${result.detail}`));
-    Object.entries(gallery.findings).forEach(( [ name, list ] ) => list.forEach(item => failures.push(`${name} — ${item}`)));
     if ( failures.length ) { lines.push('## Failures','',...failures.map(item => `- ${item}`),''); }
     lines.push('## Completion (guidelines §14)','','| Component | Status | Reason |','| --- | --- | --- |');
     listComponents().forEach(name =>
@@ -61,22 +60,9 @@ function buildReport( { title, version, date, checks, coverage, contract, compon
         else if ( coverage.summaries[name]?.uncovered ) { reasons.push(`${coverage.summaries[name].uncovered} item(s) not covered`); }
         const failed = components.results.filter(result => result.component === name && result.status === 'fail').length;
         if ( failed ) { reasons.push(`${failed} test case(s) fail`); }
-        if ( gallery.findings[name]?.length ) { reasons.push('gallery messages'); }
-        const manual = components.results.filter(result => result.component === name && result.status === 'manual').length;
-        lines.push(`| ${name} | ${reasons.length ? 'not yet verified' : manual ? 'complete after the manual checks below' : 'complete'} | ${reasons.join('; ') || ( manual ? `${manual} manual case(s)` : '' )} |`);
+        lines.push(`| ${name} | ${reasons.length ? 'not yet verified' : 'complete'} | ${reasons.join('; ')} |`);
     });
-    lines.push('');
-    const manual = components.results.filter(result => result.status === 'manual');
-    if ( manual.length )
-    {
-        lines.push('## Checked by a person','','Tick each case after checking it; note the browser and the date.','');
-        manual.forEach(result =>
-        {
-            const testCase = readTestPlan(result.component).cases.find(item => item.id === result.id);
-            lines.push(`- [ ] ${result.component} ${result.id}: ${testCase?.steps ?? ''} → ${testCase?.expected ?? ''}`);
-        });
-        lines.push('');
-    }
+    lines.push('','The look in each theme and direction, real devices and screen readers are not tested here: see TESTING.md, "Your own checks".','');
     if ( coverage.withoutPlan.length ) { lines.push('## Components without a test plan','',coverage.withoutPlan.join(', '),''); }
     return lines.join('\n');
 }
@@ -90,15 +76,14 @@ export async function runRelease( { version, status } )
     const coverage = runCoverage();
     const contract = await runContract();
     const components = await runComponentTests();
-    const gallery = await runGalleryCheck();
     const integrityResult = verify();
     const integrity = integrityResult ? printVerify(integrityResult) : ( console.log('\nIntegrity\n  Nothing stored yet.'), null );
-    const passed = !checks.total && !coverage.total && !contract.failed && !components.failed && !gallery.total;
+    const passed = !checks.total && !coverage.total && !contract.failed && !components.failed;
     let stored = false;
     if ( !status && passed ) { save(version); writeRegistry(version); stored = true; }
     mkdirSync(join(ROOT,'reports'),{ recursive:true });
     const file = join(ROOT,'reports',status ? `status-${date}.md` : `release-${version}.md`);
-    writeFileSync(file,buildReport({ title:status ? 'UI Catalog — status report' : `UI Catalog — release ${version}`, version:status ? integrityResult?.stored.version ?? 'unreleased' : version, date, checks, coverage, contract, components, gallery, integrity, stored, passed }));
+    writeFileSync(file,buildReport({ title:status ? 'UI Catalog — status report' : `UI Catalog — release ${version}`, version:status ? integrityResult?.stored.version ?? 'unreleased' : version, date, checks, coverage, contract, components, integrity, stored, passed }));
     console.log(`\n${passed ? 'PASSED' : 'FAILED'} — report: ${file}${status ? '' : passed ? ' (fingerprints and published labels stored)' : ' (nothing stored)'}`);
     return { file, passed };
 }

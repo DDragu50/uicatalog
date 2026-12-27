@@ -1,6 +1,6 @@
 // toggle.test.mjs
 //
-// The "auto" cases of source/components-js/toggle/toggleTESTS.md, by ID. Each case receives t (see
+// The "auto" cases of toggleTESTS.md (in the component's folder), by ID. Each case receives t (see
 // tools/component-tests.mjs). onValueChange and onValidation are render arguments, passed as { $callback } values.
 
 const ID = 'news';
@@ -123,8 +123,8 @@ export const cases =
         // Internal fallback: no public way leads to an unknown label, so the error function itself is asked.
         const error = await t.page.evaluate(async () =>
         {
-            const { getToggleError } = await import('/source/components-js/toggle/toggleErrors.js');
-            const { mergeToggleConfig } = await import('/source/components-js/toggle/toggleConfig.js');
+            const { getToggleError } = await import(componentUrl('toggle','toggleErrors.js'));
+            const { mergeToggleConfig } = await import(componentUrl('toggle','toggleConfig.js'));
             return getToggleError('NOT_A_LABEL',mergeToggleConfig({ id:'x', label:'X' }));
         });
         t.equal([ error.errorLabel, error.message, error.visibility ],[ 'UNIDENTIFIED', 'An unidentified error occurred.', 'dismissible' ],'fallback');

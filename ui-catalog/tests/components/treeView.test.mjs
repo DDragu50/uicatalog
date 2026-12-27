@@ -1,6 +1,6 @@
 // treeView.test.mjs
 //
-// The "auto" cases of source/components-js/treeView/treeViewTESTS.md, by ID. Each case receives t (see
+// The "auto" cases of treeViewTESTS.md (in the component's folder), by ID. Each case receives t (see
 // tools/component-tests.mjs). TreeView's configuration holds functions (loadChildren, canMove, canAct, callbacks), so the
 // cases render it with mount(): the configuration is JavaScript source evaluated in the page, with ITEMS (the test tree)
 // and record(name) in scope; the instance is harness.instance.
@@ -28,9 +28,9 @@ async function mount( t, source, setup = '' )
 {
     return t.page.evaluate(async ( [ code, id, items, prepare ] ) =>
     {
-        [ 'treeView', 'button', 'message', 'loader', 'tooltip', 'form' ].forEach(sheet => { const href = `/source/components-js/${sheet}/${sheet}.css`; if ( !document.querySelector(`link[href="${href}"]`) ) { document.head.appendChild(Object.assign(document.createElement('link'),{ rel:'stylesheet', href })); } });
+        [ 'treeView', 'button', 'message', 'loader', 'tooltip', 'form' ].forEach(sheet => { const href = componentUrl(sheet,`${sheet}.css`); if ( !document.querySelector(`link[href="${href}"]`) ) { document.head.appendChild(Object.assign(document.createElement('link'),{ rel:'stylesheet', href })); } });
         await Promise.all([ ...document.querySelectorAll('link[rel="stylesheet"]') ].map(link => ( link.sheet ? null : new Promise(resolve => { link.onload = resolve; link.onerror = resolve; }) )));
-        const { renderTreeView } = await import('/source/components-js/treeView/treeViewIndex.js');
+        const { renderTreeView } = await import(componentUrl('treeView','treeViewIndex.js'));
         const plain = value => JSON.parse(JSON.stringify(value ?? null));
         const record = name => ( ...args ) => { window.harness.calls.push({ name, args:args.map(arg => ( arg && typeof arg.destroy === 'function' ? `instance(${id})` : plain(arg) )) }); return window.answers?.[name]?.(...args); };
         new Function(prepare)();
@@ -271,8 +271,8 @@ export const cases =
     {
         await t.page.evaluate(async items =>
         {
-            [ 'treeView', 'form', 'button', 'message', 'loader' ].forEach(sheet => document.head.appendChild(Object.assign(document.createElement('link'),{ rel:'stylesheet', href:`/source/components-js/${sheet}/${sheet}.css` })));
-            const [ { renderForm }, { renderTreeView } ] = await Promise.all([ import('/source/components-js/form/formIndex.js'), import('/source/components-js/treeView/treeViewIndex.js') ]);
+            [ 'treeView', 'form', 'button', 'message', 'loader' ].forEach(sheet => document.head.appendChild(Object.assign(document.createElement('link'),{ rel:'stylesheet', href:componentUrl(sheet,`${sheet}.css`) })));
+            const [ { renderForm }, { renderTreeView } ] = await Promise.all([ import(componentUrl('form','formIndex.js')), import(componentUrl('treeView','treeViewIndex.js')) ]);
             window.form = renderForm(document.querySelector('#host'),{ id:'pick', showSubmit:false },[ host => ( window.harness.instance = renderTreeView(host,{ id:'files', name:'folder', label:'Folder', items }) ) ]);
         },ITEMS);
         await t.page.click(text('readme'));

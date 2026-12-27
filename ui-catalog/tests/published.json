@@ -1,7 +1,48 @@
 {
- "version": "1.0.0",
- "published": "2026-11-13T11:09:03.440Z",
+ "version": "2.0.0-beta.2",
+ "published": "2026-12-27T17:29:15.355Z",
  "components": {
+  "KPIcard": {
+   "labels": [
+    "CONTAINER_REQUIRED",
+    "ID_REQUIRED",
+    "UNSAFE_ID",
+    "DUPLICATE_ID",
+    "LABEL_REQUIRED",
+    "INVALID_VALUE",
+    "INVALID_OPTION",
+    "OPTION_IGNORED",
+    "PART_FAILED"
+   ],
+   "codes": [
+    "BA-01",
+    "BA-02",
+    "BA-03",
+    "BA-20",
+    "BA-04",
+    "BA-05",
+    "BA-06",
+    "BA-07",
+    "BA-08",
+    "BA-09",
+    "BA-10",
+    "BA-21",
+    "BA-22",
+    "BA-23",
+    "BA-24",
+    "BA-25",
+    "BA-11",
+    "BA-12",
+    "BA-13",
+    "BA-26",
+    "BA-14",
+    "BA-15",
+    "BA-16",
+    "BA-17",
+    "BA-18",
+    "BA-19"
+   ]
+  },
   "accordion": {
    "labels": [
     "CONTAINER_REQUIRED",
@@ -68,6 +109,18 @@
     "BA-20"
    ]
   },
+  "announcer": {
+   "labels": [
+    "REGION_REQUIRED"
+   ],
+   "codes": [
+    "BA-01",
+    "BA-02",
+    "BA-03",
+    "BA-04",
+    "BA-05"
+   ]
+  },
   "appHeader": {
    "labels": [
     "CONTAINER_REQUIRED",
@@ -113,6 +166,70 @@
     "BA-30"
    ]
   },
+  "axesFrame": {
+   "labels": [
+    "CONTAINER_REQUIRED",
+    "ID_REQUIRED",
+    "UNSAFE_ID",
+    "DUPLICATE_ID",
+    "TITLE_REQUIRED",
+    "INVALID_CATEGORIES",
+    "INVALID_RANGE",
+    "INVALID_OPTION"
+   ],
+   "codes": [
+    "BA-01",
+    "BA-07",
+    "BA-08",
+    "BA-09",
+    "BA-23",
+    "BA-10",
+    "BA-24",
+    "BA-25",
+    "BA-26",
+    "BA-27",
+    "BA-28",
+    "BA-29",
+    "BA-30",
+    "BA-36",
+    "BA-37",
+    "BA-38",
+    "BA-39",
+    "BA-48",
+    "BA-49",
+    "BA-50",
+    "BA-51",
+    "BA-52",
+    "BA-53",
+    "BA-54",
+    "BA-40",
+    "BA-41",
+    "BA-42",
+    "BA-43",
+    "BA-11",
+    "BA-12",
+    "BA-13",
+    "BA-14",
+    "BA-15",
+    "BA-16",
+    "BA-17",
+    "BA-18",
+    "BA-19",
+    "BA-20",
+    "BA-21",
+    "BA-31",
+    "BA-32",
+    "BA-33",
+    "BA-34",
+    "BA-35",
+    "BA-55",
+    "BA-45",
+    "BA-46",
+    "BA-47",
+    "BA-44",
+    "BA-22"
+   ]
+  },
   "badge": {
    "labels": [
     "CONTAINER_REQUIRED",
@@ -146,6 +263,60 @@
     "BA-19",
     "BA-20",
     "BA-21"
+   ]
+  },
+  "barChart": {
+   "labels": [
+    "CONTAINER_REQUIRED",
+    "ID_REQUIRED",
+    "UNSAFE_ID",
+    "DUPLICATE_ID",
+    "TITLE_REQUIRED",
+    "INVALID_SERIES",
+    "PART_FAILED",
+    "INVALID_TARGET",
+    "INVALID_OPTION"
+   ],
+   "codes": [
+    "BA-01",
+    "BA-02",
+    "BA-03",
+    "BA-04",
+    "BA-05",
+    "BA-06",
+    "BA-07",
+    "BA-38",
+    "BA-39",
+    "BA-18",
+    "BA-19",
+    "BA-36",
+    "BA-37",
+    "BA-20",
+    "BA-21",
+    "BA-22",
+    "BA-08",
+    "BA-09",
+    "BA-10",
+    "BA-28",
+    "BA-29",
+    "BA-30",
+    "BA-31",
+    "BA-32",
+    "BA-33",
+    "BA-34",
+    "BA-35",
+    "BA-11",
+    "BA-12",
+    "BA-13",
+    "BA-14",
+    "BA-15",
+    "BA-16",
+    "BA-23",
+    "BA-24",
+    "BA-25",
+    "BA-26",
+    "BA-27",
+    "BA-17"
    ]
   },
   "breadcrumbs": {
@@ -288,10 +459,75 @@
     "BA-35",
     "BA-36",
     "BA-37",
+    "BA-44",
     "BA-38",
     "BA-39",
     "BA-40",
     "BA-41"
+   ]
+  },
+  "chartColors": {
+   "labels": [
+    "INVALID_COUNT",
+    "INVALID_OPTION",
+    "INVALID_LEVEL_SOURCE"
+   ],
+   "codes": [
+    "BA-01",
+    "BA-02",
+    "BA-03",
+    "BA-06",
+    "BA-07",
+    "BA-08",
+    "BA-09",
+    "BA-10",
+    "BA-11",
+    "BA-12",
+    "BA-13",
+    "BA-14",
+    "BA-15",
+    "BA-16",
+    "BA-17",
+    "BA-04",
+    "BA-05"
+   ]
+  },
+  "chartLegend": {
+   "labels": [
+    "CONTAINER_REQUIRED",
+    "ID_REQUIRED",
+    "UNSAFE_ID",
+    "DUPLICATE_ID",
+    "ITEMS_REQUIRED",
+    "INVALID_SELECTION",
+    "INVALID_OPTION"
+   ],
+   "codes": [
+    "BA-01",
+    "BA-02",
+    "BA-03",
+    "BA-04",
+    "BA-22",
+    "BA-24",
+    "BA-23",
+    "BA-05",
+    "BA-06",
+    "BA-07",
+    "BA-08",
+    "BA-09",
+    "BA-10",
+    "BA-12",
+    "BA-13",
+    "BA-25",
+    "BA-14",
+    "BA-15",
+    "BA-16",
+    "BA-17",
+    "BA-18",
+    "BA-19",
+    "BA-20",
+    "BA-21",
+    "BA-11"
    ]
   },
   "checkboxRadio": {
@@ -477,6 +713,26 @@
     "BA-26"
    ]
   },
+  "dateFormat": {
+   "labels": [
+    "INVALID_OPTION",
+    "SETTINGS_ALREADY_IN_USE"
+   ],
+   "codes": [
+    "BA-01",
+    "BA-02",
+    "BA-03",
+    "BA-04",
+    "BA-05",
+    "BA-06",
+    "BA-07",
+    "BA-08",
+    "BA-09",
+    "BA-10",
+    "BA-11",
+    "BA-12"
+   ]
+  },
   "form": {
    "labels": [
     "CONTAINER_REQUIRED",
@@ -528,6 +784,118 @@
     "BA-33",
     "BA-34",
     "BA-35"
+   ]
+  },
+  "heatMap": {
+   "labels": [
+    "CONTAINER_REQUIRED",
+    "ID_REQUIRED",
+    "UNSAFE_ID",
+    "DUPLICATE_ID",
+    "TITLE_REQUIRED",
+    "INVALID_GROUPS",
+    "INVALID_LEVELS",
+    "INVALID_CELL",
+    "INVALID_OPTION"
+   ],
+   "codes": [
+    "BA-01",
+    "BA-02",
+    "BA-03",
+    "BA-04",
+    "BA-05",
+    "BA-06",
+    "BA-07",
+    "BA-08",
+    "BA-09",
+    "BA-26",
+    "BA-27",
+    "BA-28",
+    "BA-29",
+    "BA-30",
+    "BA-31",
+    "BA-32",
+    "BA-33",
+    "BA-34",
+    "BA-35",
+    "BA-36",
+    "BA-37",
+    "BA-38",
+    "BA-39",
+    "BA-40",
+    "BA-10",
+    "BA-11",
+    "BA-12",
+    "BA-24",
+    "BA-25",
+    "BA-13",
+    "BA-14",
+    "BA-15",
+    "BA-16",
+    "BA-17",
+    "BA-18",
+    "BA-19",
+    "BA-21",
+    "BA-22",
+    "BA-23",
+    "BA-20"
+   ]
+  },
+  "lineChart": {
+   "labels": [
+    "CONTAINER_REQUIRED",
+    "ID_REQUIRED",
+    "UNSAFE_ID",
+    "DUPLICATE_ID",
+    "TITLE_REQUIRED",
+    "INVALID_SERIES",
+    "PART_FAILED",
+    "INVALID_HIGHLIGHT",
+    "INVALID_STATUS",
+    "INVALID_TARGET",
+    "INVALID_OPTION"
+   ],
+   "codes": [
+    "BA-01",
+    "BA-02",
+    "BA-03",
+    "BA-04",
+    "BA-05",
+    "BA-06",
+    "BA-07",
+    "BA-08",
+    "BA-37",
+    "BA-38",
+    "BA-39",
+    "BA-40",
+    "BA-11",
+    "BA-12",
+    "BA-13",
+    "BA-14",
+    "BA-15",
+    "BA-16",
+    "BA-18",
+    "BA-19",
+    "BA-20",
+    "BA-21",
+    "BA-09",
+    "BA-10",
+    "BA-22",
+    "BA-23",
+    "BA-24",
+    "BA-25",
+    "BA-26",
+    "BA-27",
+    "BA-28",
+    "BA-29",
+    "BA-30",
+    "BA-31",
+    "BA-32",
+    "BA-33",
+    "BA-34",
+    "BA-35",
+    "BA-36",
+    "BA-17"
    ]
   },
   "loader": {
@@ -633,6 +1001,37 @@
     "BA-25"
    ]
   },
+  "meter": {
+   "labels": [
+    "CONTAINER_REQUIRED",
+    "ID_REQUIRED",
+    "UNSAFE_ID",
+    "DUPLICATE_ID",
+    "LABEL_REQUIRED",
+    "INVALID_VALUE",
+    "INVALID_RANGE",
+    "INVALID_OPTION"
+   ],
+   "codes": [
+    "BA-01",
+    "BA-02",
+    "BA-03",
+    "BA-04",
+    "BA-05",
+    "BA-06",
+    "BA-15",
+    "BA-07",
+    "BA-08",
+    "BA-09",
+    "BA-10",
+    "BA-11",
+    "BA-16",
+    "BA-17",
+    "BA-12",
+    "BA-13",
+    "BA-14"
+   ]
+  },
   "notification": {
    "labels": [
     "CONTAINER_REQUIRED",
@@ -704,6 +1103,22 @@
     "BA-19"
    ]
   },
+  "numberFormat": {
+   "labels": [
+    "INVALID_OPTION",
+    "INVALID_VALUE"
+   ],
+   "codes": [
+    "BA-01",
+    "BA-02",
+    "BA-03",
+    "BA-04",
+    "BA-05",
+    "BA-06",
+    "BA-07",
+    "BA-08"
+   ]
+  },
   "pagination": {
    "labels": [
     "INVALID_PAGE",
@@ -734,6 +1149,161 @@
     "BA-16",
     "BA-17",
     "BA-18"
+   ]
+  },
+  "paretoChart": {
+   "labels": [
+    "CONTAINER_REQUIRED",
+    "ID_REQUIRED",
+    "UNSAFE_ID",
+    "DUPLICATE_ID",
+    "TITLE_REQUIRED",
+    "INVALID_ITEMS",
+    "INVALID_OPTION"
+   ],
+   "codes": [
+    "BA-01",
+    "BA-02",
+    "BA-03",
+    "BA-04",
+    "BA-05",
+    "BA-06",
+    "BA-11",
+    "BA-12",
+    "BA-13",
+    "BA-14",
+    "BA-15",
+    "BA-16",
+    "BA-17",
+    "BA-07",
+    "BA-08",
+    "BA-09",
+    "BA-10"
+   ]
+  },
+  "percentBarChart": {
+   "labels": [
+    "CONTAINER_REQUIRED",
+    "ID_REQUIRED",
+    "UNSAFE_ID",
+    "DUPLICATE_ID",
+    "TITLE_REQUIRED",
+    "INVALID_SERIES",
+    "PART_FAILED",
+    "OPTION_IGNORED",
+    "INVALID_OPTION"
+   ],
+   "codes": [
+    "BA-01",
+    "BA-02",
+    "BA-03",
+    "BA-04",
+    "BA-21",
+    "BA-22",
+    "BA-23",
+    "BA-05",
+    "BA-06",
+    "BA-07",
+    "BA-08",
+    "BA-09",
+    "BA-10",
+    "BA-11",
+    "BA-12",
+    "BA-13",
+    "BA-14",
+    "BA-16",
+    "BA-17",
+    "BA-18",
+    "BA-19",
+    "BA-20",
+    "BA-15"
+   ]
+  },
+  "pieChart": {
+   "labels": [
+    "CONTAINER_REQUIRED",
+    "ID_REQUIRED",
+    "UNSAFE_ID",
+    "DUPLICATE_ID",
+    "TITLE_REQUIRED",
+    "INVALID_ITEMS",
+    "PART_FAILED",
+    "INVALID_OPTION"
+   ],
+   "codes": [
+    "BA-01",
+    "BA-02",
+    "BA-03",
+    "BA-04",
+    "BA-25",
+    "BA-24",
+    "BA-05",
+    "BA-06",
+    "BA-07",
+    "BA-08",
+    "BA-09",
+    "BA-10",
+    "BA-21",
+    "BA-11",
+    "BA-12",
+    "BA-13",
+    "BA-14",
+    "BA-22",
+    "BA-23",
+    "BA-16",
+    "BA-17",
+    "BA-18",
+    "BA-19",
+    "BA-20",
+    "BA-15"
+   ]
+  },
+  "radarChart": {
+   "labels": [
+    "CONTAINER_REQUIRED",
+    "ID_REQUIRED",
+    "UNSAFE_ID",
+    "DUPLICATE_ID",
+    "TITLE_REQUIRED",
+    "INVALID_BRANCHES",
+    "INVALID_SERIES",
+    "INVALID_HIGHLIGHT",
+    "PART_FAILED",
+    "INVALID_OPTION"
+   ],
+   "codes": [
+    "BA-01",
+    "BA-02",
+    "BA-03",
+    "BA-04",
+    "BA-05",
+    "BA-06",
+    "BA-07",
+    "BA-08",
+    "BA-09",
+    "BA-32",
+    "BA-10",
+    "BA-24",
+    "BA-25",
+    "BA-26",
+    "BA-27",
+    "BA-30",
+    "BA-31",
+    "BA-28",
+    "BA-29",
+    "BA-11",
+    "BA-12",
+    "BA-23",
+    "BA-13",
+    "BA-14",
+    "BA-15",
+    "BA-16",
+    "BA-18",
+    "BA-19",
+    "BA-20",
+    "BA-21",
+    "BA-22",
+    "BA-17"
    ]
   },
   "searchBox": {
@@ -874,6 +1444,51 @@
     "BA-34"
    ]
   },
+  "sizeWatcher": {
+   "labels": [
+    "TARGET_REQUIRED",
+    "CALLBACK_REQUIRED",
+    "INVALID_OPTION"
+   ],
+   "codes": [
+    "BA-01",
+    "BA-02",
+    "BA-03",
+    "BA-04",
+    "BA-05",
+    "BA-06",
+    "BA-07",
+    "BA-08",
+    "BA-09"
+   ]
+  },
+  "sparkline": {
+   "labels": [
+    "CONTAINER_REQUIRED",
+    "ID_REQUIRED",
+    "UNSAFE_ID",
+    "DUPLICATE_ID",
+    "INVALID_DATA",
+    "NAME_MISSING",
+    "INVALID_OPTION"
+   ],
+   "codes": [
+    "BA-01",
+    "BA-02",
+    "BA-03",
+    "BA-04",
+    "BA-05",
+    "BA-06",
+    "BA-07",
+    "BA-08",
+    "BA-09",
+    "BA-10",
+    "BA-11",
+    "BA-12",
+    "BA-13",
+    "BA-14"
+   ]
+  },
   "stepper": {
    "labels": [
     "CONTAINER_REQUIRED",
@@ -985,6 +1600,7 @@
     "BA-07",
     "BA-08",
     "BA-09",
+    "BA-43",
     "BA-10",
     "BA-11",
     "BA-12",
@@ -1013,6 +1629,14 @@
     "BA-35",
     "BA-42",
     "BA-36",
+    "BA-44",
+    "BA-45",
+    "BA-46",
+    "BA-47",
+    "BA-48",
+    "BA-49",
+    "BA-50",
+    "BA-51",
     "BA-37",
     "BA-38",
     "BA-39",
@@ -1314,6 +1938,36 @@
     "BA-61"
    ]
   },
+  "trendIndicator": {
+   "labels": [
+    "CONTAINER_REQUIRED",
+    "ID_REQUIRED",
+    "UNSAFE_ID",
+    "DUPLICATE_ID",
+    "INVALID_VALUE",
+    "INVALID_OPTION",
+    "OPTION_IGNORED"
+   ],
+   "codes": [
+    "BA-01",
+    "BA-02",
+    "BA-03",
+    "BA-04",
+    "BA-17",
+    "BA-05",
+    "BA-06",
+    "BA-07",
+    "BA-08",
+    "BA-09",
+    "BA-10",
+    "BA-11",
+    "BA-12",
+    "BA-13",
+    "BA-14",
+    "BA-15",
+    "BA-16"
+   ]
+  },
   "uploadFiles": {
    "labels": [
     "REQUIRED",
@@ -1360,6 +2014,7 @@
     "BA-19",
     "BA-20",
     "BA-21",
+    "BA-43",
     "BA-22",
     "BA-23",
     "BA-24",

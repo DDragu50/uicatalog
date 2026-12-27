@@ -49,14 +49,20 @@ const iconAreaApplies = values => values.type !== 'PASSWORD' && ( values.state ?
 
 export default
 {
-    // tooltipMode TOOLTIP loads the Tooltip module: its showcase styling is loaded too.
+    // panel help shortened to at most 4 lines (the README keeps the full text)
+    descriptions:
+    {
+        'labelPosition':'TOP: label above. LEFT: on the left, if the container is at least 36rem wide. INHERIT: as the surrounding Form or ContentGroup sets.',
+        'tooltipMode':'How icon buttons show their names: NONE, TITLE (the browser\'s tooltip, mouse only) or TOOLTIP (also on keyboard focus; needs tooltip.css).'
+    },
+    // tooltipMode TOOLTIP loads the Tooltip module: its stylesheet is loaded too.
     uses:[ 'tooltip' ],
     show:[ 'state', 'width', 'labelPosition', 'type', 'validation.numberType', 'validation.minValue', 'validation.maxValue', 'passwordToggle', 'withIcon', 'withButton', 'tooltipMode' ],
     toggles:{ 'validation.numberType':{ off:'REAL', on:'INTEGER' } },
     fields:
     [
-        { path:'withIcon', kind:'string', description:'A decorative icon inside the field, at its end (iconArea.staticIcon), chosen to suit the type, e.g. an envelope for EMAIL. It only shows what the field is for: it cannot be clicked and screen readers skip it.', appliesText:'Not PASSWORD, EDIT' },
-        { path:'withButton', kind:'string', description:'An action Button inside the field, at its end (actions option, one icon-only action; guidelines §10.2), e.g. "Search" for TEXT or "Reset to 1" for NUMBER. It can be clicked and reached with Tab, has its own name for screen readers, and pressing it is shown in the Output. With both ticked, only the Button is shown: it takes the place of the icon.', appliesText:'Not PASSWORD, EDIT' }
+        { path:'withIcon', kind:'string', description:'A decorative icon at the field\'s end, e.g. an envelope for EMAIL; it cannot be clicked. Not for PASSWORD.', appliesText:'Not PASSWORD, EDIT' },
+        { path:'withButton', kind:'string', description:'An icon Button at the field\'s end (e.g. Search); it takes the icon\'s place. Presses show in the Output. Not for PASSWORD.', appliesText:'Not PASSWORD, EDIT' }
     ],
     checkboxes:{ withIcon:'ON', withButton:'ON' },
     // labelPosition START is shown as LEFT in the Variants panel (the value sent stays START).

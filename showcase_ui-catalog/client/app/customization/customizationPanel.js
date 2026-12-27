@@ -8,13 +8,13 @@
 // Options that do not apply to the current choices stay visible but inactive (and are not sent); an inactive checkbox
 // shows unticked and gets its tick back when it applies again. The Render Button reports the values.
 
-import { renderButton } from '../../components/button/buttonIndex.js';
-import { renderCheckboxRadio } from '../../components/checkboxRadio/checkboxRadioIndex.js';
-import { renderContentGroup } from '../../components/contentGroup/contentGroupIndex.js';
-import { renderSelect } from '../../components/select/selectIndex.js';
-import { renderTextArea } from '../../components/textArea/textAreaIndex.js';
-import { renderTextInput } from '../../components/textInput/textInputIndex.js';
-import { renderToggle } from '../../components/toggle/toggleIndex.js';
+import { renderButton } from '../../components/common/button/buttonIndex.js';
+import { renderCheckboxRadio } from '../../components/common/checkboxRadio/checkboxRadioIndex.js';
+import { renderContentGroup } from '../../components/common/contentGroup/contentGroupIndex.js';
+import { renderSelect } from '../../components/common/select/selectIndex.js';
+import { renderTextArea } from '../../components/common/textArea/textAreaIndex.js';
+import { renderTextInput } from '../../components/common/textInput/textInputIndex.js';
+import { renderToggle } from '../../components/common/toggle/toggleIndex.js';
 import { APP_TEXTS } from '../appConfig.js';
 import { getAppError } from '../appErrors.js';
 import { NOT_SET, appliesTo, isChecked } from './customizationModel.js';
@@ -38,7 +38,7 @@ function buildHelp( field )
 // Renders the input of one option into its host with the given value and state; returns the input instance.
 function renderField( host, componentId, field, value, applies, onChange )
 {
-    const common = { id:fieldId(componentId,field.path), name:field.path, label:field.path, help:buildHelp(field), state:applies ? 'EDIT' : 'INACTIVE', labelPosition:'TOP' };
+    const common = { id:fieldId(componentId,field.path), name:field.path, label:field.label ?? field.path, help:buildHelp(field), state:applies ? 'EDIT' : 'INACTIVE', labelPosition:'TOP' };
     if ( field.checkboxValue !== undefined )
     {
         const option = { value:'on', label:field.valueLabels?.[field.checkboxValue] ?? APP_TEXTS.customize.checkboxOption.replace('{value}',String(field.checkboxValue)), selected:applies && isChecked(value) };
@@ -56,7 +56,7 @@ function renderField( host, componentId, field, value, applies, onChange )
     if ( field.kind === 'enum' )
     {
         // no "Default" entry when the default is one of the values, or is empty and the list has its own NONE
-        const notSet = field.allowed.map(String).includes(String(field.defaultValue)) || ( !String(field.defaultValue ?? '') && field.allowed.includes('NONE') ) ? [] : [ { value:NOT_SET, label:APP_TEXTS.customize.notSet.replace('{default}',field.defaultText || APP_TEXTS.customize.noDefault) } ];
+        const notSet = field.allowed.map(String).includes(String(field.defaultValue)) || ( !String(field.defaultValue ?? '') && field.allowed.includes('NONE') ) ? [] : [ { value:NOT_SET, label:field.notSetLabel ?? APP_TEXTS.customize.notSet.replace('{default}',field.defaultText || APP_TEXTS.customize.noDefault) } ];
         const options = [ ...notSet, ...field.allowed.map(allowed => ( { value:allowed, label:field.valueLabels?.[allowed] ?? allowed } )) ].map(option => ( { ...option, selected:option.value === value } ));
         return renderSelect(host,{ ...common, ...optional, options },onChange);
     }
@@ -94,23 +94,31 @@ export function renderCustomizationPanel( container, { componentId, componentNam
     // Returns the current values of all inputs, keyed by option path.
     const getValues = () => ( { ...values, ...Object.fromEntries(records.map(record => [ record.field.path, readValue(record) ])) } );
 
-    // Re-renders the inputs whose applicability changed (destroy and render again: the inputs have no state setter).
+    // The field as shown: with choicesWhen, only the values the other fields allow.
+    const shownField = ( record, current ) => ( record.field.choicesWhen ? { ...record.field, allowed:record.field.allowed.filter(value => record.field.choicesWhen(current).map(String).includes(String(value))) } : record.field );
+
+    // Re-renders the inputs whose applicability or allowed values changed (destroy and render again: the inputs have
+    // no state setter); a value no longer allowed is cleared.
     function refreshApplicability()
     {
         const current = getValues();
         records.forEach(record =>
         {
             const applies = appliesTo(model,record.field.path,current);
-            if ( applies === record.applies && record.instance ) { return; }
+            const field = shownField(record,current);
+            const allowedKey = field.allowed?.join('|') ?? '';
+            if ( applies === record.applies && allowedKey === record.allowedKey && record.instance ) { return; }
             record.value = readValue(record);
+            if ( record.field.choicesWhen && ![ undefined, null, '', NOT_SET ].includes(record.value) && !field.allowed.map(String).includes(String(record.value)) ) { record.value = NOT_SET; }
             record.instance?.destroy();
             record.applies = applies;
-            record.instance = renderField(record.host,componentId,record.field,record.value,applies,refreshApplicability);
+            record.allowedKey = allowedKey;
+            record.instance = renderField(record.host,componentId,field,record.value,applies,refreshApplicability);
         });
     }
 
-    records.forEach(record => { record.applies = appliesTo(model,record.field.path,values); });
-    records.forEach(record => { record.instance = renderField(record.host,componentId,record.field,record.value,record.applies,refreshApplicability); });
+    records.forEach(record => { record.applies = appliesTo(model,record.field.path,values); record.allowedKey = shownField(record,values).allowed?.join('|') ?? ''; });
+    records.forEach(record => { record.instance = renderField(record.host,componentId,shownField(record,values),record.value,record.applies,refreshApplicability); });
     const renderHost = container.querySelector('.app-customize-render');
     const button = renderButton(renderHost,{ id:`customize-${componentId}-render`, label:APP_TEXTS.customize.render, hierarchy:'PRIMARY', size:'LARGE', iconBefore:'', description:APP_TEXTS.customize.renderDescription.replace('{name}',componentName) },() => onRender(getValues()));
 

@@ -26,7 +26,12 @@ const ITEMS =
 
 export default
 {
-    // tooltipMode TOOLTIP loads the Tooltip module: its showcase styling is loaded too.
+    // panel help shortened to at most 4 lines (the README keeps the full text)
+    descriptions:
+    {
+        'tooltipMode':'How the bell shows its label: NONE, TITLE (the browser\'s tooltip, mouse only) or TOOLTIP (also on keyboard focus; needs tooltip.css).'
+    },
+    // tooltipMode TOOLTIP loads the Tooltip module: its stylesheet is loaded too.
     uses:[ 'tooltip' ],
     show:[ 'maxItems', 'markReadOnOpen', 'seeAllHref', 'icon', 'tooltipMode' ],
     choices:{ maxItems:ITEMS.map(( item, index ) => String(index + 1)) },
@@ -37,7 +42,7 @@ export default
     [
         { path:'icon', kind:'enum', defaultValue:'fa-solid fa-bell',
           allowed:[ 'fa-solid fa-bell', 'fa-regular fa-bell', 'fa-solid fa-envelope', 'fa-solid fa-inbox', 'fa-solid fa-bullhorn' ],
-          description:'The icon of the button that opens the panel (bell.icon). Choose one that says what the list holds: a bell for alerts and updates, an envelope for messages, an inbox for tasks or requests, a megaphone for announcements.' }
+          description:'The icon of the panel\'s button: a bell for alerts, an envelope for messages, an inbox for tasks, a megaphone for announcements.' }
     ],
     valueLabels:
     {

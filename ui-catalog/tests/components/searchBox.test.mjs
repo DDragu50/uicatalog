@@ -1,6 +1,6 @@
 // searchBox.test.mjs
 //
-// The "auto" cases of source/components-js/searchBox/searchBoxTESTS.md, by ID. Each case receives t (see
+// The "auto" cases of searchBoxTESTS.md (in the component's folder), by ID. Each case receives t (see
 // tools/component-tests.mjs). onSearch is the third render argument (a { $callback } value in args); onInput is set in
 // the configuration through callbacks.
 

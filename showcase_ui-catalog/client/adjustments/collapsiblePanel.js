@@ -17,7 +17,13 @@ const ACTIONS = [ { key:'edit', label:'Edit', icon:'fa-solid fa-pen' } ];
 
 export default
 {
-    // tooltipMode TOOLTIP loads the Tooltip module: its showcase styling is loaded too.
+    // panel help shortened to at most 4 lines (the README keeps the full text)
+    descriptions:
+    {
+        'variant':'DEFAULT: a card. COMPACT: a smaller card. INLINE: only a line below, for lists. PLAIN: no frame, for a panel inside a framed container.',
+        'tooltipMode':'How icon-only actions show their names: NONE, TITLE (the browser\'s tooltip, mouse only) or TOOLTIP (also on keyboard focus; needs tooltip.css).'
+    },
+    // tooltipMode TOOLTIP loads the Tooltip module: its stylesheet is loaded too.
     uses:[ 'tooltip' ],
     show:[ 'collapsible', 'state', 'status', 'variant', 'icon', 'addButton', 'addChips', 'showSummary', 'bordered', 'cornerRadius', 'tooltipMode' ],
     choices:{ icon:[ 'NONE', 'fa-solid fa-user', 'fa-solid fa-id-card', 'fa-solid fa-gear' ] },
@@ -25,7 +31,7 @@ export default
     [
         { path:'addButton', kind:'string', description:'Adds an "Edit" Button at the end of the header (actions option; guidelines §10.2). Pressing it is reported as onAction in the Output and does not open or close the panel.' },
         { path:'addChips', kind:'string', description:'Adds two Chips after the title, "Draft" and "3" (chips option), e.g. a state and a count.' },
-        { path:'showSummary', kind:'string', description:'Adds a short summary line under the header ("Customer since 2019 · 42 orders · last order 12 Oct"), written by the application through summaryRenderer. Normally it shows only while the panel is closed; here it stays visible when open too (showSummaryWhenExpanded), so you can see it in both states.' }
+        { path:'showSummary', kind:'string', description:'Adds a summary line under the header (summaryRenderer). Shown here when open too; normally only when closed.' }
     ],
     checkboxes:{ addButton:'ON', addChips:'ON', showSummary:'ON' },
     // README "DEFAULT, COMPACT" means the variant (status has a DEFAULT value too)

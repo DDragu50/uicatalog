@@ -1,6 +1,6 @@
 // textInput.test.mjs
 //
-// The "auto" cases of source/components-js/textInput/textInputTESTS.md, by ID. Each case receives t (see
+// The "auto" cases of textInputTESTS.md (in the component's folder), by ID. Each case receives t (see
 // tools/component-tests.mjs): t.render(config, { callbacks, args, stylesheets }), t.call(member, …), t.calls(name),
 // t.messages(), t.page (Playwright), t.assert, t.equal. onValueChange and onValidation are render arguments, so they
 // are passed as { $callback } values in args.
@@ -206,8 +206,8 @@ export const cases =
         // Internal fallback: no public way leads to an unknown label, so the error function itself is asked.
         const error = await t.page.evaluate(async () =>
         {
-            const { getTextInputError } = await import('/source/components-js/textInput/textInputErrors.js');
-            const { mergeTextInputConfig } = await import('/source/components-js/textInput/textInputConfig.js');
+            const { getTextInputError } = await import(componentUrl('textInput','textInputErrors.js'));
+            const { mergeTextInputConfig } = await import(componentUrl('textInput','textInputConfig.js'));
             return getTextInputError('NOT_A_LABEL',mergeTextInputConfig({ id:'x' }));
         });
         t.equal([ error.errorLabel, error.message, error.visibility ],[ 'UNIDENTIFIED', 'An unidentified error occurred.', 'dismissible' ],'fallback');

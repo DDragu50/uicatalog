@@ -1,6 +1,6 @@
 // badge.test.mjs
 //
-// The "auto" cases of source/components-js/badge/badgeTESTS.md, by ID. Each case receives t (see
+// The "auto" cases of badgeTESTS.md (in the component's folder), by ID. Each case receives t (see
 // tools/component-tests.mjs). onClick is the third render argument, passed as a { $callback } value in args, or set in
 // the configuration through callbacks.
 

@@ -12,9 +12,10 @@ import { startRouter } from './appRouter.js';
 
 const EMPTY_CATALOG = { groups:[], components:[], keywords:[] };
 
-// Writes the footer (copyright icon, year, author linked to LinkedIn, and the licence link) into the page footer; creates the footer after
+// Writes the footer (copyright icon, year, author linked to LinkedIn, the licence link, and the library version when the catalog
+// has one) into the page footer; creates the footer after
 // the working area when index.html has none (e.g. an older copy of index.html).
-function renderFooter( found )
+function renderFooter( found, version )
 {
     let host = found;
     if ( !host )
@@ -27,9 +28,11 @@ function renderFooter( found )
     }
     const texts = APP_TEXTS.footer;
     host.innerHTML = '<p class="app-footer-text"><i class="fa-regular fa-copyright" role="img"></i><span><span></span> <a class="app-footer-link app-footer-author" target="_blank" rel="noopener"></a></span><span aria-hidden="true">·</span>'
-        + '<a class="app-footer-link app-footer-license" target="_blank" rel="noopener"></a></p>';
+        + '<a class="app-footer-link app-footer-license" target="_blank" rel="noopener"></a>'
+        + ( version ? '<span aria-hidden="true">·</span><span class="app-footer-version"></span>' : '' ) + '</p>';
+    if ( version ) { host.querySelector('.app-footer-version').textContent = texts.version.replace('{version}',version); }
     host.querySelector('i').setAttribute('aria-label',texts.iconLabel);
-    host.querySelector('span span').textContent = texts.year;
+    host.querySelector('i + span > span').textContent = texts.year;
     const author = host.querySelector('.app-footer-author');
     author.href = APP_CONFIG.author.href;
     author.title = texts.authorDescription;
@@ -50,7 +53,7 @@ async function startApp()
     const shell = renderAppShell(document.querySelector('#app-header-host'),document.querySelector('#app-side-host'),catalog);
     if ( !shell ) { return; }
     if ( catalog === EMPTY_CATALOG ) { shell.header.showAnnouncement({ type:'DANGER', text:getAppError('CATALOG_UNAVAILABLE').message }); }
-    renderFooter(document.querySelector('#app-footer'));
+    renderFooter(document.querySelector('#app-footer'),catalog.version ?? '');
     startRouter(pageHost,shell,catalog);
 }
 

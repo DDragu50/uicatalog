@@ -21,12 +21,14 @@ async function loadAdjustment( component )
 }
 
 // Returns the component and all components it uses (directly or through others), plus extra ones, for the stylesheets.
+// Services have no stylesheet, so they are left out.
 function collectStylesheets( componentId, catalog, extra )
 {
     const result = new Set();
-    const visit = id => { if ( result.has(id) ) { return; } result.add(id); ( catalog.components.find(entry => entry.id === id)?.dependencies ?? [] ).forEach(visit); };
+    const entryOf = id => catalog.components.find(entry => entry.id === id);
+    const visit = id => { if ( result.has(id) ) { return; } result.add(id); ( entryOf(id)?.dependencies ?? [] ).forEach(visit); };
     [ componentId, ...extra ].forEach(visit);
-    return [ ...result ];
+    return [ ...result ].filter(id => entryOf(id)?.kind !== 'service');
 }
 
 // Loads everything the component page and the Customize page need;
@@ -34,7 +36,7 @@ function collectStylesheets( componentId, catalog, extra )
 // states: the "States" section, see customizationModel.js, or null).
 export async function loadCustomization( component, catalog )
 {
-    const [ readme, { found, adjustment } ] = await Promise.all([ loadContent(`components/${component.id}/${component.id}README.md`), loadAdjustment(component) ]);
+    const [ readme, { found, adjustment } ] = await Promise.all([ loadContent(`${component.path}/${component.id}README.md`), loadAdjustment(component) ]);
     const model = createCustomizationModel(readConfigurationTable(readme ?? ''),adjustment,readRenderCallbacks(readme));
     const stored = readCustomization(component.id) ?? {};
     const values = { ...model.startValues, ...Object.fromEntries(Object.entries(stored).filter(( [ path ] ) => Object.hasOwn(model.startValues,path))) };

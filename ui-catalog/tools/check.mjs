@@ -1,24 +1,27 @@
 // check.mjs
 //
-// STATIC CHECKS (decision 193, step 1). No browser, a few seconds. Usage: node tools/check.mjs [component …]
+// STATIC CHECKS. No browser, a few seconds. Usage: node tools/check.mjs [component …]
+// For the whole library (tools/structure.mjs, guidelines §19): groups and group.json, unique names and CSS prefixes, the
+// file set of each kind, imports through xIndex.js with the allowed paths and layers, no circles.
 // Per component:
-//   files       the eight files exist (xIndex, xConfig, xComponent, xHTML, xErrors, x.css, xREADME.md, xTESTS.md; xEvents
-//               optional); the README Files table lists every code and document file of the folder (.js, .css, .md);
-//               other components are imported only through their xIndex.js; no console calls outside xErrors.js
+//   files       the README Files table lists every code and document file of the folder (.js, .css, .md); no console
+//               calls outside xErrors.js
 //   labels      every catalog label is used in the code; every label the code reports is in the catalog;
 //               README Errors tables and catalog list the same labels with the same severity
 //   tokens      every token used by the stylesheet exists in design-system.css and is listed in the Styling contract
+//   values      the stylesheet writes no raw design values: no lengths (px, rem, em, vh, vw…) except 0, 100vh and 100vw;
+//               no z-index numbers, durations or colour literals; no primitive colours (--c-<hue>-<n>; the chart slots --c-chart-<n> are roles); @media and
+//               @container conditions use only the breakpoints of design-system.css (30rem, 36rem, 48rem)
 //   README      tables have the same number of cells per row; Business analysis lines start with an allowed actor and
 //               verb and carry a code (<!-- BA-07 -->), codes are unique
 //   permanence  labels and codes published by an earlier release still exist (tests/published.json)
-//   gallery     the component has an entry in gallery/variants.js
 // Exit code 1 when there are findings.
 
 import { readdirSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 import { join } from 'node:path';
-import { galleryEntries } from './gallery-check.mjs';
-import { COMPONENTS, listComponents, readComponentFile, readmeSection, readTables, readCatalog, readReadmeErrors, readBusinessAnalysis, readDesignTokens, readRegistry, printFindings } from './lib.mjs';
+import { findStructureIssues } from './structure.mjs';
+import { componentDir, listComponents, readComponentFile, readmeSection, readTables, readCatalog, readReadmeErrors, readBusinessAnalysis, readDesignTokens, readRegistry, printFindings } from './lib.mjs';
 
 const VERBS =
 {
@@ -27,28 +30,23 @@ const VERBS =
     App:'provides performs stores sends opens adds changes marks disables forbids decides',
     Consumer:'chooses provides enables disables adds'
 };
-const REQUIRED = [ 'Index.js', 'Config.js', 'Component.js', 'HTML.js', 'Errors.js', '.css', 'README.md', 'TESTS.md' ];
 
 // Returns the JavaScript of a component except its error catalog.
 function codeOf( name )
 {
-    return readdirSync(join(COMPONENTS,name)).filter(file => file.endsWith('.js') && !file.endsWith('Errors.js')).map(file => readComponentFile(name,file.slice(name.length))).join('\n');
+    return readdirSync(componentDir(name)).filter(file => file.endsWith('.js') && !file.endsWith('Errors.js')).map(file => readComponentFile(name,file.slice(name.length))).join('\n');
 }
 
-// File roles: required files, the README Files table, imports through entry points, console calls.
+// File roles: the README Files table, console calls (the file set and imports: structure.mjs).
 function checkFiles( name, readme = '' )
 {
-    const findings = REQUIRED.filter(suffix => !readComponentFile(name,suffix)).map(suffix => `missing file ${name}${suffix}`);
+    const findings = [];
     const listed = new Set([ ...readmeSection(readme,'Files').matchAll(/^\|\s*`([^`]+)`/gm) ].map(match => match[1]));
-    readdirSync(join(COMPONENTS,name)).filter(file => /\.(js|css|md)$/.test(file) && file !== `${name}README.md` && !listed.has(file))
+    readdirSync(componentDir(name)).filter(file => /\.(js|css|md)$/.test(file) && file !== `${name}README.md` && !listed.has(file))
         .forEach(file => findings.push(`${file} is not listed in the README Files table`));
-    for ( const file of readdirSync(join(COMPONENTS,name)).filter(file => file.endsWith('.js')) )
+    for ( const file of readdirSync(componentDir(name)).filter(file => file.endsWith('.js')) )
     {
         const text = readComponentFile(name,file.slice(name.length));
-        for ( const match of text.matchAll(/(?:from\s*|import\s*\(\s*)'\.\.\/(\w+)\/(\w+)\.js'/g) )
-        {
-            if ( match[2] !== `${match[1]}Index` ) { findings.push(`${file} imports ${match[1]}/${match[2]}.js; use ${match[1]}Index.js`); }
-        }
         if ( !file.endsWith('Errors.js') && /console\.(log|warn|error|info)\(/.test(text) ) { findings.push(`${file} writes to the console directly; report through the error catalog`); }
     }
     return findings;
@@ -61,7 +59,9 @@ function checkLabels( name, readme )
     const catalog = readCatalog(name);
     const code = `${codeOf(name)}\n${readComponentFile(name,'Errors.js').split('\n').filter(line => !/errorLabel\s*:/.test(line)).join('\n')}`;
     const known = new Set(catalog.map(entry => entry.label));
-    catalog.filter(entry => !code.includes(`'${entry.label}'`) && !new RegExp(`\\.${entry.label}\\b`).test(code)).forEach(entry => findings.push(`label ${entry.label} is in the catalog but not used by the code`));
+    // A retired label stays in the catalog and the README but is no longer reported.
+    catalog.filter(entry => !entry.retired && !code.includes(`'${entry.label}'`) && !new RegExp(`\\.${entry.label}\\b`).test(code)).forEach(entry => findings.push(`label ${entry.label} is in the catalog but not used by the code`));
+    catalog.filter(entry => entry.retired && ( code.includes(`'${entry.label}'`) || new RegExp(`\\.${entry.label}\\b`).test(code) )).forEach(entry => findings.push(`label ${entry.label} is retired but still used by the code`));
     const reported = new Set([ ...code.matchAll(/report\w*\(\s*'([A-Z][A-Z0-9_]+)'/g), ...code.matchAll(/errorLabel\s*:\s*'([A-Z][A-Z0-9_]+)'/g) ].map(match => match[1]));
     [ ...reported ].filter(label => !known.has(label)).forEach(label => findings.push(`label ${label} is used by the code but not in the catalog`));
     const documented = readReadmeErrors(readme);
@@ -90,6 +90,32 @@ function checkTokens( name, readme, tokens )
         ...[ ...used ].filter(token => !listed.has(token)).map(token => `token ${token} is used by the stylesheet but not in the Styling contract`),
         ...[ ...listed ].filter(token => !used.has(token)).map(token => `token ${token} is in the Styling contract but not used by the stylesheet`)
     ];
+}
+
+const BREAKPOINTS = new Set([ '30rem', '36rem', '48rem' ]);
+
+// Raw design values in a component stylesheet (design-system.css: roles and scales instead).
+function checkValues( name )
+{
+    const findings = [];
+    const css = readComponentFile(name,'.css').replace(/\/\*[\s\S]*?\*\//g,'');
+    for ( const match of css.matchAll(/@(?:media|container)[^{]*\{/g) )
+    {
+        for ( const width of match[0].matchAll(/(\d*\.?\d+)(px|rem|em)/g) ) { if ( !BREAKPOINTS.has(width[0]) ) { findings.push(`breakpoint ${width[0]} is not one of ${[ ...BREAKPOINTS ].join(', ')}`); } }
+    }
+    const rules = css.replace(/@(?:media|container)[^{]*\{/g,'{');
+    const raw = new Set();
+    for ( const match of rules.matchAll(/(?<![\w.#-])(-?\d*\.?\d+)(px|rem|em|ex|ch|vh|vw|vmin|vmax|pt|cm|mm|in)\b/g) )
+    {
+        if ( Number(match[1]) === 0 || [ '100vh', '100vw' ].includes(match[0]) ) { continue; }
+        raw.add(match[0]);
+    }
+    raw.forEach(value => findings.push(`raw value ${value}: use a role or a scale step of design-system.css`));
+    if ( /z-index\s*:\s*-?\d/.test(rules) ) { findings.push('z-index with a number: use a layering role (--z-…)'); }
+    for ( const match of rules.matchAll(/(?<![\w.-])(\d*\.?\d+)(ms|s)\b/g) ) { findings.push(`raw duration ${match[0]}: use a motion token`); }
+    if ( /#[0-9a-fA-F]{3,8}\b|\b(?:rgba?|hsla?|oklch|lab)\(/.test(rules) ) { findings.push('colour literal: use a colour role (--c-…)'); }
+    for ( const match of new Set([ ...rules.matchAll(/var\((--c-(?!chart-|support-)[a-z]+-\d+)\)/g) ].map(item => item[1])) ) { findings.push(`primitive colour ${match}: use a colour role`); }
+    return findings;
 }
 
 // Returns whether an "Applies when" cell follows the fixed form (guidelines, Configuration table): "Always", or terms
@@ -139,11 +165,13 @@ function checkPermanence( name, readme, registry )
 // Runs every check on the given components and returns the number of findings.
 export function runChecks( names = listComponents() )
 {
-    const tokens = readDesignTokens(), registry = readRegistry(), gallery = galleryEntries(), findings = {};
+    const tokens = readDesignTokens(), registry = readRegistry(), findings = {}, structure = findStructureIssues();
+    // Findings of groups and of the whole library are shown first, also when only some components are checked.
+    Object.entries(structure.findings).filter(( [ key ] ) => !structure.components.some(component => component.name === key)).forEach(( [ key, list ] ) => { findings[key] = list; });
     for ( const name of names )
     {
         const readme = readComponentFile(name,'README.md');
-        findings[name] = [ ...checkFiles(name,readme), ...checkLabels(name,readme), ...checkTokens(name,readme,tokens), ...checkReadme(readme), ...checkPermanence(name,readme,registry), ...( gallery.has(name) ? [] : [ 'no entry in gallery/variants.js (guidelines §14)' ] ) ];
+        findings[name] = [ ...( structure.findings[name] ?? [] ), ...checkFiles(name,readme), ...checkLabels(name,readme), ...checkTokens(name,readme,tokens), ...checkValues(name), ...checkReadme(readme), ...checkPermanence(name,readme,registry) ];
     }
     return { total:printFindings(`Static checks (${names.length} components)`,findings), findings };
 }

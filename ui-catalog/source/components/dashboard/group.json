@@ -1,0 +1,5 @@
+{
+  "label": "Dashboard components",
+  "description": "Charts, their parts and dashboard cards.",
+  "uses": [ "common", "services" ]
+}

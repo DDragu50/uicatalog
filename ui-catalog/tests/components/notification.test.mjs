@@ -1,6 +1,6 @@
 // notification.test.mjs
 //
-// The "auto" cases of source/components-js/notification/notificationTESTS.md, by ID. Each case receives t (see
+// The "auto" cases of notificationTESTS.md (in the component's folder), by ID. Each case receives t (see
 // tools/component-tests.mjs). onClick is the third render argument, passed as a { $callback } value in args.
 
 const ID = 'bell';
@@ -152,8 +152,10 @@ export const cases =
         await t.call('destroy');
         await t.render({ ...BELL, tooltipMode:'TOOLTIP' },RECORD);
         await t.page.hover(ROOT);
-        await t.wait(900);
-        const shown = await t.page.$$eval('.ui-tooltip',tips => tips.filter(tip => getComputedStyle(tip).visibility !== 'hidden' && !tip.hidden).map(tip => tip.textContent.trim()));
+        // The Tooltip module loads on demand: wait for the tooltip itself (up to 5 s), not for a fixed time.
+        const visible = () => [ ...document.querySelectorAll('.ui-tooltip') ].filter(tip => getComputedStyle(tip).visibility !== 'hidden' && !tip.hidden).map(tip => tip.textContent.trim());
+        await t.page.waitForFunction(() => [ ...document.querySelectorAll('.ui-tooltip') ].some(tip => getComputedStyle(tip).visibility !== 'hidden' && !tip.hidden && tip.textContent.trim().startsWith('Notifications')),null,{ timeout:5000 }).catch(() => {});
+        const shown = await t.page.evaluate(visible);
         t.assert(shown.some(text => text.startsWith('Notifications')),`TOOLTIP shows the label (${JSON.stringify(shown)})`);
     },
     'T-13':async t =>

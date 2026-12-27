@@ -1,6 +1,6 @@
 // button.test.mjs
 //
-// The "auto" cases of source/components-js/button/buttonTESTS.md, by ID. Each case receives t (see
+// The "auto" cases of buttonTESTS.md (in the component's folder), by ID. Each case receives t (see
 // tools/component-tests.mjs): t.render(config, { callbacks, stylesheets }), t.call(member, …), t.calls(name),
 // t.messages(), t.page (Playwright), t.assert, t.equal.
 

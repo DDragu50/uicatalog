@@ -1,6 +1,6 @@
 // stepper.test.mjs
 //
-// The "auto" cases of source/components-js/stepper/stepperTESTS.md, by ID. Each case receives t (see
+// The "auto" cases of stepperTESTS.md (in the component's folder), by ID. Each case receives t (see
 // tools/component-tests.mjs). Stepper's configuration holds functions (canLeave, callbacks, content), so the cases render
 // it with mount(): the configuration is JavaScript source evaluated in the page, with record(name) in scope (a callback
 // recorded like the harness does; it returns window.answers[name](...) when a case sets one). The instance is
@@ -21,9 +21,9 @@ async function mount( t, source, setup = '' )
 {
     return t.page.evaluate(async ( [ code, id, prepare ] ) =>
     {
-        [ 'stepper', 'button', 'loader', 'tooltip' ].forEach(sheet => { const href = `/source/components-js/${sheet}/${sheet}.css`; if ( !document.querySelector(`link[href="${href}"]`) ) { document.head.appendChild(Object.assign(document.createElement('link'),{ rel:'stylesheet', href })); } });
+        [ 'stepper', 'button', 'loader', 'tooltip' ].forEach(sheet => { const href = componentUrl(sheet,`${sheet}.css`); if ( !document.querySelector(`link[href="${href}"]`) ) { document.head.appendChild(Object.assign(document.createElement('link'),{ rel:'stylesheet', href })); } });
         await Promise.all([ ...document.querySelectorAll('link[rel="stylesheet"]') ].map(link => ( link.sheet ? null : new Promise(resolve => { link.onload = resolve; link.onerror = resolve; }) )));
-        const { renderStepper } = await import('/source/components-js/stepper/stepperIndex.js');
+        const { renderStepper } = await import(componentUrl('stepper','stepperIndex.js'));
         const plain = value => JSON.parse(JSON.stringify(value ?? null));
         const record = name => ( ...args ) => { window.harness.calls.push({ name, args:args.map(arg => ( arg && typeof arg.destroy === 'function' ? `instance(${id})` : plain(arg) )) }); return window.answers?.[name]?.(...args); };
         new Function(prepare)();

@@ -9,7 +9,7 @@
 // Hidden: target (the sample button), targets (a group of elements; see the README), onlyWhenTruncated (the sample text
 // is never cut off), hideDelayMs and disabled.
 
-import { renderButton } from '../components/button/buttonIndex.js';
+import { renderButton } from '../components/common/button/buttonIndex.js';
 
 export default
 {

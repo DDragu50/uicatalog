@@ -1,6 +1,6 @@
 // calendar.test.mjs
 //
-// The "auto" cases of source/components-js/calendar/calendarTESTS.md, by ID. Each case receives t (see
+// The "auto" cases of calendarTESTS.md (in the component's folder), by ID. Each case receives t (see
 // tools/component-tests.mjs). onValueChange and onValidation are the third and fourth render arguments ({ $callback }
 // values in args). Every case fixes "today" with referenceTime (Wednesday 12 August 2026, 10:00).
 
@@ -244,11 +244,29 @@ export const cases =
         const shown = await t.page.$$eval('.ui-tooltip',tips => tips.filter(tip => getComputedStyle(tip).visibility !== 'hidden' && !tip.hidden).map(tip => tip.textContent.trim()));
         t.assert(shown.includes('26 Aug 26'),`a Tooltip with the exact date (${JSON.stringify(shown)})`);
     },
+    'T-27':async t =>
+    {
+        await t.page.evaluate(async () => ( await import(componentUrl('dateFormat','dateFormatIndex.js')) ).setDateDefaults({ format:'US' }));
+        const shown = {};
+        for ( const [ key, config ] of Object.entries({ PAGE:{}, OWN:{ dateFormat:'EU' } }) )
+        {
+            t.assert(await t.render({ ...BASE, ...config },DEPENDS),`rendered ${key}`);
+            shown[key] = await segments(t);
+            await t.call('destroy');
+        }
+        t.equal(shown,{ PAGE:'mm/dd/yyyy', OWN:'dd.mm.yyyy' },'the page-wide format unless the option is given');
+        const texts = await t.page.evaluate(async () =>
+        {
+            const { formatCalendarValue } = await import(componentUrl('calendar','calendarIndex.js'));
+            return [ formatCalendarValue('2026-08-12'), formatCalendarValue('2026-08-12',{ dateFormat:'EU' }) ];
+        });
+        t.equal(texts,[ 'Aug 12, 26', '12 Aug 26' ],'formatCalendarValue follows it too');
+    },
     'T-20':async t =>
     {
         const texts = await t.page.evaluate(async () =>
         {
-            const { formatCalendarValue } = await import('/source/components-js/calendar/calendarIndex.js');
+            const { formatCalendarValue } = await import(componentUrl('calendar','calendarIndex.js'));
             return [
                 formatCalendarValue('2026-08-12'),
                 formatCalendarValue('2026-08-12',{ displayFormat:'LONG' }),
@@ -325,7 +343,7 @@ export const cases =
     {
         const result = await t.page.evaluate(async () =>
         {
-            const [ { getCalendarError }, { mergeCalendarConfig } ] = await Promise.all([ import('/source/components-js/calendar/calendarErrors.js'), import('/source/components-js/calendar/calendarConfig.js') ]);
+            const [ { getCalendarError }, { mergeCalendarConfig } ] = await Promise.all([ import(componentUrl('calendar','calendarErrors.js')), import(componentUrl('calendar','calendarConfig.js')) ]);
             return getCalendarError('NOT_A_LABEL',mergeCalendarConfig({ id:'x', label:'X' }));
         });
         t.equal([ result.errorLabel, result.message, result.visibility ],[ 'UNIDENTIFIED', 'An unidentified error occurred.', 'dismissible' ],'fallback');

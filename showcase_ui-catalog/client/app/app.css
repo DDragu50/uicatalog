@@ -3,8 +3,8 @@
 
    Text: only typography roles (--font-/--fs-/--fw-/--lh-<role>, see "TEXT ROLES" in design-system.css); running text
    inherits the body role and gets no size of its own here.
-   Uses only tokens from local-styling/design-system.css and the cascade layers declared there
-   (layout, and base for the few app-only element rules); it never redeclares the layer list. Loaded after local-styling/app-shell.css
+   Uses only tokens from the library's design-system.css (components/design-system.css) and the cascade layers declared there
+   (layout, and base for the few app-only element rules); it never redeclares the layer list. Loaded after components/app-shell.css
    (reset and text styles of bare elements) and the component stylesheets. App classes use the
    prefix "app-"; "ui-" belongs to the components. Component internals are never styled here:
    the only component class used is .ui-side-nav-rail, to size the side area around the rail, plus
@@ -26,7 +26,7 @@
        </div>
      </main>
    </div>
-   <footer id="app-footer" class="app-footer"> p.app-footer-text: copyright icon + year and author (LinkedIn link) + MIT licence link </footer>
+   <footer id="app-footer" class="app-footer"> p.app-footer-text: copyright icon + year and author (LinkedIn link) + MIT licence link + library version </footer>
    The body is a column (header, working area, footer): the working area grows, so the footer is at the bottom of the
    screen when the content is short and after the content otherwise; the menu and right-column lines reach its top line.
 
@@ -38,8 +38,9 @@
    Component page (componentPage.js), wide screens: a third column, the Customize section, starts at the
    header's bottom line like the menu (menu: right border only; Customize: left border only):
    <div class="app-component">
-     <div class="app-component-main"> h1, .app-component-keywords (Chips, not clickable), .app-lead,
-       .app-facts (uses, used by), .app-definition (README summary),
+     <div class="app-component-main"> div.app-page-title > h1 (sticky under the app header on wide screens), .app-component-keywords (Chips, not clickable), .app-lead,
+       .app-facts (services, uses, used by), .app-definition (README summary); on a service page then .app-service-flow
+       (Input → service → Output) and, in the README summary, .app-service-api (one .app-api-card per function, constants),
        .app-component-section × 2–3: live example (.app-preview.app-live-preview > iframe.app-preview-frame, .app-output-host),
        states (when the adjustment file has states: p, .app-preview.app-states-preview > iframe),
        README summary (section.app-readme-summary: .app-readme-part × 3 = h2 + .app-markdown ("When to use", "Key features", "Dependencies"),
@@ -51,8 +52,9 @@
    </div>
    README page (documentPage.js), same columns as the component page:
    <div class="app-columns app-document">
-     <div class="app-columns-main"> header.app-document-header (.app-document-title: h1 file name, visually hidden + p.app-md-source path;
-       .app-document-actions: Return to the component, Download .md / .pdf) + .app-markdown.app-document-content </div>
+     <div class="app-columns-main"> div.app-page-title.app-document-titlebar (h1: the component name or the guide's title,
+       Return to the component / to the home page; sticky under the app header on wide screens) + header.app-document-header
+       (.app-document-title: p.app-md-source path; .app-document-actions: Download .md / .pdf) + .app-markdown.app-document-content </div>
      <aside class="app-columns-side app-document-contents"> nav.app-toc (every heading, nested ul.app-toc-parts) </aside>
    </div>
    Printing it (Download .pdf) shows only the content.
@@ -60,9 +62,8 @@
    title, tagline, repositories), .app-home-columns: .app-markdown.app-home-concepts (Core concepts) |
    section.app-home-faqs (h2 "FAQs", .app-home-faq-host → Accordion: per question div.app-home-faq-answer (Markdown), a CopyArea with a prompt for AI tools when the FAQ has one, and a Button
    opening the guide's .md file).
-   Search page (searchPage.js): .app-search > h1, section.app-search-section × 2: 1. h2, SearchBox, keyword chips,
-   summary, results Table; 2. h2, .app-panel-list of compact group panels > .app-component-list (name + definition,
-   .app-component-keywords Chips).
+   Search page (searchPage.js): .app-search > h1, section.app-search-section: h2, SearchBox, .app-search-criteria (group, keyword and dependency chips),
+   summary, results Table.
    The component README and the guidelines start with their source line .app-md-source (path + ".md Reader" Button).
    Customize page: .app-customize-page > .app-customize-host. Search page: .app-search.
    The customization panel re-points --fs-control, --fs-label and --control-height (token contract, cssREADME.md)
@@ -78,8 +79,8 @@
    ========================================================================== */
 
 /* === BASE ====================================================================
-   Reset and bare-element typography (body, h1–h6, p, code, links) are in local-styling/app-shell.css; the
-   family and weight of each element are the typography roles in local-styling/design-system.css
+   Reset and bare-element typography (body, h1–h6, p, code, links) are in components/app-shell.css; the
+   family and weight of each element are the typography roles in components/design-system.css
    (--font-body / --fw-body, --font-h1…h6 / --fw-h1…h6, --font-p / --fw-p, --font-code).
    Only what is particular to this app stays here.
    ============================================================================ */
@@ -117,16 +118,6 @@
 
     /* --- Toolbar (e.g. Expand all / Collapse all) --------------------------- */
     .app-toolbar { display:flex; flex-wrap:wrap; justify-content:flex-end; gap:var(--gap-toolbar); }
-
-    /* --- Stacked CollapsiblePanels (Search page groups) ----------------------- */
-    .app-panel-list { display:flex; flex-direction:column; gap:var(--gap-toolbar); margin:0; padding:0; list-style:none; }
-
-    /* --- Component lists (Search page, inside the group panels) -------------- */
-    .app-component-list { display:flex; flex-direction:column; gap:var(--gap-section); margin:0; padding:0; list-style:none; }   /* 32px between components, as before the README line */
-    /* Search page, "All components": name (link) and definition in the same size and colour, keyword Chips below */
-    .app-component-list-item { display:flex; flex-direction:column; gap:var(--gap-inline-items); }
-    .app-component-list-text { display:flex; flex-direction:column; gap:var(--gap-tight); color:var(--c-text); }   /* name, definition below; running text: the body role (inherited) */
-    .app-component-list-link, .app-component-list-summary { color:inherit; font-size:inherit; }
 
     /* --- Uses / used by (component page) ------------------------------------ */
     .app-facts { display:flex; flex-direction:column; gap:var(--gap-inline-items); margin:0; padding:0; 
@@ -181,6 +172,47 @@
     /* --- Component page ------------------------------------------------------ */
     /* Page with a right column (component page: Variants; document page: Contents), same width; the columns reach the footer. */
     .app-component, .app-columns { --app-customize-width:var(--size-md-3); flex:1 0 auto; display:grid; grid-template-columns:minmax(0,1fr) var(--app-customize-width); gap:var(--gap-section); }
+    .app-service { grid-template-columns:minmax(0,1fr); }   /* a service page has no Variants column: the whole width */
+    /* Service page: Input (blue edge) → service → Output (green edge), in the flow strip (A) and in each function card (B) */
+    .app-service-flow { display:grid; grid-template-columns:minmax(0,1fr) auto minmax(0,max-content) auto minmax(0,1fr); align-items:stretch; gap:var(--gap-inline-items); margin-block-end:var(--gap-block); }
+    .app-io { display:flex; flex-direction:column; gap:var(--gap-tight); min-inline-size:0; padding:var(--gap-inline-items) var(--gap-toolbar); border:var(--border-thin) solid var(--c-border); }
+    .app-io-input { border-inline-start:var(--border-heavy) solid var(--c-info); }
+    .app-io-output { border-inline-start:var(--border-heavy) solid var(--c-success); }
+    .app-io-service { justify-content:center; background:var(--c-surface-alt); border-radius:var(--radius-panel); }
+    .app-io-label { margin:0; font-size:var(--fs-label); color:var(--c-muted); }
+    .app-io-name { margin:0; font-size:var(--fs-block-title); }
+    .app-io-text { margin:0; font-size:var(--fs-caption); overflow-wrap:anywhere; }
+    .app-io-code { margin:0; font-family:var(--font-code); font-size:var(--fs-caption); white-space:pre-wrap; overflow-wrap:anywhere; }
+    .app-io-arrow { display:flex; align-items:center; justify-content:center; color:var(--c-muted); }
+    /* ChartColors page: one row per source colour, its four steps as swatches with token name and value */
+    .app-chart-steps-group { margin:var(--gap-inline-items) 0 0; font-size:var(--fs-label); }
+    .app-chart-steps-list, .app-chart-steps-swatches { margin:0; padding:0; list-style:none; }
+    .app-chart-steps-list { display:flex; flex-direction:column; gap:var(--gap-toolbar); }
+    .app-chart-steps-row { display:flex; flex-direction:column; gap:var(--gap-tight); }
+    .app-chart-steps-source { font-size:var(--fs-caption); }
+    .app-chart-steps-swatches { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:var(--gap-inline-items); }   /* the source, then its four steps */
+    .app-chart-steps-swatches li { display:grid; grid-template-columns:auto minmax(0,1fr); column-gap:var(--gap-inline-items); align-items:center; font-size:var(--fs-caption); }
+    .app-chart-steps-swatches code, .app-chart-value { grid-column:2; font-family:var(--font-code); overflow-wrap:anywhere; }
+    .app-chart-value { color:var(--c-muted); }
+    .app-chart-source { padding-inline-end:var(--gap-inline-items); border-inline-end:var(--border-thin) solid var(--c-border); }   /* the source colour, before its steps */
+    .app-chart-note { grid-column:2; font-size:var(--fs-label); color:var(--c-muted); }
+    .app-chart-mix { grid-template-columns:repeat(6,minmax(0,1fr)); }   /* six colours of a mix; token names without --c-chart- */
+    .app-chart-levels { grid-template-columns:repeat(5,minmax(0,1fr)); }   /* the five levels of a status scale */
+    .app-chart-safety { margin:0; font-size:var(--fs-caption); color:var(--c-muted); }
+    .app-chart-safety-limited { color:var(--c-text); }
+    .app-chart-beyond .app-chart-swatch { border-style:dashed; border-color:var(--c-text); }   /* beyond what every reader tells apart */
+    .app-chart-swatch { grid-row:span 3; inline-size:var(--size-sm-1); block-size:var(--size-sm-1); border-radius:var(--radius-xs); border:var(--border-thin) solid var(--c-border); }
+    .app-service-api { display:flex; flex-direction:column; gap:var(--gap-toolbar); }
+    .app-service-api > h2 { margin-block-end:0; }
+    .app-api-cards { display:flex; flex-direction:column; gap:var(--gap-toolbar); margin:0; padding:0; list-style:none; }
+    .app-api-card { display:flex; flex-direction:column; gap:var(--gap-inline-items); padding:var(--gap-toolbar); border:var(--border-thin) solid var(--c-border); border-radius:var(--radius-panel); }
+    .app-api-name { margin:0; font-size:var(--fs-label); }
+    .app-api-io { display:grid; grid-template-columns:minmax(0,1fr) auto minmax(0,1fr); gap:var(--gap-inline-items); }
+    .app-api-examples { display:flex; flex-direction:column; gap:var(--gap-tight); margin:0; padding:0; list-style:none; font-size:var(--fs-caption); }
+    .app-api-examples li { display:flex; flex-wrap:wrap; align-items:baseline; gap:var(--gap-tight); }
+    .app-api-examples code { font-family:var(--font-code); overflow-wrap:anywhere; }
+    .app-api-gives { color:var(--c-muted); }
+    .app-api-constants-title { margin:0; font-size:var(--fs-label); }
     .app-component-main, .app-columns-main { display:flex; flex-direction:column; gap:var(--gap-block); min-inline-size:0; }
     .app-component-section { display:flex; flex-direction:column; gap:var(--gap-toolbar); min-inline-size:0; }
     .app-definition { margin-block-end:var(--gap-block); }                                  /* after Uses / Used by + definition */
@@ -237,6 +269,10 @@
 
     /* --- README page: file name and path on the left, the Buttons on the right; the content below; Contents in the right
        column (headings nested as in the file); a heading reached from Contents stops below the sticky header --- */
+    /* The page title bar: the h1 (and, on document pages, the Return Button at the end) */
+    .app-page-title { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:var(--gap-toolbar); }
+    .app-page-title h1 { margin:0; }
+    .app-document-titlebar { margin-block-end:var(--gap-toolbar); }
     .app-document-header { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:var(--gap-toolbar); }   /* the path on the Buttons' line */
     .app-document-title { flex:1 1 0; display:flex; flex-direction:column; gap:var(--gap-inline-items); min-inline-size:0; }   /* the path takes the room left by the Buttons (it wraps), so both stay on one line */
     .app-document-actions { display:flex; flex-wrap:wrap; align-items:center; justify-content:flex-end; gap:var(--gap-inline-items); margin-inline-start:auto; flex:0 0 auto; }   /* at the end, also when they wrap below the title */
@@ -269,6 +305,7 @@
     .app-search { display:flex; flex-direction:column; gap:var(--gap-section); min-inline-size:0; }
     .app-search-section { display:flex; flex-direction:column; gap:var(--gap-block); min-inline-size:0; }
     .app-search-section h2, .app-search-summary { margin:0; }
+    .app-search-criteria { display:flex; flex-direction:column; gap:var(--gap-block); min-inline-size:0; }
     /* Home: intro across the page; then Core concepts (1/3) | FAQs (2/3), one below the other when the page is narrower than 48rem.
        Section titles at the block-title size; each concept a bold title with its text below, 32px apart. */
     .app-home-columns { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,2fr); gap:var(--gap-section); align-items:start; margin-block-start:var(--gap-block); }
@@ -297,6 +334,10 @@
     @media (min-width:961px) {
         .app-main:has(.app-component), .app-main:has(.app-columns) { padding-block:0; padding-inline-end:0; }
         .app-component-main, .app-columns-main { padding-block:var(--padding-page); }
+        .app-service .app-component-main { padding-inline-end:var(--padding-page); }   /* no Variants column at the edge */
+        /* the title bar stays under the app header while the page scrolls; headings reached from Contents stop below it */
+        .app-page-title { position:sticky; inset-block-start:var(--page-sticky-offset); z-index:3; padding-block:var(--gap-inline-items); background:var(--c-page); }
+        .app-document-content :is(h1, h2, h3, h4, h5, h6), .app-component-main :is(h2, h3, section) { scroll-margin-block-start:calc(var(--page-sticky-offset) + var(--fs-h1) * var(--lh-h1) + 2 * var(--gap-inline-items) + var(--gap-toolbar)); }
     }
 
     /* --- Narrow screens ------------------------------------------------------ */
@@ -308,6 +349,11 @@
         .app-readme-summary .app-variants-more { display:flex; margin-block-start:var(--gap-toolbar); }
     }
     @media (max-width:48rem) {
+        /* service page: Input, service and Output one under the other, the arrows pointing down */
+        .app-service-flow, .app-api-io { grid-template-columns:minmax(0,1fr); }
+        .app-io-arrow { transform:rotate(90deg); }
+        .app-chart-steps-swatches, .app-chart-mix, .app-chart-levels { grid-template-columns:repeat(2,minmax(0,1fr)); }
+        .app-chart-source { grid-column:1 / -1; border-inline-end:none; }
         .app-layout { grid-template-columns:minmax(0,1fr); }
         .app-side { position:static; inline-size:0; block-size:0; border:0; }
     }
@@ -315,6 +361,8 @@
     @media print {
         body.app-printing-document #app-header-host, body.app-printing-document .app-side, body.app-printing-document .app-footer,
         body.app-printing-document .app-document-header, body.app-printing-document .app-document-contents { display:none; }
+        body.app-printing-document .app-page-title { position:static; }
+        body.app-printing-document .app-page-title [data-action] { display:none; }   /* the h1 is printed, not the Return Button */
         body.app-printing-document .app-layout, body.app-printing-document .app-columns { display:block; padding:0; }
         body.app-printing-document .app-columns-main { padding:0; }
         body.app-printing-document .app-main { padding:0; }
@@ -331,9 +379,11 @@
    Project corrections of component looks, in the overrides layer (cssREADME: a project restyles in @layer overrides,
    never in the library files). Kept to the minimum. */
 @layer overrides {
-    /* Search page results table: a narrow row-number column; the last visible column takes the remaining width, so the row numbers stay next to the names */
-    .app-search-results .ui-table-grid col:first-child { inline-size:2.5rem; }
+    /* Search page results table (no row numbers): the last visible column takes the remaining width; the empty-table
+       message starts at the left, under the criteria, instead of the Table's centred message */
     .app-search-results .ui-table-grid col:last-child { inline-size:auto; }
+    .app-search-results .ui-table-message td { text-align:start; }
+    .app-search-results .ui-table-message-host { justify-content:flex-start; }
     /* Header: the release mark "beta" next to the logo (AppHeader environment, decision 192): handwritten, primary blue,
        without the pill; slightly tilted like a hand-written note */
     #app-header .ui-app-header-environment { padding:0; background-color:transparent; color:var(--c-info); font-family:var(--font-hand); font-size:var(--fs-hand); font-weight:var(--fw-hand); line-height:var(--lh-hand); transform:rotate(-6deg); }

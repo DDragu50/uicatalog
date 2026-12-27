@@ -1,6 +1,6 @@
 // select.test.mjs
 //
-// The "auto" cases of source/components-js/select/selectTESTS.md, by ID. Each case receives t (see
+// The "auto" cases of selectTESTS.md (in the component's folder), by ID. Each case receives t (see
 // tools/component-tests.mjs). onValueChange and onValidation are render arguments, passed as { $callback } values.
 
 const ID = 'country';
@@ -210,8 +210,8 @@ export const cases =
         // Internal fallback: no public way leads to an unknown label, so the error function itself is asked.
         const error = await t.page.evaluate(async () =>
         {
-            const { getSelectError } = await import('/source/components-js/select/selectErrors.js');
-            const { mergeSelectConfig } = await import('/source/components-js/select/selectConfig.js');
+            const { getSelectError } = await import(componentUrl('select','selectErrors.js'));
+            const { mergeSelectConfig } = await import(componentUrl('select','selectConfig.js'));
             return getSelectError('NOT_A_LABEL',mergeSelectConfig({ id:'x', options:[ { value:'a', label:'A' } ] }));
         });
         t.equal([ error.errorLabel, error.message, error.visibility ],[ 'UNIDENTIFIED', 'An unidentified error occurred.', 'dismissible' ],'fallback');

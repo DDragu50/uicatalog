@@ -1,5 +1,6 @@
 {
   "name": "ui-catalog",
+  "version": "2.0.0-beta.2",
   "private": true,
   "type": "module",
   "description": "UI Catalog components (plain JavaScript, no build step) and their quality tools. The components need nothing from this file; it only runs the checks and tests.",
@@ -7,16 +8,15 @@
     "check": "node tools/check.mjs",
     "coverage": "node tools/coverage.mjs",
     "llms": "node tools/llms.mjs",
+    "chart-colors": "node tools/chartColors.mjs",
     "test": "node tools/contract.mjs",
     "test:components": "node tools/component-tests.mjs",
+    "test:tools": "node --test tests/tools/*.test.mjs",
     "integrity:save": "node tools/integrity.mjs save",
     "integrity:verify": "node tools/integrity.mjs verify",
     "integrity:restore": "node tools/integrity.mjs restore",
     "status": "node tools/release.mjs --status",
-    "release": "node tools/release.mjs",
-    "gallery": "node tools/gallery.mjs",
-    "gallery:check": "node tools/gallery-check.mjs",
-    "starter": "node tools/gallery.mjs starter"
+    "release": "node tools/release.mjs"
   },
   "devDependencies": {
     "playwright": "1.56.0"

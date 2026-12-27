@@ -58,8 +58,8 @@ function addStylesheet( href )
 
 harness.render = async ( name, config, { callbacks = [], args = [], stylesheets = [] } = {} ) =>
 {
-    [ name, ...stylesheets ].forEach(sheet => addStylesheet(`/source/components-js/${sheet}/${sheet}.css`));
-    const module = await import(`/source/components-js/${name}/${name}Index.js`);
+    [ name, ...stylesheets ].forEach(sheet => addStylesheet(componentUrl(sheet,`${sheet}.css`)));
+    const module = await import(componentUrl(name,`${name}Index.js`));
     const render = module[Object.keys(module).find(key => key.startsWith('render'))];
     const full = revive(config);
     // "onClick:preventDefault" records the call and also cancels the event (e.g. an app router keeping a link on the page).

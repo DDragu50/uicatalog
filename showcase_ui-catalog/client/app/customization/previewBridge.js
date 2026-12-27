@@ -1,7 +1,7 @@
 // previewBridge.js
 //
 // LIVE EXAMPLE FRAME.
-// Creates the frame that shows preview.html (showcase styling only, separate from the app's styling), sends it
+// Creates the frame that shows preview.html (a page of its own, with only the library's stylesheets), sends it
 // render requests and passes its reports on. The frame grows with its content (--app-preview-height); with a stage
 // width (adjustment file) it is laid out at that width and scaled down to fit the page (--app-preview-scale).
 // The same frame also shows the "States" section of the component page (request.gallery, see previewIndex.js).

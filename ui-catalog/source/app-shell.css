@@ -1,8 +1,7 @@
 /* ==========================================================================
    app-shell.css — page base: reset and bare-element typography
 
-   Framework file, common to every page built on this system: the showcase app (client/local-styling),
-   its live examples (client/showcase-styling, preview.html) and any project using ui-catalog.
+   Framework file, common to every page built on this system.
    Loaded right after design-system.css and before the component stylesheets.
 
    Contains only what every page needs and no component styles them:

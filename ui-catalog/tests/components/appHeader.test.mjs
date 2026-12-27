@@ -1,6 +1,6 @@
 // appHeader.test.mjs
 //
-// The "auto" cases of source/components-js/appHeader/appHeaderTESTS.md, by ID. Each case receives t (see
+// The "auto" cases of appHeaderTESTS.md (in the component's folder), by ID. Each case receives t (see
 // tools/component-tests.mjs). Callbacks of composed components (search.onSearch, navigation.onNavigate) are passed as
 // { $callback } values inside the configuration.
 

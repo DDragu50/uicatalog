@@ -55,6 +55,7 @@ function createServerConfig()
 {
     loadEnvironment();
     const clientDir = path.join(PROJECT_DIR,'client');
+    const sourceDir = path.resolve(PROJECT_DIR,process.env.UI_CATALOG_SOURCE || DEFAULT_SERVER_CONFIG.source);
     return Object.freeze(
     {
         port:normalizePort(process.env.PORT),
@@ -62,11 +63,10 @@ function createServerConfig()
         projectDir:PROJECT_DIR,
         serverDir:SERVER_DIR,
         clientDir,
-        sourceDir:path.resolve(PROJECT_DIR,process.env.UI_CATALOG_SOURCE || DEFAULT_SERVER_CONFIG.source),
-        componentsDir:path.join(clientDir,'components'),
-        appStylingDir:path.join(clientDir,'local-styling'),
-        showcaseStylingDir:path.join(clientDir,'showcase-styling'),
+        sourceDir,
+        // The components are read in place from the library, in either folder layout (libraryFiles.js); no copy is kept.
         contentDir:path.join(clientDir,'content'),
+        siteDir:path.join(PROJECT_DIR,'site'),
         adjustmentsDir:path.join(clientDir,'adjustments'),
         catalogFile:path.join(clientDir,'data','catalog.json'),
         catalogRulesFile:path.join(SERVER_DIR,'catalog-rules.json'),

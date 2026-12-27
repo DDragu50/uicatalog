@@ -17,7 +17,12 @@ const canAutoClose = values => values.layout !== 'MODAL' && values.type !== 'DAN
 
 export default
 {
-    // tooltipMode TOOLTIP loads the Tooltip module: its showcase styling is loaded too.
+    // panel help shortened to at most 4 lines (the README keeps the full text)
+    descriptions:
+    {
+        'tooltipMode':'How icon buttons show their names: NONE, TITLE (the browser\'s tooltip, mouse only) or TOOLTIP (also on keyboard focus; needs tooltip.css).'
+    },
+    // tooltipMode TOOLTIP loads the Tooltip module: its stylesheet is loaded too.
     uses:[ 'tooltip' ],
     show:[ 'layout', 'type', 'closable', 'autoClose', 'closeAfterSeconds', 'remainingIndicator', 'bordered', 'cornerRadius', 'tooltipMode' ],
     fields:

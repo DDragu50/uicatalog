@@ -8,6 +8,11 @@
 
 export default
 {
+    // panel help shortened to at most 4 lines (the README keeps the full text)
+    descriptions:
+    {
+        'labelPosition':'TOP: label above. LEFT: on the left, if the container is at least 36rem wide. INHERIT: as the surrounding Form or ContentGroup sets.'
+    },
     show:[ 'presentation', 'state', 'width', 'selectionMode', 'labelPosition', 'searchable', 'showMultipleHint' ],
     // "Applies when: NATIVE" refers to presentation (touchPresentation also has the value NATIVE).
     tokens:{ NATIVE:'presentation' },

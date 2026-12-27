@@ -9,7 +9,7 @@
 //   FIELDSET — a group of inputs: three TextInputs (first name, last name, e-mail) the user can change;
 //   SECTION  — static content: the same person shown as read-only text (name, e-mail, city), nothing to fill in.
 
-import { renderTextInput } from '../components/textInput/textInputIndex.js';
+import { renderTextInput } from '../components/common/textInput/textInputIndex.js';
 
 // Read-only items of the SECTION example (strings are inserted as they are).
 const STATIC_ITEMS =

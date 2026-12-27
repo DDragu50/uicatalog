@@ -1,0 +1,95 @@
+/* ==========================================================================
+   KPIcard.css
+
+   Default generated DOM (every part present):
+
+   <article id="revenue" class="ui-kpicard ui-kpicard-default" aria-labelledby="revenue-label">
+     <div class="ui-kpicard-header">
+       <h3 id="revenue-label" class="ui-kpicard-label">Revenue</h3>
+       <p class="ui-kpicard-description">Last 30 days</p>                                   (description)
+     </div>
+     <div class="ui-kpicard-main">
+       <p class="ui-kpicard-value"><span class="ui-kpicard-prefix">$</span><span class="ui-kpicard-number">128,400</span><span class="ui-kpicard-suffix">…</span></p>
+       <div class="ui-kpicard-sparkline"> → Sparkline </div>                                (sparkline)
+     </div>
+     <div class="ui-kpicard-footer">
+       <div class="ui-kpicard-trend"> → TrendIndicator </div>                              (trend)
+       <span class="ui-kpicard-comparison">vs last month</span>                             (comparison)
+     </div>
+     <div class="ui-kpicard-meter"> → Meter </div>                                          (meter)
+   </article>
+
+   Conditional structures:
+   - href: ui-kpicard-linked on the card and <a class="ui-kpicard-link"> inside the heading; the link covers the whole
+     card (::after), the card shows the hover background and the focus ring.
+   - variant COMPACT: ui-kpicard-compact (less space, a smaller value).
+   - loading: aria-busy="true"; the value line holds <span class="ui-kpicard-placeholder"> and a hidden "Loading"; the
+     part hosts are empty.
+   - prefix / suffix: <span class="ui-kpicard-prefix"> / <span class="ui-kpicard-suffix"> around the number, written as given
+     (a space belongs to the text, e.g. " pcs").
+   Empty hosts (no part, or a hidden one) and an empty footer are not displayed.
+
+   STYLE GROUPS. The rules are in three parts; a class can appear in more than one part, each time with
+   different properties. Values are design tokens written directly in the rules (no component variables).
+     1. APPEARANCE  colours, borders, corners, type, motion. Change freely: only the look changes.
+     2. DIMENSIONS  sizes, spacing, widths. Change with care: the component keeps working, its size changes.
+     3. STRUCTURE   layout, behaviour, states, accessibility (focus ring, hidden text). Do not change.
+   Text uses the typography roles of design-system.css (--font-ui, --fw-ui, --fw-ui-strong, …), never --font-sans
+   or --fw-* directly, so a change of a role reaches every component.
+   To restyle, change a value in part 1 or 2, or write the same selector with the new value in a stylesheet that
+   loads later, in @layer overrides.
+   Borders use physical sides (top, right, bottom, left): a value set for one side only does not mirror in
+   right-to-left languages.
+   ========================================================================== */
+
+@layer components {
+
+    /* ======================================================================
+       1. APPEARANCE — change freely
+       ====================================================================== */
+    /* the card: surface, border, corners, text */
+    .ui-kpicard { border-top:var(--border-thin) solid var(--c-border); border-right:var(--border-thin) solid var(--c-border); border-bottom:var(--border-thin) solid var(--c-border); border-left:var(--border-thin) solid var(--c-border); border-top-left-radius:var(--radius-panel); border-top-right-radius:var(--radius-panel); border-bottom-right-radius:var(--radius-panel); border-bottom-left-radius:var(--radius-panel); background-color:var(--c-surface); color:var(--c-text); font-family:var(--font-ui); font-weight:var(--fw-ui); }
+    .ui-kpicard-linked { transition:background-color var(--transition-1); }
+    .ui-kpicard-linked:hover { background-color:var(--c-surface-hover); }
+    /* label, description, value, prefix and suffix, comparison */
+    .ui-kpicard-label { color:var(--c-muted); font-family:var(--font-ui); font-size:var(--fs-label); font-weight:var(--fw-ui-medium); line-height:var(--lh-compact); }
+    .ui-kpicard-link { color:inherit; text-decoration:none; }
+    .ui-kpicard-linked:hover .ui-kpicard-link { text-decoration:underline; }
+    .ui-kpicard-description { color:var(--c-muted); font-size:var(--fs-caption); line-height:var(--lh-compact); }
+    .ui-kpicard-value { font-family:var(--font-metric); font-size:var(--fs-metric); font-weight:var(--fw-metric); line-height:var(--lh-metric); font-variant-numeric:tabular-nums; }
+    .ui-kpicard-compact .ui-kpicard-value { font-size:var(--fs-metric-compact); }
+    .ui-kpicard-prefix, .ui-kpicard-suffix { color:var(--c-muted); font-family:var(--font-ui); font-size:var(--fs-label); font-weight:var(--fw-ui); }
+    .ui-kpicard-comparison { color:var(--c-muted); font-size:var(--fs-caption); }
+    /* loading placeholder */
+    .ui-kpicard-placeholder { border-top-left-radius:var(--radius-xs); border-top-right-radius:var(--radius-xs); border-bottom-right-radius:var(--radius-xs); border-bottom-left-radius:var(--radius-xs); background-color:var(--c-surface-muted); }
+
+    /* ======================================================================
+       2. DIMENSIONS — change with care
+       ====================================================================== */
+    .ui-kpicard { gap:var(--space-md-1); padding:var(--padding-card); }
+    .ui-kpicard-compact { gap:var(--space-sm-2); padding:var(--space-md-3); }
+    .ui-kpicard-header { gap:var(--space-sm-1); }
+    .ui-kpicard-main, .ui-kpicard-footer { gap:var(--space-sm-2) var(--space-md-3); }
+    .ui-kpicard-placeholder { inline-size:var(--size-md-1); }
+
+    /* ======================================================================
+       3. STRUCTURE — do not change
+       ====================================================================== */
+    .ui-kpicard { position:relative; display:flex; flex-direction:column; min-inline-size:0; box-sizing:border-box; text-align:start; }
+    .ui-kpicard-header { display:flex; flex-direction:column; }
+    .ui-kpicard-label, .ui-kpicard-description, .ui-kpicard-value { margin:0; }
+    .ui-kpicard-main { display:flex; flex-wrap:wrap; align-items:flex-end; justify-content:space-between; }
+    .ui-kpicard-value { min-inline-size:0; overflow-wrap:anywhere; }
+    .ui-kpicard-footer { display:flex; flex-wrap:wrap; align-items:center; }
+    .ui-kpicard-sparkline:empty, .ui-kpicard-meter:empty, .ui-kpicard-trend:empty, .ui-kpicard-comparison:empty { display:none; }
+    .ui-kpicard-footer:has(> .ui-kpicard-trend:empty):has(> .ui-kpicard-comparison:empty) { display:none; }
+    .ui-kpicard-placeholder { display:inline-block; vertical-align:bottom; }
+    .ui-kpicard-placeholder::before { content:"\00a0"; }
+    /* the link covers the whole card; the focus ring is drawn around the card */
+    .ui-kpicard-link::after { content:""; position:absolute; inset:0; }
+    .ui-kpicard-link:focus-visible { outline:none; }
+    .ui-kpicard-linked:has(.ui-kpicard-link:focus-visible) { outline:var(--focus-outline); outline-offset:var(--focus-offset); }
+    .ui-kpicard-linked { cursor:pointer; }
+    .ui-kpicard-visually-hidden { position:absolute; inline-size:var(--sr-only-size); block-size:var(--sr-only-size); margin:calc(-1 * var(--sr-only-size)); padding:0; overflow:hidden; clip-path:inset(50%); white-space:nowrap; border:0; }
+    @media (prefers-reduced-motion:reduce) { .ui-kpicard-linked { transition:none; } }
+}

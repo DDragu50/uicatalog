@@ -1,0 +1,33 @@
+# BarChart — test plan
+
+This plan proves the BarChart README. Every Business analysis line (its hidden code, e.g. `BA-07`), every callback and every error label is covered by at least one case below; `npm run coverage` checks that nothing is missing. Cases marked **auto** run with `npm run test:components barChart` (code: `tests/components/barChart.test.mjs`). What a script cannot judge (the look in each theme and direction, real devices, screen readers) is not tested here: see TESTING.md, "Your own checks".
+
+The shared contract test (`npm test`) already proves, for every component, rendering and `destroy()`, that no callback fires without a user action, and the labels `CONTAINER_REQUIRED`, `ID_REQUIRED`, `UNSAFE_ID`, `DUPLICATE_ID` and `INVALID_OPTION`; they are not repeated here. The frame itself (periods shown, arrows, axes) is proved by AxesFrame's plan.
+
+The test data: "Sales" in dollars, the 12 months of 2026, "Online" (30,000 rising by 4,000) and "Stores" (50,000 falling by 1,000), in a 48rem space, unless a case says otherwise.
+
+## Test cases
+
+| ID | Covers | Kind | Steps | Expected result |
+| --- | --- | --- | --- | --- |
+| T-01 | BA-01, BA-02, BA-03 | auto | Render the two series; then four series with one value below zero. | 24 bars side by side, shades of one colour (slots 1 and 2); four series in four slots; the negative bar goes below zero. |
+| T-02 | BA-04, BA-05 | auto | Render three series with slim bars, then large bars, in 30rem. | The bars as thick as the tokens; large bars show fewer months; no scrolling. |
+| T-03 | BA-06, BA-07 | auto | Render with the target 60,000; then one series. | A star over each Online bar above 60,000, in its colour, centred on it, no wider, just over the bar (a bar gap apart) and inside the drawing; the bars keep their colour; one series: stars, the bars in their colour. |
+| T-04 | BA-08, BA-09, BA-10, onSeriesToggle | auto | Click "Stores" in the legend; then render one series. | Its bars removed, Online keeps its colour, reported (`onSeriesToggle` with the instance); no legend for one series. |
+| T-05 | BA-11, BA-12 | auto | Render with the target; focus the drawing; press Left. | December: "Online $74,000, 23% above target" (with the star), "Stores $39,000, 35% below target"; November announced. |
+| T-06 | BA-13, BA-14 | auto | Click "Show table"; click "Hide table". | A table of 12 months with Online and Stores, the button "Hide table" (expanded); hidden again. |
+| T-07 | BA-15, BA-16 | auto | Call `setSeries` with one series, `setTarget(null)`, `setThickness('SLIM')`. | No legend; no star; slim bars. |
+| T-08 | BA-17 | auto | Render. | A figure named "Sales", a drawing to explore (group), the bars hidden, the table button controls the table. |
+| T-09 | TITLE_REQUIRED, INVALID_SERIES | auto | Render without a title; with 13 series; with too few values; call `setSeries` with a text value. | Nothing rendered and `[TITLE_REQUIRED]`; nothing rendered and `[INVALID_SERIES]` twice; refused, the bars stay. |
+| T-10 | PART_FAILED | auto | Render without categories. | The AxesFrame's `[INVALID_CATEGORIES]`, then `[PART_FAILED]`; nothing rendered. |
+| T-11 | onRangeChange | auto | Render 24 months in 20rem; click the frame's earlier arrow. | Reported (`onRangeChange` with the chart's instance); the bars follow. |
+| T-12 | BA-18, BA-19, BA-20 | auto | Render DEVIATION with the scores 20, −10, 0, 35 and `null` of five companies; then the target 15 with `goodWhen:'BELOW'`; then two series. | Three bars: 20 and 35 up from zero in blue, −10 down in red, none for 0 and `null`; grid lines; with the target 15: four bars from 15, 20 and 35 red, −10 and 0 blue; two series: `[INVALID_OPTION]`, the first drawn. |
+| T-13 | BA-21, BA-22 | auto | Render DEVIATION with the target 15; focus the drawing (the first company), press Right. | "A 20, 33% above target" in blue (a square with sharp corners), then "B −10, 167% below target" in red, announced. |
+| T-14 | BA-05 | auto | Render DEVIATION with 40 companies (texts: by pages), `xTitle:'Companies'`, `yTitle:'Points'` in 30rem. | The range "1–n of 40" from the first company; the titles under and above the drawing. |
+| T-15 | BA-23, BA-24 | auto | Render with `legend:{ orientation:'VERTICAL', selectionStyle:'CHIP' }` in 60rem; then in 22rem. | The legend beside the drawing, one item per line, in the chip style; in 22rem it goes under the drawing. |
+| T-16 | BA-25, BA-26, BA-27 | auto | Render without `tableView`, call `showTable(true)`; then with `tableView:true` in 40rem, click "Show table", then "Show chart". | No Button and no table, `[INVALID_OPTION]`; the table in the chart's place and height, the drawing and the legend hidden, scrolling inside, no sticky header, no sorting, the periods shown, the range bar moves them; back to the chart. |
+| T-17 | BA-13, BA-14 | auto | In a 24rem space, render with `tableView:true`; click "Show table". | The table is a grid (not cards) in a sideways scrolling region, its first column fixed, without the "#" column. |
+| T-18 | BA-28, BA-29, BA-30, BA-31, onSeriesToggle | auto | Render 7 series with `onSeriesToggle`; click S6 in the legend. | 4 bars per month in slots 1–4, all 7 in the legend with the first 4 shown; S6 shown and S1 (shown longest) hidden, still 4 bars, S2 keeps its colour; reported with mode HIGHLIGHT and the series shown. |
+| T-19 | BA-32, BA-33, BA-34, BA-35, INVALID_OPTION | auto | Render 6 series with three `colors` and `pinned:4`; click S6, then S4; call `setHighlighted([0, 1])`; render with one colour, `highlighted:[9]`, `pinned:20`. | Three colours, three series shown, the pinned one in the first colour, its button disabled and never replaced; setHighlighted shows 3 series; three INVALID_OPTION warnings. |
+| T-20 | BA-12, BA-36, BA-37, INVALID_OPTION | auto | Render with the target, focus the drawing; render DEVIATION with `levelPalette:'support_1'`, focus it; then `levelPalette:'amber'`. | A star in the series colour before "23% above target", only on the row above it; good bar Support 1 step 2, bad bar red step 2, the details mark the same; amber: `[INVALID_OPTION]`. |
+| T-21 | BA-38, BA-39, INVALID_TARGET | auto | Render with targets by ranges (50,000 to June, 70,000 from July), focus the drawing, show the table; render DEVIATION with `target:[ 10, 10, null, 30, 30 ]`; then `target:'high'`. | A dashed step and no single line; one star (December); December's details "Online $74,000, 5.7% above target", "Stores $39,000, 44% below target", "Target $70,000"; the table's second column "Target"; DEVIATION bars from their own targets; `[INVALID_TARGET]` and no target. |

@@ -1,6 +1,6 @@
 // collapsiblePanel.test.mjs
 //
-// The "auto" cases of source/components-js/collapsiblePanel/collapsiblePanelTESTS.md, by ID. Each case receives t (see
+// The "auto" cases of collapsiblePanelTESTS.md (in the component's folder), by ID. Each case receives t (see
 // tools/component-tests.mjs). Children are the third render argument (strings, or { $html } render functions);
 // summaryRenderer and content that returns an instance go through mount(), which evaluates the source in the page.
 
@@ -19,8 +19,8 @@ async function mount( t, source, children )
 {
     return t.page.evaluate(async ( [ code, kids, id ] ) =>
     {
-        [ 'collapsiblePanel', 'chip', 'button' ].forEach(sheet => { const href = `/source/components-js/${sheet}/${sheet}.css`; if ( !document.querySelector(`link[href="${href}"]`) ) { document.head.appendChild(Object.assign(document.createElement('link'),{ rel:'stylesheet', href })); } });
-        const { renderCollapsiblePanel } = await import('/source/components-js/collapsiblePanel/collapsiblePanelIndex.js');
+        [ 'collapsiblePanel', 'chip', 'button' ].forEach(sheet => { const href = componentUrl(sheet,`${sheet}.css`); if ( !document.querySelector(`link[href="${href}"]`) ) { document.head.appendChild(Object.assign(document.createElement('link'),{ rel:'stylesheet', href })); } });
+        const { renderCollapsiblePanel } = await import(componentUrl('collapsiblePanel','collapsiblePanelIndex.js'));
         window.renders = 0;
         window.harness.instance = renderCollapsiblePanel(document.querySelector('#host'),{ id, ...new Function(`return (${code});`)() },new Function(`return (${kids});`)());
         return window.harness.instance ? id : null;

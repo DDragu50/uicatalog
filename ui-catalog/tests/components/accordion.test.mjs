@@ -1,6 +1,6 @@
 // accordion.test.mjs
 //
-// The "auto" cases of source/components-js/accordion/accordionTESTS.md, by ID. Each case receives t (see
+// The "auto" cases of accordionTESTS.md (in the component's folder), by ID. Each case receives t (see
 // tools/component-tests.mjs). Item content that renders fields, and the Form around the accordion, go through mount(),
 // which evaluates the source in the page; the accordion instance is harness.instance.
 
@@ -21,8 +21,8 @@ async function mount( t, source, withForm = false )
 {
     return t.page.evaluate(async ( [ code, id, form ] ) =>
     {
-        [ 'accordion', 'collapsiblePanel', 'chip', 'button', 'form', 'textInput', 'message', 'loader' ].forEach(sheet => { const href = `/source/components-js/${sheet}/${sheet}.css`; if ( !document.querySelector(`link[href="${href}"]`) ) { document.head.appendChild(Object.assign(document.createElement('link'),{ rel:'stylesheet', href })); } });
-        const [ { renderAccordion }, { renderTextInput }, { renderForm } ] = await Promise.all([ 'accordion', 'textInput', 'form' ].map(name => import(`/source/components-js/${name}/${name}Index.js`)));
+        [ 'accordion', 'collapsiblePanel', 'chip', 'button', 'form', 'textInput', 'message', 'loader' ].forEach(sheet => { const href = componentUrl(sheet,`${sheet}.css`); if ( !document.querySelector(`link[href="${href}"]`) ) { document.head.appendChild(Object.assign(document.createElement('link'),{ rel:'stylesheet', href })); } });
+        const [ { renderAccordion }, { renderTextInput }, { renderForm } ] = await Promise.all([ 'accordion', 'textInput', 'form' ].map(name => import(componentUrl(name,`${name}Index.js`))));
         const config = new Function('renderTextInput',`return (${code});`)(renderTextInput);
         if ( !form ) { window.harness.instance = renderAccordion(document.querySelector('#host'),{ id, ...config }); return window.harness.instance ? id : null; }
         window.form = renderForm(document.querySelector('#host'),{ id:'order-form', showSubmit:false },[ host => ( window.harness.instance = renderAccordion(host,{ id, ...config }) ) ]);
@@ -118,7 +118,7 @@ export const cases =
         await t.call('destroy');
         await t.page.evaluate(async id =>
         {
-            const { renderAccordion } = await import('/source/components-js/accordion/accordionIndex.js');
+            const { renderAccordion } = await import(componentUrl('accordion','accordionIndex.js'));
             window.harness.instance = renderAccordion(document.querySelector('#host'),{ id, onChange:openIds => window.toggles.push([ 'change', openIds.join() ]), items:[ { id:'q1', title:'One', onToggle:state => window.toggles.push([ 'toggle', state ]) }, { id:'q2', title:'Two' } ] });
         },ID);
         await t.page.click(toggle('q1'));

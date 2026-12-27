@@ -13,8 +13,8 @@
 //   showActions — "Actions": tertiary icon Buttons — one (View), two (View, Edit) or, for more than two, an ActionMenu;
 //   statusIcons — the Status column gets a coloured icon before the text (shape and colour together).
 
-import { renderButton } from '../components/button/buttonIndex.js';
-import { renderActionMenu } from '../components/actionMenu/actionMenuIndex.js';
+import { renderButton } from '../components/common/button/buttonIndex.js';
+import { renderActionMenu } from '../components/common/actionMenu/actionMenuIndex.js';
 
 const SERVER_DELAY_MS = 600;
 const PANEL_FIELDS = [ 'showLinks', 'showActions', 'statusIcons' ];
@@ -78,13 +78,21 @@ function statusRender( host, row )
 
 export default
 {
+    // panel help shortened to at most 4 lines (the README keeps the full text)
+    descriptions:
+    {
+        'narrowLayout':'When the columns do not fit: CARDS (each row a card) or SCROLL (the grid scrolls sideways; for tables read across).',
+        'fillHeight':'With SCROLL: the table fills its container\'s height, scrolls inside it and keeps the header in view.',
+        'locale':'Language for sorting text and writing numbers (12,000 in en, 12.000 in de; Åsa sorts after Z in sv). Empty: the page language.',
+        'tooltipMode':'How cut-off cells show their full text: NONE, TITLE (the browser\'s tooltip, mouse only) or TOOLTIP (also on keyboard focus; needs tooltip.css).'
+    },
     hide:[ 'label', 'columns', 'rows', 'selectionActions' ],
     // locale: four languages whose sorting differs on the demo names (Å, Ö, Ș); empty = the page language
     choices:{ locale:[ 'en', 'de', 'sv', 'ro' ] },
     fields:
     [
         { path:'showLinks', kind:'string', description:'Adds the column "Invoice" with a link per row (e.g. INV-1031), drawn by the column render option. A link is the usual way to open a record: rows themselves are never clickable.' },
-        { path:'showActions', kind:'string', description:'Adds the column "Actions" with tertiary icon Buttons: some rows have one action (View), some two (View, Edit), and rows with more than two show one "more" button that opens an ActionMenu (View, Edit, Duplicate, Delete). Pressing an action is shown in the Output.' },
+        { path:'showActions', kind:'string', description:'Adds an "Actions" column with icon Buttons (View, Edit); rows with more get a "more" menu. Presses show in the Output.' },
         { path:'statusIcons', kind:'string', description:'Shows a coloured icon before each status (New, Paid, Shipped, Delivered, Cancelled). The text stays, so the status never depends on colour alone.' }
     ],
     checkboxes:{ showLinks:'ON', showActions:'ON', statusIcons:'ON' },
